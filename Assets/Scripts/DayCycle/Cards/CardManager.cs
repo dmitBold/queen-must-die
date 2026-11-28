@@ -47,7 +47,8 @@ namespace Cards
             Available,
             LockedStat,
             MissingFlag,
-            CustomBlocked
+            CustomBlocked,
+            NotEnoughResources
         }
 
         public void ShowCard(CardData card)
@@ -290,9 +291,21 @@ namespace Cards
                     {
                         return ChoiceAvailability.LockedStat;
                     }
+
+                    if (effect.value < 0 && IsSpendableStat(effect.stat) && worldState.GetStatValue(effect.stat) < -effect.value)
+                    {
+                        return ChoiceAvailability.NotEnoughResources;
+                    }
                 }
             }
             return ChoiceAvailability.Available;
+        }
+
+        // Казна и армия — ресурсы, которые тратятся: выбор дороже остатка недоступен.
+        // Поддержку народов можно ронять до нуля, это ведёт к восстанию, а не к блокировке выбора.
+        private static bool IsSpendableStat(WorldState.Stats stat)
+        {
+            return stat == WorldState.Stats.WealthStat || stat == WorldState.Stats.OrderStat;
         }
 
         //test
