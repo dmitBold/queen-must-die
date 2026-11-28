@@ -3,6 +3,7 @@ using Core;
 using FMODUnity;
 using UI;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using Zenject;
 
@@ -12,6 +13,8 @@ namespace NightCycle
     /// Ловушка клинков на тропе к трону. Begin выпускает первые клинки перед Бет и запускает фронт:
     /// он с ускорением идёт вдоль локальной +Z от начала зоны к её концу, а клинки лезут из пола, стен и потолка без пересечений.
     /// Касание выезжающего клинка убивает: затемнение и загрузка последнего сохранения (чекпоинта).
+    /// Resume (после диалога на троне) снова пускает остановленный фронт до конца зоны; тогда Бет задевает в любом месте,
+    /// а смерть вместо чекпоинта вызывает событие финала.
     /// Висит на объекте, внутри которого лежат первые клинки: попадания луча в своих детей ловушка считает клинками.
     /// </summary>
     public class BladeTrap : MonoBehaviour
@@ -21,6 +24,8 @@ namespace NightCycle
         private static readonly int RiseState = Animator.StringToHash("New State");
         private const float BladeGap = 0.1f;
         private const int MaxOverlaps = 16;
+        private const float ForcedBladeInterval = 0.5f;
+        private const float ForcedBladeDepth = 0.2f;
 
         /// <summary>Центр зоны клинков в локальных осях объекта.</summary>
         [Header("Зона")]
@@ -59,6 +64,8 @@ namespace NightCycle
         /// <summary>Длительность затемнения при смерти, сек.</summary>
         [Header("Смерть")]
         [SerializeField, Min(0f)] private float _deathFadeDuration = 0.5f;
+        /// <summary>Что происходит после затемнения, если Бет погибла в финале (после Resume). Чекпоинт в этом случае не загружается.</summary>
+        [SerializeField] private UnityEvent _onFinaleDeath;
 
         private readonly BladeLayout _layout = new BladeLayout(BladeGap);
         private readonly List<Animator> _rising = new List<Animator>();
@@ -74,7 +81,9 @@ namespace NightCycle
 
         private bool _started;
         private bool _spawning;
+        private bool _finale;
         private bool _dead;
+        private float _nextForcedBlade;
         private float _startTime;
         private float _frontZ;
         private float _attemptBudget;
@@ -111,7 +120,21 @@ namespace NightCycle
         /// <summary>Останавливает появление новых клинков. Уже выезжающие довыезжают и остаются опасными до конца выезда.</summary>
         public void StopSpawning()
         {
+            // В финале Бет может отступить назад через триггер остановки, фронт при этом не встаёт.
+            if (_finale) return;
             _spawning = false;
+        }
+
+        /// <summary>
+        /// Финал: остановленный фронт идёт дальше до конца зоны и догоняет Бет, где бы она ни стояла.
+        /// Смерть после этого вызывает событие финала вместо загрузки чекпоинта.
+        /// </summary>
+        public void Resume()
+        {
+            if (_dead) return;
+            if (!_started) Begin();
+            _finale = true;
+            _spawning = true;
         }
 
         private void Update()
@@ -122,6 +145,8 @@ namespace NightCycle
 
             if (_spawning)
                 AdvanceFront();
+            else if (_finale)
+                CatchPlayer();
 
             if (_rising.Count > 0 && TouchesRisingBlade())
                 Die();
@@ -199,13 +224,25 @@ namespace NightCycle
                 TrySpawnInFront();
             }
 
-            // Клинки со стен не достают до середины коридора, а с потолка — до роста Бет.
-            // Поэтому догнавший фронт сам выпускает клинок из пола под ней.
-            if (PlayerLocalZ() <= _frontZ)
-                TrySpawnUnderPlayer();
+            CatchPlayer();
 
             if (_frontZ >= halfLength || _spawned >= _maxBlades)
                 _spawning = false;
+        }
+
+        // Клинки со стен не достают до середины коридора, а с потолка — до роста Бет.
+        // Поэтому догнавший фронт сам выпускает клинок из пола под ней.
+        private void CatchPlayer()
+        {
+            if (PlayerLocalZ() > _frontZ) return;
+            if (TrySpawnUnderPlayer() || !_finale || Time.time < _nextForcedBlade) return;
+
+            // В финале спрятаться негде: если обычный клинок не помещается или Бет стоит на клинке,
+            // клинок выезжает прямо из-под ног без проверки пересечений.
+            _nextForcedBlade = Time.time + ForcedBladeInterval;
+            Transform body = _player.transform;
+            Vector3 feet = body.TransformPoint(_player.center) - body.up * (_player.height * 0.5f);
+            SpawnBlade(feet - Vector3.up * ForcedBladeDepth, Vector3.up, _scaleRange.x);
         }
 
         private void TrySpawnInFront()
@@ -220,14 +257,14 @@ namespace NightCycle
                 _spawned++;
         }
 
-        private void TrySpawnUnderPlayer()
+        private bool TrySpawnUnderPlayer()
         {
             Transform body = _player.transform;
             Vector3 feet = body.TransformPoint(_player.center) - body.up * (_player.height * 0.5f - _player.radius);
             Vector2 offset = Random.insideUnitCircle * _player.radius;
             // Луч из капсулы Бет её не замечает: так он попадает в пол прямо под ней.
             Vector3 origin = feet + body.right * offset.x + body.forward * offset.y;
-            TryPlaceBlade(origin, Vector3.down, 0f);
+            return TryPlaceBlade(origin, Vector3.down, 0f);
         }
 
         private float PlayerLocalZ()
@@ -253,16 +290,20 @@ namespace NightCycle
                 return false;
 
             _layout.Add(hit.point, tip, radius);
+            SpawnBlade(hit.point, up, scale);
 
+            return true;
+        }
+
+        private void SpawnBlade(Vector3 point, Vector3 up, float scale)
+        {
             Quaternion rotation = Quaternion.FromToRotation(Vector3.up, up) * Quaternion.AngleAxis(Random.Range(0f, 360f), Vector3.up);
-            GameObject blade = Instantiate(_bladePrefab, hit.point, rotation, transform);
+            GameObject blade = Instantiate(_bladePrefab, point, rotation, transform);
             blade.transform.localScale *= scale;
 
             Animator animator = blade.GetComponentInChildren<Animator>();
             if (animator != null)
                 Show(animator);
-
-            return true;
         }
 
         // Площадь пола и потолка пропорциональна ширине зоны, стен — высоте.
@@ -320,10 +361,11 @@ namespace NightCycle
             _spawning = false;
             _uiManager.BeginCutscene();
 
+            System.Action next = _finale ? (System.Action)(() => _onFinaleDeath?.Invoke()) : LoadCheckpoint;
             if (FadeController.Instance != null)
-                FadeController.Instance.FadeToBlack(_deathFadeDuration, LoadCheckpoint);
+                FadeController.Instance.FadeToBlack(_deathFadeDuration, next);
             else
-                LoadCheckpoint();
+                next();
         }
 
         private void LoadCheckpoint()
