@@ -85,7 +85,7 @@ namespace NightCycle
         public void ProcessLoopEvents()
         {
             _currentLoopCount++;
-            Debug.Log($"[SeamlessTeleporter] Игрок прошел круг номер: {_currentLoopCount}");
+            //Debug.Log($"[SeamlessTeleporter] Игрок прошел круг номер: {_currentLoopCount}");
 
             // Проверяем, есть ли ивент для текущего круга
             foreach (var loopEvent in loopEvents)

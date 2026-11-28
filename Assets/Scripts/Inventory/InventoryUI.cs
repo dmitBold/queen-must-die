@@ -120,7 +120,6 @@ namespace Inventory
             if (Input.GetKeyDown(KeyCode.B))
             {
                 // DEBUG: B - все основы и детали из ItemDatabase (+ test_items), которых ещё нет в инвентаре
-                int added = 0;
                 var toAdd = new List<ItemData>();
                 if (itemDatabase != null)
                     foreach (var item in itemDatabase.AllItems)
@@ -130,9 +129,7 @@ namespace Inventory
                 {
                     if (item == null || inventory.HasItem(item)) continue;
                     inventory.AddItem(item);
-                    added++;
                 }
-                Debug.Log($"[DEBUG B] added {added} items (all bases and parts)");
             }
         }
 
@@ -469,10 +466,8 @@ namespace Inventory
             // Пустой resultItem безопасен: подмены не было, замороженного слота тоже нет.
             if (sessionBase == null || sessionBase.resultItem == null) return;
 
-            ItemData completedItem = sessionBase.resultItem;
             ReleaseFreeze();
 
-            Debug.Log($"������ �������! �������: {completedItem.itemName}");
             // Инвентарь остаётся открытым под сборкой, поэтому после неё игрок возвращается в него без повторного Open.
         }
 

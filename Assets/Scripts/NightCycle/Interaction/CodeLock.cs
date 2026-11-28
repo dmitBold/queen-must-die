@@ -61,10 +61,6 @@ namespace NightCycle
             {
                 HandleClick();
             }
-            for (int i = 0; i < cylinders.Count; i++)
-            {
-                Debug.Log(cylinders[i].CurrentValue);
-            }
         }
 
         private void HandleClick()
@@ -96,7 +92,6 @@ namespace NightCycle
         {
             isUnlocked = true;
             _audioService.PlayFMODEvent(unlockSound);
-            Debug.Log("<color=green>����� ������! � ���� ������� ����!</color>");
             OnUnlocked?.Invoke();
             // ���� � ���������� ����� ����� �������� �������� �����, ���� ��� ������ ��������
         }

@@ -79,7 +79,6 @@ namespace Core
         {
             //CurrentVisitor = 0;
             currentSlotIndex = 0;
-            Debug.Log("Day Started");
             NextVisitor();
         }
 
@@ -96,7 +95,6 @@ namespace Core
 
         CardData card = deckManager.GetRandomCard();
 
-        Debug.Log("Deck returned card: " + (card != null ? card.name : "NULL"));
 
 
         if (card == null)
@@ -113,7 +111,6 @@ namespace Core
             //TEST
             if (warningManager.HasPendingWarnings())
             {
-                Debug.Log("Showing Warning Card interrupt");
 
                 CardData warningCard = warningManager.GetNextWarning();
 
@@ -155,7 +152,6 @@ namespace Core
                 return;
             }
 
-            Debug.Log($"Slot {currentSlotIndex}: {slot.type} → {card.name}");
             visitor.Spawn(card);
 
         }
@@ -278,7 +274,6 @@ namespace Core
 
         void EndDay()
         {
-            Debug.Log("Day ended. Total visitors: " + currentSlotIndex);
             //TEST
             //cardManager.SkipCard();
             dialogue.Hide();

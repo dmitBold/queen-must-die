@@ -38,7 +38,6 @@ namespace Visitors
 
         public void Spawn(CardData card)
         {
-            Debug.Log("Visitor: coming");
             currentCard = card;
             if (currentCard.visitor != null)
             {
@@ -58,14 +57,12 @@ namespace Visitors
 
         public void Despawn()
         {
-            Debug.Log("Visitor: leaving");
             _audioService.PlayFMODEvent(cage_leave);
             cage.PlayLeave();
         }
 
         void Arrived()
         {
-            Debug.Log("Visitor: arrived");
             if (currentCard == null)
             {
                 Debug.LogError("Arrived but currentCard is null");
@@ -99,7 +96,6 @@ namespace Visitors
 
         void Left()
         {
-            Debug.Log("Visitor: left");
             if (currentVisitor != null)
             {
                 Destroy(currentVisitor);

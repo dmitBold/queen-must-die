@@ -80,7 +80,16 @@ public class Outline : MonoBehaviour {
 
   private bool needsUpdate;
 
-  void Awake() {
+  private bool initialized;
+
+  // Вся тяжёлая работа (материалы, smooth normals) выполняется при первом включении,
+  // а не в Awake: выключенный Outline ничего не создаёт, не читает вершины и не пишет в консоль.
+  void EnsureInitialized() {
+    if (initialized) {
+      return;
+    }
+
+    initialized = true;
 
     // Cache renderers
     renderers = GetComponentsInChildren<Renderer>();
@@ -100,15 +109,20 @@ public class Outline : MonoBehaviour {
   }
 
   void OnEnable() {
-    foreach (var renderer in renderers) {
+    EnsureInitialized();
 
-      // Append outline shaders
+    foreach (var renderer in renderers) {
+      if (renderer == null) {
+        continue;
+      }
+
+      // Append outline shaders (sharedMaterials: не плодим копии материалов объекта)
       var materials = renderer.sharedMaterials.ToList();
 
       materials.Add(outlineMaskMaterial);
       materials.Add(outlineFillMaterial);
 
-      renderer.materials = materials.ToArray();
+      renderer.sharedMaterials = materials.ToArray();
     }
   }
 
@@ -138,7 +152,14 @@ public class Outline : MonoBehaviour {
   }
 
   void OnDisable() {
+    if (!initialized) {
+      return;
+    }
+
     foreach (var renderer in renderers) {
+      if (renderer == null) {
+        continue;
+      }
 
       // Remove outline shaders
       var materials = renderer.sharedMaterials.ToList();
@@ -146,7 +167,7 @@ public class Outline : MonoBehaviour {
       materials.Remove(outlineMaskMaterial);
       materials.Remove(outlineFillMaterial);
 
-      renderer.materials = materials.ToArray();
+      renderer.sharedMaterials = materials.ToArray();
     }
   }
 
@@ -163,6 +184,11 @@ public class Outline : MonoBehaviour {
     var bakedMeshes = new HashSet<Mesh>();
 
     foreach (var meshFilter in GetComponentsInChildren<MeshFilter>()) {
+
+      // Skip filters without a mesh
+      if (meshFilter.sharedMesh == null || !meshFilter.sharedMesh.isReadable) {
+        continue;
+      }
 
       // Skip duplicates
       if (!bakedMeshes.Add(meshFilter.sharedMesh)) {
@@ -182,8 +208,20 @@ public class Outline : MonoBehaviour {
     // Retrieve or generate smooth normals
     foreach (var meshFilter in GetComponentsInChildren<MeshFilter>()) {
 
+      // Skip filters without a mesh
+      if (meshFilter.sharedMesh == null) {
+        continue;
+      }
+
       // Skip if smooth normals have already been adopted
       if (!registeredMeshes.Add(meshFilter.sharedMesh)) {
+        continue;
+      }
+
+      // Меш без Read/Write: вершины недоступны, обводка работает на обычных нормалях (один warning на меш)
+      if (!meshFilter.sharedMesh.isReadable) {
+        //Убрал, пока это не надо. Чтобы не засорять консоль
+        //Debug.LogWarning("Outline: у меша '" + meshFilter.sharedMesh.name + "' выключен Read/Write, smooth normals пропущены.", meshFilter);
         continue;
       }
 
@@ -205,8 +243,18 @@ public class Outline : MonoBehaviour {
     // Clear UV3 on skinned mesh renderers
     foreach (var skinnedMeshRenderer in GetComponentsInChildren<SkinnedMeshRenderer>()) {
 
+      // Skip renderers without a mesh
+      if (skinnedMeshRenderer.sharedMesh == null) {
+        continue;
+      }
+
       // Skip if UV3 has already been reset
       if (!registeredMeshes.Add(skinnedMeshRenderer.sharedMesh)) {
+        continue;
+      }
+
+      // Меш без Read/Write: uv4 и triangles недоступны
+      if (!skinnedMeshRenderer.sharedMesh.isReadable) {
         continue;
       }
 
@@ -273,6 +321,10 @@ public class Outline : MonoBehaviour {
   public void Rebuild()
   {
     //OnDisable();
+    if (!initialized) {
+      return; // всё будет подготовлено при первом включении
+    }
+
     renderers = GetComponentsInChildren<Renderer>(true);
     LoadSmoothNormals();
     //OnEnable();

@@ -138,11 +138,6 @@ public class DayNoteUI : MonoBehaviour, IUIScreen
     {
         TextImage.sprite = note.icon;
 
-        if (note.NotePages[0] == null)
-        {
-            Debug.Log("G&G&G&G&G&G&GG&77777777777");
-        }
-
         dialogueManager.Show(note.NotePages);
     }
 

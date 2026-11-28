@@ -13,6 +13,8 @@ namespace DI
         [SerializeField] private bool _enableInventory;
 
         [Inject] private SaveSystem _saveSystem;
+        // Префаб игрока берётся через [Inject]: Resolve внутри InstallBindings вызывает предупреждение Zenject.
+        [Inject] private PlayerView _playerPrefab;
         //TEST
         [Inject] private IPlayerProvider _playerProvider;
         [Inject] private IFlashlightProvider _flashlightProvider;
@@ -20,8 +22,6 @@ namespace DI
 
         public override void InstallBindings()
         {
-            var playerPrefab = Container.Resolve<PlayerView>();
-
             Vector3 targetPosition = _spawnPoint.position;
             Quaternion targetRotation = _spawnPoint.rotation;
 
@@ -45,10 +45,13 @@ namespace DI
             }
 
             var instance = Container.InstantiatePrefabForComponent<PlayerView>(
-                playerPrefab,
+                _playerPrefab,
                 targetPosition,
                 targetRotation,
-                null);
+                transform);
+            // Явный родитель нужен, чтобы Zenject не искал Context через ContextTransform во время установки (предупреждение).
+            // Сразу возвращаем игрока в корень сцены с сохранением позы.
+            instance.transform.SetParent(null, true);
 
             Container.BindInstance(instance.Flashlight).AsSingle();
             Container.BindInstance(instance.FirstPersonController).AsSingle();

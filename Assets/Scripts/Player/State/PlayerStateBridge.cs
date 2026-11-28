@@ -98,7 +98,6 @@ namespace NightCycle
             FreezePlayer();
             DisableInventoryUI();
             DisableHUD();
-            Debug.Log("[PlayerStateBridge] Игрок подготовлен к смерти");
         }
 
         public void SetupToCutscene()
@@ -121,14 +120,12 @@ namespace NightCycle
 
         /*public void MovePlayer(Transform point)
         {
-            Debug.Log("MOVE");
             var player = _playerProvider.CurrentPlayer;
             player.Position = new Vector3(point.position.x, point.position.y, point.position.z);
         }*/
 
         public void MovePlayer(Transform point)
         {
-            Debug.Log("MOVE");
             var player = _playerProvider.CurrentPlayer;
             var rb = player.Rigidbody;
             CharacterController controller = null;
@@ -139,7 +136,6 @@ namespace NightCycle
 
                 if (controller != null)
                 {
-                    Debug.Log("aaa");
                     controller.enabled = false;
                 }
 
@@ -172,7 +168,6 @@ namespace NightCycle
 
         public void MovePlayerDelay(Transform point, float Delay)
         {
-            Debug.Log("MOVE");
             var player = _playerProvider.CurrentPlayer;
             var rb = player.Rigidbody;
             CharacterController controller = null;
@@ -183,7 +178,6 @@ namespace NightCycle
 
                 if (controller != null)
                 {
-                    Debug.Log("aaa");
                     controller.enabled = false;
                 }
 

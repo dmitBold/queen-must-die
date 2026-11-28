@@ -16,20 +16,11 @@ namespace NightCycle
         public void TriggerSave()
         {
             _saveManager.SaveGame();
-            Debug.Log("[SaveLoadBridge] Вызвано сохранение игры.");
         }
 
         public void TriggerLoad()
         {
-            bool success = _saveManager.LoadGame();
-            if (success)
-            {
-                Debug.Log("[SaveLoadBridge] Вызвана загрузка последнего сейва.");
-            }
-            else
-            {
-                Debug.Log("[SaveLoadBridge] Ошибка загрузки (нет файла).");
-            }
+            _saveManager.LoadGame();
         }
     }
 }

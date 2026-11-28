@@ -311,7 +311,6 @@ namespace NightCycle
         {
             if (Input.GetMouseButtonDown(0) && currentSocket != null && currentSocket.IsEmpty)
             {
-                Debug.Log("SOCKET CLICK!!!");
                 if (inventoryUI != null)
                 {
                     inventoryUI.OpenPartsMenuForSocket(currentSocket, currentAssemblyView);

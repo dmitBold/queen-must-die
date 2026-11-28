@@ -28,13 +28,8 @@ namespace NightCycle
         {
             if (_saveSystem.SessionTriggeredEvents.Contains(_uniqueId))
             {
-                Debug.Log(_uniqueId);
                 if (_restoreNextFrame) StartCoroutine(RestoreNextFrame());
                 else onStateRestored.Invoke();
-            }
-            else
-            {
-                Debug.Log("NOTCONTAINED");
             }
         }
 

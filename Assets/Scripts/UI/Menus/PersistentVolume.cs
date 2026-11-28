@@ -9,7 +9,8 @@ public class PersistentVolume : MonoBehaviour
         if (instance == null)
         {
             instance = this;
-            DontDestroyOnLoad(gameObject);
+            // Вложенный объект переживает загрузку сцен вместе с корнем префаба (ProjectContext): DontDestroyOnLoad допустим только для корня.
+            if (transform.parent == null) DontDestroyOnLoad(gameObject);
         }
         else
         {

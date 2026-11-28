@@ -35,7 +35,6 @@ namespace Core
 
         void TriggerCrisis(WorldState.Stats stat)
         {
-            Debug.Log($"CRISIS STARTED: {stat}");
 
             deck.UnlockCrisisBranch(stat);
         }

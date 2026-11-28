@@ -126,13 +126,11 @@ namespace NightCycle
 
         public void PlayIneractionSound()
         {
-            Debug.Log("sss");
             //TEST
             if (!interact_sound.IsNull)
             {
                 if (play_once)
                 {
-                    Debug.Log("sss");
                    _audioService.PlayFMODEvent(interact_sound);
                     play_once = false;
                 }

@@ -23,7 +23,9 @@ namespace NightCycle
 
         private void Start()
         {
+            if (poses == null) { return; }
             foreach (GameObject pose in poses) {
+                if (pose == null) { return; }
                 pose.SetActive(false);
             }
             poses[0].SetActive(true);

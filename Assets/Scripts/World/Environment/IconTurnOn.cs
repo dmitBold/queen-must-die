@@ -26,8 +26,6 @@ public class IconTurnOn : MonoBehaviour
 
     public void do_fade_in()
     {
-        Debug.Log("ifadein");
-
         // Если что-то уже плавно исчезает или появляется, останавливаем это
         if (fadeCoroutine != null) StopCoroutine(fadeCoroutine);
 

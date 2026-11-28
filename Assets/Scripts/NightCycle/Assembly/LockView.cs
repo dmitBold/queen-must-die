@@ -71,8 +71,6 @@ namespace NightCycle
 
             onLockUnlocked?.Invoke();
             OnInteractionCompleted();
-            
-            Debug.Log("<color=green>Lock unlocked successfully!</color>");
         }
     }
 }

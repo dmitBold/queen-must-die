@@ -37,7 +37,6 @@ namespace Core
 
             if (card != null)
             {
-                Debug.Log($"Warning added for: {stat}");
                 warningQueue.Enqueue(card);
             }
             else

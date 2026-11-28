@@ -261,7 +261,6 @@ namespace NightCycle
         {
             if (Physics.Raycast(transform.position, Vector3.down, out rh, 1.2f, lm))
             {
-                Debug.Log(rh.collider.tag);
                 if (rh.collider.tag == "Wood") Material = 1f;
                 else if (rh.collider.tag == "Cobblestone") Material = 2f;
                 else if (rh.collider.tag == "Cobblestone_Heels") Material = 3f;

@@ -332,7 +332,6 @@ namespace NightCycle
             {
                 isHolding = true;
                 currentInteractable.InteractStartHOLD();
-                Debug.Log("更更更更更更更更");
             }
 
             currentHoldTimer += Time.deltaTime;
@@ -354,7 +353,6 @@ namespace NightCycle
             if (isHolding && !isInteractionProcessed)
             {
                 currentInteractable.InteractResestHOLD();
-                Debug.Log("&*&*&*&*&");
             }
             isHolding = false;
             currentHoldTimer = 0f;

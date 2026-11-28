@@ -12,10 +12,8 @@ namespace UI
             //test
             if (this == null || gameObject == null)
             {
-                UnityEngine.Debug.Log("BAD @ @ @");
                 return;
             }
-            UnityEngine.Debug.Log("GOOD @ @ @");
             //test
             text.text = content;
             transform.position = position;

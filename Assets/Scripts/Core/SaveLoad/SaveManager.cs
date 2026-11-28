@@ -110,12 +110,10 @@ public class SaveManager : MonoBehaviour
     {
         if (Keyboard.current.numpad1Key.wasPressedThisFrame)
         {
-            Debug.Log("SAVE");
             SaveGame();
         }
         if (Keyboard.current.numpad0Key.wasPressedThisFrame)
         {
-            Debug.Log("LOAD");
             LoadGame();
         }
     }
@@ -138,11 +136,6 @@ public class SaveManager : MonoBehaviour
             data.rotY = player.Rotation.y;
             data.rotZ = player.Rotation.z;
             data.rotW = player.Rotation.w;
-            Debug.Log(data.posX + " " + data.posY + " " + data.posZ);
-        }
-        else
-        {
-            Debug.Log("PLAYER_SAVE_IS_NULL");
         }
 
         /*if(_flashlight != null)
@@ -157,7 +150,6 @@ public class SaveManager : MonoBehaviour
         if (fl != null)
         {
             data.Essence = fl.GetEssense();
-            Debug.Log($"ESSENCE SAVED: {data.Essence}");
         }
         else if (_flashlightProvider.PendingEssence.HasValue)
         {
