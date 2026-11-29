@@ -1,3 +1,4 @@
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.Playables;
 
@@ -11,6 +12,12 @@ namespace NightCycle
         public string[] dialoguePages;
         public string[] dialogueNames;
 
+        /// <summary>
+        /// Звук набора текста для каждой реплики, по индексу как dialogueNames.
+        /// Пустой элемент или нехватка элементов — звук по умолчанию из NightTypewriter.
+        /// </summary>
+        [SerializeField] private EventReference[] _typeSounds;
+
         [Tooltip("���������� �� ��������, ���� ���� ������?")]
         public bool pauseTimeline = true;
 
@@ -21,6 +28,7 @@ namespace NightCycle
 
             behaviour.dialoguePages = dialoguePages;
             behaviour.dialogueNames = dialogueNames;
+            behaviour.typeSounds = _typeSounds;
             behaviour.pauseTimeline = pauseTimeline;
 
             return playable;

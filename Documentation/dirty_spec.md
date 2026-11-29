@@ -296,7 +296,7 @@ NightCycle/Dialogue/
 
 DialogueBehaviour — класс для катсцен, проигрывает диалоги в катсценах.
 
-DialogueClip — клип диалога для катсцен, где задаётся текст диалога; связан с DialogueBehaviour.
+DialogueClip — клип диалога для катсцен, где задаётся текст диалога; связан с DialogueBehaviour. Звук набора задаётся на каждую реплику (Type Sounds, по индексу как имена), потому что в одном клипе говорят разные персонажи; пустой элемент — звук по умолчанию из NightTypewriter. Без этого катсцена печатала звуком последнего NPC, с которым говорила Бет.
 
 DialogueGate — новый класс, писал не я. Описание: сначала объект показывает диалог (NightDialogueInteractable), после его прочтения диалог убирается и взаимодействие идёт в обычный Interactable.onInteraction (например, сборка). Повесить Unlock() в NightDialogueInteractable.onDialogueCompleted. Состояние сохраняется через SaveSystem.
 

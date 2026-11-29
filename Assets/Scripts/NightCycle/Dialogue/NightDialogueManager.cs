@@ -21,6 +21,7 @@ namespace NightCycle
 
         private string[] currentPages;
         private string[] currentNames;
+        private EventReference[] _currentTypeSounds;
         private string defaultName = " ";
         private int currentPageIndex;
         private NightDialogueInteractable currentNPC;
@@ -199,7 +200,20 @@ namespace NightCycle
             }
             //
 
+            // В катсцене реплики говорят разные персонажи, поэтому звук меняется на каждой странице.
+            // Без этого печать шла со звуком последнего NPC, с которым говорила Бет.
+            if (currentTimelineDirector != null)
+            {
+                typewriter.SetTypeSound(GetTimelineTypeSound(currentPageIndex));
+            }
+
             typewriter.TypeText(currentPages[currentPageIndex]);
+        }
+
+        private EventReference GetTimelineTypeSound(int pageIndex)
+        {
+            if (_currentTypeSounds == null || pageIndex >= _currentTypeSounds.Length) return default;
+            return _currentTypeSounds[pageIndex];
         }
 
         /*public void EndDialogue()
@@ -303,6 +317,7 @@ namespace NightCycle
             currentNPC = null;
             currentPages = pages;
             currentNames = null;
+            _currentTypeSounds = null;
             currentPageIndex = 0;
 
             if (pauseTimeline && director != null)
@@ -322,7 +337,10 @@ namespace NightCycle
             PlayCurrentPage();
         }
 
-        public void StartTimelineDialogue(string[] pages, string[] dialNames, PlayableDirector director, bool pauseTimeline)
+        /// <summary>
+        /// Показывает реплики клипа таймлайна. typeSounds задают звук набора каждой реплики по индексу; пустой элемент — звук по умолчанию.
+        /// </summary>
+        public void StartTimelineDialogue(string[] pages, string[] dialNames, EventReference[] typeSounds, PlayableDirector director, bool pauseTimeline)
         {
             if (pages == null || pages.Length == 0) return;
 
@@ -338,6 +356,7 @@ namespace NightCycle
             currentNPC = null;
             currentPages = pages;
             currentNames = dialNames;
+            _currentTypeSounds = typeSounds;
             currentPageIndex = 0;
 
             if (pauseTimeline && director != null)

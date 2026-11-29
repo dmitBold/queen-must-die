@@ -1,3 +1,4 @@
+using FMODUnity;
 using UnityEngine.Playables;
 
 namespace NightCycle
@@ -6,6 +7,7 @@ namespace NightCycle
     {
         public string[] dialoguePages;
         public string[] dialogueNames;
+        public EventReference[] typeSounds;
         public bool pauseTimeline;
         private bool hasTriggered = false;
 
@@ -15,7 +17,7 @@ namespace NightCycle
             {
                 PlayableDirector director = playable.GetGraph().GetResolver() as PlayableDirector;
 
-                NightDialogueManager.Instance.StartTimelineDialogue(dialoguePages, dialogueNames, director, pauseTimeline);
+                NightDialogueManager.Instance.StartTimelineDialogue(dialoguePages, dialogueNames, typeSounds, director, pauseTimeline);
 
                 hasTriggered = true;
             }
