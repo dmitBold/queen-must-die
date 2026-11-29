@@ -13,6 +13,12 @@ namespace NightCycle.Puzzles
         public float angleStep = 90f;
         [Tooltip("Целевой угол для решения паззла")]
         public float targetAngle = 180f;
+        /// <summary>
+        /// Дополнительные углы, которые тоже считаются решением (например, когда статуя визуально смотрит на соседнюю в двух положениях).
+        /// Пустой список — верен только targetAngle.
+        /// </summary>
+        [Tooltip("Дополнительные верные углы для решения паззла")]
+        [SerializeField] private float[] _alternativeTargetAngles;
         [Tooltip("Время за которое предмет поворачивается")]
         public float rotationDuration = 0.5f;
 
@@ -61,10 +67,18 @@ namespace NightCycle.Puzzles
 
         public bool IsAtTargetAngle()
         {
-            // Используем Mathf.DeltaAngle для защиты от того, что 90 и -270 - это один и тот же угол.
-            // Сравниваем с погрешностью 0.1f из-за особенностей float.
-            return Mathf.Abs(Mathf.DeltaAngle(CurrentAngle, targetAngle)) < 0.1f;
+            if (IsAtAngle(targetAngle)) return true;
+            if (_alternativeTargetAngles == null) return false;
+            foreach (var angle in _alternativeTargetAngles)
+            {
+                if (IsAtAngle(angle)) return true;
+            }
+            return false;
         }
+
+        // Используем Mathf.DeltaAngle для защиты от того, что 90 и -270 - это один и тот же угол.
+        // Сравниваем с погрешностью 0.1f из-за особенностей float.
+        private bool IsAtAngle(float angle) =>Mathf.Abs(Mathf.DeltaAngle(CurrentAngle, angle)) < 0.1f;
 
         // Метод для загрузки состояния из SaveSystem
         public void SetAngleInstantly(float savedAngle)
