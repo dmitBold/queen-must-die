@@ -305,7 +305,7 @@ namespace Cards
         // Поддержку народов можно ронять до нуля, это ведёт к восстанию, а не к блокировке выбора.
         private static bool IsSpendableStat(WorldState.Stats stat)
         {
-            return stat == WorldState.Stats.WealthStat || stat == WorldState.Stats.OrderStat;
+            return WorldState.IsResourceStat(stat);
         }
 
         //test

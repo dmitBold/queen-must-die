@@ -87,11 +87,14 @@ namespace Core
 
         public HashSet<string> flags = new HashSet<string>();
 
-        [SerializeField] int Wealth = 50;
+        // Казна и армия — расходуемые ресурсы с другой шкалой, чем у народов: старт 1000, без верхней границы.
+        private const int RaceStatMax = 100;
+
+        [SerializeField] int Wealth = 1000;
         [SerializeField] int Snakes = 50;
         [SerializeField] int Wasps = 50;
         [SerializeField] int Spiders = 50;
-        [SerializeField] int Order = 50;
+        [SerializeField] int Order = 1000;
         [SerializeField] int People = 50;
 
 
@@ -161,27 +164,27 @@ namespace Core
             {
                 case Stats.WealthStat:
                     Wealth += value;
-                    Wealth = Mathf.Clamp(Wealth, 0, 100);
+                    Wealth = Mathf.Max(Wealth, 0);
                     break;
                 case Stats.SnakeStat:
                     Snakes += value;
-                    Snakes = Mathf.Clamp(Snakes, 0, 100);
+                    Snakes = Mathf.Clamp(Snakes, 0, RaceStatMax);
                     break;
                 case Stats.SpiderStat:
                     Spiders += value;
-                    Spiders = Mathf.Clamp(Spiders, 0, 100);
+                    Spiders = Mathf.Clamp(Spiders, 0, RaceStatMax);
                     break;
                 case Stats.WaspStat:
                     Wasps += value;
-                    Wasps = Mathf.Clamp(Wasps, 0, 100);
+                    Wasps = Mathf.Clamp(Wasps, 0, RaceStatMax);
                     break;
                 case Stats.OrderStat:
                     Order += value;
-                    Order = Mathf.Clamp(Order, 0, 100);
+                    Order = Mathf.Max(Order, 0);
                     break;
                 case Stats.PeopleStat:
                     People += value;
-                    People = Mathf.Clamp(People, 0, 100);
+                    People = Mathf.Clamp(People, 0, RaceStatMax);
                     break;
             }
             OnStatChanged?.Invoke(stat);
@@ -266,6 +269,14 @@ namespace Core
 
         }
 
+        /// <summary>
+        /// Казна и армия — расходуемые ресурсы: без верхней границы, их нельзя потратить в минус, Глаз их не штрафует.
+        /// </summary>
+        public static bool IsResourceStat(Stats stat)
+        {
+            return stat == Stats.WealthStat || stat == Stats.OrderStat;
+        }
+
         public int GetStatValue(Stats stat)
         {
             switch (stat)
@@ -310,7 +321,8 @@ namespace Core
 
             foreach (Stats stat in System.Enum.GetValues(typeof(Stats)))
             {
-                if (GetStatValue(stat) > 0 && !IsStatLocked(stat))
+                // Глаз штрафует только столпы рас, казну и армию не трогает.
+                if (!IsResourceStat(stat) && GetStatValue(stat) > 0 && !IsStatLocked(stat))
                 {
                     availableStats.Add(stat);
                 }
