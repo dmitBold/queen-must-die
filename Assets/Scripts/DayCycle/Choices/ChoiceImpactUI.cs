@@ -18,11 +18,19 @@ namespace Choices
         [SerializeField] List<ImpactIcon> icons;
         [SerializeField] WorldState worldState;
 
+        /// <summary>
+        /// Показывать ли при наведении на выбор иконки влияния под статами. Временно выключено автором; включить галочкой, чтобы вернуть.
+        /// </summary>
+        [SerializeField] private bool _isPreviewEnabled = false;
+
 
         public void Show(Choice choice)
         {
             foreach (var icon in icons)
                 icon.HideImmediate();
+
+            if (!_isPreviewEnabled)
+                return;
 
             foreach (var effect in choice.effects)
             {

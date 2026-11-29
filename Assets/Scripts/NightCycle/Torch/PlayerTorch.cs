@@ -76,7 +76,7 @@ namespace NightCycle
 
         [Header("Подсказка про бросок")]
         [TextArea(1, 2)]
-        [SerializeField] private string _throwHintText = "H — выкинуть";
+        [SerializeField] private string _throwHintText = "H – выкинуть";
         [SerializeField] private float _throwHintDuration = 4f;
         [SerializeField] private float _throwHintFade = 0.5f;
 
