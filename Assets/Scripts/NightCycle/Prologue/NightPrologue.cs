@@ -27,6 +27,9 @@ namespace NightCycle
         /// <summary>Лестницы, которые стоят только до катсцены.</summary>
         [SerializeField] private GameObject[] _prologueStairs;
 
+        /// <summary>Взаимодействия, которые работают только после катсцены (например, ворота KingBlockGate). До неё выключены.</summary>
+        [SerializeField] private Interactable[] _afterInteractables;
+
         private WorldEventSaver _saver;
         private bool _isPlaying;
 
@@ -71,6 +74,7 @@ namespace NightCycle
         private void ApplyPrologueState()
         {
             SetStairs(true);
+            SetAfterInteractables(false);
 
             foreach (HallGuide.Step step in _hallGuide.steps)
             {
@@ -89,6 +93,7 @@ namespace NightCycle
         private void ApplyAfterState()
         {
             SetStairs(false);
+            SetAfterInteractables(true);
             DisableTrigger();
             _afterState.SetActive(true);
             _hallGuide.enabled = true;
@@ -99,6 +104,16 @@ namespace NightCycle
             foreach (GameObject stairs in _prologueStairs)
             {
                 if (stairs != null) stairs.SetActive(active);
+            }
+        }
+
+        private void SetAfterInteractables(bool active)
+        {
+            foreach (Interactable interactable in _afterInteractables)
+            {
+                if (interactable == null) continue;
+                if (!active) interactable.DisableOutline();
+                interactable.enabled = active;
             }
         }
 
