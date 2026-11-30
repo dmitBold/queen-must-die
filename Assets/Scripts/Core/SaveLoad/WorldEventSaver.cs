@@ -39,6 +39,9 @@ namespace NightCycle
             onStateRestored.Invoke();
         }
 
+        /// <summary>—обытие уже записано в текущей сессии. Ќужно тем, кто должен до своего Start решить, восстанавливать ли состо€ние: пор€док Start между объектами не гарантирован.</summary>
+        public bool IsTriggered => !string.IsNullOrEmpty(_uniqueId) && _saveSystem.SessionTriggeredEvents.Contains(_uniqueId);
+
         public void SaveEventState()
         {
             if (string.IsNullOrEmpty(_uniqueId)) return;

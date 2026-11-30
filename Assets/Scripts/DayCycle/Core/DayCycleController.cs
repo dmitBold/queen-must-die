@@ -30,6 +30,15 @@ namespace Core
         public UnityEvent onDayEnded;
         //test
 
+        /// <summary>
+        /// Событие «день окончен, игрок свободен у трона». Если оно восстановлено из сохранения, день не начинается:
+        /// сцену в это состояние переводит onStateRestored самого события.
+        /// </summary>
+        [SerializeField] private WorldEventSaver _dayEndedEvent;
+
+        /// <summary>Вызывается в Start, когда день действительно начинается (не восстановлен как оконченный).</summary>
+        [SerializeField] private UnityEvent _onDayStarted;
+
         [Inject]
         public void Constructor(WorldState state)
         {
@@ -287,6 +296,12 @@ namespace Core
 
         void Start()
         {
+            // Выходим до настройки курсора: в восстановленном состоянии игрок ходит, и курсор должен остаться захваченным.
+            if (_dayEndedEvent != null && _dayEndedEvent.IsTriggered)
+                return;
+
+            _onDayStarted.Invoke();
+
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             HUDController.instance.DisableInteractionText();
