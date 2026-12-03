@@ -112,7 +112,7 @@ namespace NightCycle
             foreach (Interactable interactable in _afterInteractables)
             {
                 if (interactable == null) continue;
-                if (!active) interactable.DisableOutline();
+                if (!active) HideOutline(interactable);
                 interactable.enabled = active;
             }
         }
@@ -120,8 +120,15 @@ namespace NightCycle
         private void DisableTrigger()
         {
             if (_trigger == null) return;
-            _trigger.DisableOutline();
+            HideOutline(_trigger);
             _trigger.enabled = false;
+        }
+
+        // Interactable гасит Outline в своём Start и только там узнаёт о нём, поэтому его DisableOutline до Start ничего не делает.
+        // Выключенный до своего Start Interactable его уже не получит, и обводка горела бы постоянно.
+        private static void HideOutline(Interactable interactable)
+        {
+            if (interactable.TryGetComponent(out Outline outline)) outline.enabled = false;
         }
 
         private static void LightFires(System.Collections.Generic.List<FireIgnition> fires)
