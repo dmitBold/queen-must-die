@@ -204787,8 +204787,12 @@ PrefabInstance:
       value: Rom Ptolemy
       objectReference: {fileID: 0}
     - target: {fileID: 636230424730110289, guid: 8a549f349933d764ca680657e2e3b63f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 636230424730110289, guid: 8a549f349933d764ca680657e2e3b63f, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: Interactable
       objectReference: {fileID: 0}
     - target: {fileID: 892839218508337788, guid: 8a549f349933d764ca680657e2e3b63f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -205556,6 +205560,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 636230424730110289, guid: 8a549f349933d764ca680657e2e3b63f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1694000815}
+    - targetCorrespondingSourceObject: {fileID: 636230424730110289, guid: 8a549f349933d764ca680657e2e3b63f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1694000820}
+    - targetCorrespondingSourceObject: {fileID: 636230424730110289, guid: 8a549f349933d764ca680657e2e3b63f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1694000819}
+    - targetCorrespondingSourceObject: {fileID: 636230424730110289, guid: 8a549f349933d764ca680657e2e3b63f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1694000818}
   m_SourcePrefab: {fileID: 100100000, guid: 8a549f349933d764ca680657e2e3b63f, type: 3}
 --- !u!4 &1694000810 stripped
 Transform:
@@ -205621,6 +205634,143 @@ CapsuleCollider:
   m_Height: 1.9
   m_Direction: 1
   m_Center: {x: 0, y: 0.95, z: 0}
+--- !u!114 &1694000818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1694000814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92ae4df52642e6e4db21ec3c5344329f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightCycle.WorldEventSaver
+  _uniqueId: 22209735-42d4-4270-a835-7e12e34691c1
+  onStateRestored:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1694000820}
+        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  _restoreNextFrame: 0
+--- !u!114 &1694000819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1694000814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4a47048d6186a645af0e59e512ba0c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightCycle.NightDialogueInteractable
+  dialoguePages:
+  - "\u041C\u043E\u044F \u043F\u0440\u0438\u043D\u0446\u0435\u0441\u0441\u0430, \u043F\u0440\u043E\u0448\u0443,
+    \u043D\u0435 \u0433\u043E\u0432\u043E\u0440\u0438\u0442\u0435 \u043E\u0442\u0446\u0443,
+    \u043E \u0447\u0451\u043C \u044F \u0432\u0430\u0441 \u043F\u0440\u043E\u0441\u0438\u043B."
+  - "\u041E\u043D \u043F\u043E\u0437\u0432\u043E\u043B\u044F\u0435\u0442 \u0438\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u0442\u044C
+    \u0437\u0430\u043C\u043E\u043A \u0442\u043E\u043B\u044C\u043A\u043E \u0438\u0437\u0431\u0440\u0430\u043D\u043D\u044B\u043C."
+  - "\u0422\u0435\u043B\u0430 \u043F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0438\u0445
+    \u0438\u0437\u0431\u0440\u0430\u043D\u043D\u044B\u0445 \u0432\u0441\u0451 \u0435\u0449\u0451
+    \u0432\u044B\u043D\u043E\u0441\u044F\u0442 \u0438\u0437 \u043F\u0435\u0449\u0435\u0440."
+  dialogueNames:
+  - "\u0420\u043E\u043C \u041F\u0442\u043E\u043B\u0435\u043C\u0435\u0439"
+  - "\u0420\u043E\u043C \u041F\u0442\u043E\u043B\u0435\u043C\u0435\u0439"
+  - "\u0420\u043E\u043C \u041F\u0442\u043E\u043B\u0435\u043C\u0435\u0439"
+  interact_sound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  typeSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  dialogue_sounds: []
+  dialogue_sounds_index: 0
+  onDialogueCompleted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1694000818}
+        m_TargetAssemblyTypeName: NightCycle.WorldEventSaver, Assembly-CSharp
+        m_MethodName: SaveEventState
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1694000820}
+        m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
+--- !u!114 &1694000820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1694000814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da4328d574033de448b5e1f85afe1f11, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightCycle.Interactable
+  message: "\u0420\u043E\u043C \u041F\u0442\u043E\u043B\u0435\u043C\u0435\u0439"
+  onInteraction:
+    m_PersistentCalls:
+      m_Calls: []
+  delay: 0
+  LateInteraction:
+    m_PersistentCalls:
+      m_Calls: []
+  triggerLate: 0
+  startHOLD:
+    m_PersistentCalls:
+      m_Calls: []
+  resetHOLD:
+    m_PersistentCalls:
+      m_Calls: []
+  assemblyController: {fileID: 0}
+  interactionType: 0
+  holdDuration: 1
+  interact_sound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!4 &1694080375 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -5237348769940612833, guid: 6e6718b48408fe14bbaf4553645cdbd7, type: 3}
@@ -238640,6 +238790,22 @@ MonoBehaviour:
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+  - flag: GUARD_NOT_IN_LIBRARY
+    Event:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1694000814}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
