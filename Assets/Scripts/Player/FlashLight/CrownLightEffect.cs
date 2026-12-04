@@ -6,7 +6,7 @@ namespace NightCycle
 {
     /// <summary>
     /// Визуал света короны: плавно проявляет и гасит прожектор, объёмный конус и частицы.
-    /// Включается и выключается только через PlayerFlashlight.
+    /// На короне включается и выключается только через PlayerFlashlight; тот же визуал стоит на магическом барьере HoM.
     /// </summary>
     public class CrownLightEffect : MonoBehaviour
     {

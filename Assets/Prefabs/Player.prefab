@@ -417,6 +417,7 @@ GameObject:
   - component: {fileID: 2544127867496622020}
   - component: {fileID: 2931145278583831260}
   - component: {fileID: 3313499309760999473}
+  - component: {fileID: 7946330320075070883}
   m_Layer: 0
   m_Name: Player Camera
   m_TagString: MainCamera
@@ -524,6 +525,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
   nonRigidbodyVelocity: 0
   attenuationObject: {fileID: 0}
+--- !u!114 &7946330320075070883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3305109169647983864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b2d199b96b516448144ab30fb26aed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseListener
+  ApplyAfter: 2
+  ChannelMask: 1
+  Gain: 1
+  Use2DDistance: 0
+  UseCameraSpace: 1
+  SignalCombinationMode: 0
+  ReactionSettings:
+    m_SecondaryNoise: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    Duration: 1
+    m_NoiseOffsets: {x: 0, y: 0, z: 0}
 --- !u!1 &6951213798720070645
 GameObject:
   m_ObjectHideFlags: 0
@@ -1300,7 +1325,8 @@ MonoBehaviour:
   spotLight: {fileID: 8414727837169556082}
   coneRenderer: {fileID: 3640697368908062889}
   particles: {fileID: 3123538708157921865}
-  fadeDuration: 1
+  fadeInDuration: 0.25
+  fadeOutDuration: 1
 --- !u!23 &3640697368908062889 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 4978883345551115749, guid: c03fff3dd7c965346beba14a69b8a80a, type: 3}
