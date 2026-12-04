@@ -6412,6 +6412,46 @@ PrefabInstance:
       propertyPath: loadingUI
       value: 
       objectReference: {fileID: 885394216}
+    - target: {fileID: 8694903572658350758, guid: a8ee292e72f2347458ce5b567c5baec9, type: 3}
+      propertyPath: _doorOpenSound.Path
+      value: event:/Scenes/NightSycle/Door Loading/Load Start
+      objectReference: {fileID: 0}
+    - target: {fileID: 8694903572658350758, guid: a8ee292e72f2347458ce5b567c5baec9, type: 3}
+      propertyPath: _doorCloseSound.Path
+      value: event:/Scenes/NightSycle/Door Loading/Load End
+      objectReference: {fileID: 0}
+    - target: {fileID: 8694903572658350758, guid: a8ee292e72f2347458ce5b567c5baec9, type: 3}
+      propertyPath: _doorOpenSound.Guid.Data1
+      value: -1108089781
+      objectReference: {fileID: 0}
+    - target: {fileID: 8694903572658350758, guid: a8ee292e72f2347458ce5b567c5baec9, type: 3}
+      propertyPath: _doorOpenSound.Guid.Data2
+      value: 1076309882
+      objectReference: {fileID: 0}
+    - target: {fileID: 8694903572658350758, guid: a8ee292e72f2347458ce5b567c5baec9, type: 3}
+      propertyPath: _doorOpenSound.Guid.Data3
+      value: 1344606850
+      objectReference: {fileID: 0}
+    - target: {fileID: 8694903572658350758, guid: a8ee292e72f2347458ce5b567c5baec9, type: 3}
+      propertyPath: _doorOpenSound.Guid.Data4
+      value: 1917245859
+      objectReference: {fileID: 0}
+    - target: {fileID: 8694903572658350758, guid: a8ee292e72f2347458ce5b567c5baec9, type: 3}
+      propertyPath: _doorCloseSound.Guid.Data1
+      value: 603140596
+      objectReference: {fileID: 0}
+    - target: {fileID: 8694903572658350758, guid: a8ee292e72f2347458ce5b567c5baec9, type: 3}
+      propertyPath: _doorCloseSound.Guid.Data2
+      value: 1330909316
+      objectReference: {fileID: 0}
+    - target: {fileID: 8694903572658350758, guid: a8ee292e72f2347458ce5b567c5baec9, type: 3}
+      propertyPath: _doorCloseSound.Guid.Data3
+      value: 2115188397
+      objectReference: {fileID: 0}
+    - target: {fileID: 8694903572658350758, guid: a8ee292e72f2347458ce5b567c5baec9, type: 3}
+      propertyPath: _doorCloseSound.Guid.Data4
+      value: 949067513
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14192,6 +14232,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 17.07
       objectReference: {fileID: 0}
+    - target: {fileID: 7120183165119036611, guid: ffcf7adac101ae74aabfced8c4944ea2, type: 3}
+      propertyPath: m_TagString
+      value: Interactable
+      objectReference: {fileID: 0}
+    - target: {fileID: 7120183165119036639, guid: ffcf7adac101ae74aabfced8c4944ea2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483643
+      objectReference: {fileID: 0}
     - target: {fileID: 7294392689792537538, guid: ffcf7adac101ae74aabfced8c4944ea2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.59
@@ -14481,13 +14529,127 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8969567180102731567, guid: ffcf7adac101ae74aabfced8c4944ea2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 981168644}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7120183165119036611, guid: ffcf7adac101ae74aabfced8c4944ea2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1877528448}
+    - targetCorrespondingSourceObject: {fileID: 7120183165119036611, guid: ffcf7adac101ae74aabfced8c4944ea2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1877528447}
+    - targetCorrespondingSourceObject: {fileID: 7120183165119036611, guid: ffcf7adac101ae74aabfced8c4944ea2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1877528446}
   m_SourcePrefab: {fileID: 100100000, guid: ffcf7adac101ae74aabfced8c4944ea2, type: 3}
 --- !u!4 &1877528444 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8969567180102731567, guid: ffcf7adac101ae74aabfced8c4944ea2, type: 3}
   m_PrefabInstance: {fileID: 1877528443}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1877528445 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7120183165119036611, guid: ffcf7adac101ae74aabfced8c4944ea2, type: 3}
+  m_PrefabInstance: {fileID: 1877528443}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1877528446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1877528445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da4328d574033de448b5e1f85afe1f11, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightCycle.Interactable
+  message: "\u0412\u043E\u0439\u0442\u0438"
+  onInteraction:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 526313014}
+        m_TargetAssemblyTypeName: NightCycle.WorldEventSaver, Assembly-CSharp
+        m_MethodName: ClearEventState
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 432606200}
+        m_TargetAssemblyTypeName: NightCycle.LevelLoader, Assembly-CSharp
+        m_MethodName: LoadNext
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  delay: 0
+  LateInteraction:
+    m_PersistentCalls:
+      m_Calls: []
+  triggerLate: 0
+  startHOLD:
+    m_PersistentCalls:
+      m_Calls: []
+  resetHOLD:
+    m_PersistentCalls:
+      m_Calls: []
+  assemblyController: {fileID: 0}
+  interactionType: 0
+  holdDuration: 1
+  interact_sound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+--- !u!114 &1877528447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1877528445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 0.5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!65 &1877528448
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1877528445}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.59998906, y: 11.309162, z: 3.720002}
+  m_Center: {x: -0.20193505, y: 5.5964932, z: -1.7256292}
 --- !u!1 &1879927931
 GameObject:
   m_ObjectHideFlags: 0
@@ -15442,6 +15604,10 @@ PrefabInstance:
       value: "\u0412\u044B\u0437\u0432\u0430\u0442\u044C \u043B\u0438\u0444\u0442"
       objectReference: {fileID: 0}
     - target: {fileID: 339754167779777572, guid: 6fb1f5f1d88aa6d4683bcfd49707f888, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 339754167779777572, guid: 6fb1f5f1d88aa6d4683bcfd49707f888, type: 3}
       propertyPath: interact_sound.Path
       value: event:/Scenes/Day/Cage arrive
       objectReference: {fileID: 0}
@@ -15601,9 +15767,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90
       objectReference: {fileID: 0}
+    - target: {fileID: 1224062301555359317, guid: 6fb1f5f1d88aa6d4683bcfd49707f888, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3105709325782308898, guid: 6fb1f5f1d88aa6d4683bcfd49707f888, type: 3}
       propertyPath: m_Name
       value: Lever
+      objectReference: {fileID: 0}
+    - target: {fileID: 3105709325782308898, guid: 6fb1f5f1d88aa6d4683bcfd49707f888, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15627,7 +15801,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 1992923362}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: da4328d574033de448b5e1f85afe1f11, type: 3}
   m_Name: 
