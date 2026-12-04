@@ -3712,6 +3712,13 @@ MonoBehaviour:
   smoke: []
   glowMeshes: []
   sound: {fileID: 0}
+  _igniteSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   igniteDuration: 1.2
   igniteLight:
     serializedVersion: 2
@@ -30543,6 +30550,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!114 &353695622
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49239,6 +49248,7 @@ MonoBehaviour:
   rotationAxis: {x: 0, y: 1, z: 0}
   angleStep: -45
   targetAngle: 45
+  _alternativeTargetAngles: []
   rotationDuration: 1
 --- !u!114 &511797800
 MonoBehaviour:
@@ -56440,6 +56450,7 @@ MonoBehaviour:
   rotationAxis: {x: 0, y: 1, z: 0}
   angleStep: -45
   targetAngle: -45
+  _alternativeTargetAngles: []
   rotationDuration: 1
 --- !u!114 &588576820
 MonoBehaviour:
@@ -68056,6 +68067,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!114 &676601943
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -80711,6 +80724,7 @@ MonoBehaviour:
   rotationAxis: {x: 0, y: 1, z: 0}
   angleStep: -45
   targetAngle: -45
+  _alternativeTargetAngles: []
   rotationDuration: 1
 --- !u!114 &799715745
 MonoBehaviour:
@@ -88218,6 +88232,8 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!114 &846177210
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -91464,6 +91480,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!114 &893689898
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -96454,6 +96472,7 @@ MonoBehaviour:
   rotationAxis: {x: 0, y: 1, z: 0}
   angleStep: -45
   targetAngle: 180
+  _alternativeTargetAngles: []
   rotationDuration: 1
 --- !u!1 &967907349
 GameObject:
@@ -96979,15 +96998,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Core.ShadowLightBudget
   _maxShadowedLights: 6
+  _maxShadowMaps: 30
+  _atlasFill: 0.75
   _focus: {fileID: 0}
   _minIntensity: 3
   _maxRange: 40
   _cullBeyondShadowDistance: 1
   _ignoreTag: IgnoreShadowBudget
+  _fadeTime: 0.5
+  _stickiness: 0.8
   _rankInterval: 0.2
   _rescanInterval: 2
   _jumpDistance: 4
-  _stickiness: 0.8
 --- !u!4 &973766528
 Transform:
   m_ObjectHideFlags: 0
@@ -102377,6 +102399,8 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!114 &1031870230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -109733,6 +109757,8 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!114 &1133642639
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -124995,6 +125021,8 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!114 &1208426892
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -133486,6 +133514,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!114 &1333834773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137239,6 +137269,8 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!114 &1353258355
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142365,6 +142397,13 @@ MonoBehaviour:
   smoke: []
   glowMeshes: []
   sound: {fileID: 0}
+  _igniteSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   igniteDuration: 1.2
   igniteLight:
     serializedVersion: 2
@@ -154982,6 +155021,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!114 &1515462651
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -173545,6 +173586,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!114 &1636985769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190713,6 +190756,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!114 &1809288844
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -200601,6 +200646,8 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!114 &1905921632
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202981,6 +203028,8 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!114 &1929824865
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -254524,6 +254573,13 @@ MonoBehaviour:
   - {fileID: 1080051527363772909}
   glowMeshes: []
   sound: {fileID: 0}
+  _igniteSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   igniteDuration: 1.2
   igniteLight:
     serializedVersion: 2
@@ -257171,6 +257227,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!65 &1194766289663676388
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -281052,6 +281110,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!4 &2572462195974864468
 Transform:
   m_ObjectHideFlags: 0
@@ -292224,13 +292284,15 @@ MonoBehaviour:
       Data2: 1332803161
       Data3: 325508231
       Data4: -459563895
-    Path: event:/UI/General Text
+    Path: event:/UI/Text/General Text
   dialogue_sounds: []
   dialogue_sounds_index: 0
   onDialogueCompleted:
     m_PersistentCalls:
       m_Calls: []
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!23 &3181510232613263101
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -320863,6 +320925,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!64 &4631924638106753044
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -330524,6 +330588,13 @@ MonoBehaviour:
   smoke: []
   glowMeshes: []
   sound: {fileID: 0}
+  _igniteSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   igniteDuration: 1.2
   igniteLight:
     serializedVersion: 2
@@ -333749,6 +333820,8 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!4 &5343609038756385928
 Transform:
   m_ObjectHideFlags: 0
@@ -360567,6 +360640,13 @@ MonoBehaviour:
   smoke: []
   glowMeshes: []
   sound: {fileID: 0}
+  _igniteSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   igniteDuration: 1.2
   igniteLight:
     serializedVersion: 2
@@ -369099,6 +369179,13 @@ MonoBehaviour:
   smoke: []
   glowMeshes: []
   sound: {fileID: 0}
+  _igniteSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   igniteDuration: 1.2
   igniteLight:
     serializedVersion: 2
@@ -376833,6 +376920,30 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  _openSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  _closeSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  _shutSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  _onOpenStarted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &7514357381117975337
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -413088,6 +413199,13 @@ MonoBehaviour:
   smoke: []
   glowMeshes: []
   sound: {fileID: 0}
+  _igniteSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   igniteDuration: 1.2
   igniteLight:
     serializedVersion: 2
@@ -416830,6 +416948,30 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  _openSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  _closeSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  _shutSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  _onOpenStarted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &8700397433137669248
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -420863,6 +421005,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   triggerEventOnlyOnce: 1
+  _headTurnDuration: 0.6
+  _headFollowSmoothTime: 0.25
 --- !u!114 &8885300639943190945
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -427703,6 +427847,30 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  _openSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  _closeSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  _shutSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  _onOpenStarted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &9217261839709586820
 MonoBehaviour:
   m_ObjectHideFlags: 0

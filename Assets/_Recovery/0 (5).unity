@@ -17067,6 +17067,7 @@ MonoBehaviour:
   - {fileID: 6368460}
   - {fileID: 770316286}
   - {fileID: 54528977}
+  canvasGroups: []
   onImagesFadein:
     m_PersistentCalls:
       m_Calls:
@@ -19618,6 +19619,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  _dayEndedEvent: {fileID: 0}
+  _onDayStarted:
+    m_PersistentCalls:
+      m_Calls: []
   currentSlotIndex: 0
 --- !u!1 &494661770
 GameObject:
@@ -19900,8 +19905,20 @@ MonoBehaviour:
   cage: {fileID: 1661197476}
   visitorSlot: {fileID: 1318450322}
   currentCard: {fileID: 0}
-  cage_arrive: {fileID: 8300000, guid: dd3cd31751fb6d1429e1cfa3940a88bf, type: 3}
-  cage_leave: {fileID: 8300000, guid: 45d1323ece0f87e4690b7ae38b06bbcd, type: 3}
+  cage_arrive:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  cage_leave:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!1001 &511582694
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20677,6 +20694,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatUI
   background: {fileID: 770316286}
   fill: {fileID: 54528977}
+  counter: {fileID: 0}
   visualData: {fileID: 11400000, guid: ce78f3c32c7f5234f99ba6ddf41f0466, type: 2}
   worldStateManual: {fileID: 1205996424}
   smoothSpeed: 5
@@ -21213,7 +21231,13 @@ MonoBehaviour:
           m_StringArgument: show
           m_BoolArgument: 0
         m_CallState: 2
-  triggerSound: {fileID: 0}
+  triggerSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   disable: 0
 --- !u!65 &545066832
 BoxCollider:
@@ -21931,6 +21955,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatUI
   background: {fileID: 755577285}
   fill: {fileID: 1035425588}
+  counter: {fileID: 0}
   visualData: {fileID: 11400000, guid: 04f4dd86a06cd6e40abd807270722ed4, type: 2}
   worldStateManual: {fileID: 1205996424}
   smoothSpeed: 5
@@ -21989,6 +22014,7 @@ MonoBehaviour:
   - {fileID: 1035425588}
   - {fileID: 1876694410}
   - {fileID: 542510858}
+  canvasGroups: []
   onImagesFadein:
     m_PersistentCalls:
       m_Calls:
@@ -26991,9 +27017,22 @@ MonoBehaviour:
   customSpawnPosition: {x: 0, y: 0, z: 0}
   customSpawnEuler: {x: 0, y: 0, z: 0}
   useCustomSpawn: 0
-  loadingUI: {fileID: 1582009169}
-  showUI: 1
   transition: {fileID: 1707222196}
+  _fadeOutDuration: 1
+  _doorOpenSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  _doorCloseSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!4 &752879621
 Transform:
   m_ObjectHideFlags: 0
@@ -39725,7 +39764,13 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  triggerSound: {fileID: 0}
+  triggerSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   disable: 0
 --- !u!1 &996703702
 GameObject:
@@ -41574,7 +41619,13 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  triggerSound: {fileID: 0}
+  triggerSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   disable: 0
 --- !u!65 &1072338901
 BoxCollider:
@@ -42049,7 +42100,13 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  triggerSound: {fileID: 0}
+  triggerSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   disable: 1
 --- !u!4 &1105217270 stripped
 Transform:
@@ -45681,13 +45738,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NightCycle.NightTypewriter
   dialogueText: {fileID: 1244751388}
   typingDelay: 0.01
+  defaulTtypeSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   typeSound:
     Guid:
       Data1: 2038725471
       Data2: 1134353487
       Data3: 1427374212
       Data4: 872564125
-    Path: event:/UI/Text
+    Path: event:/UI/Text/Base text
   TextingParameterName: IsTyping
   textEffectComponent: {fileID: 1244751386}
 --- !u!114 &1244751388
@@ -46453,7 +46517,13 @@ MonoBehaviour:
           m_StringArgument: show
           m_BoolArgument: 0
         m_CallState: 2
-  triggerSound: {fileID: 0}
+  triggerSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   disable: 0
 --- !u!4 &1274621150
 Transform:
@@ -52879,6 +52949,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c55e11353bf99b4a84f6625d4ea877d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryUI
+  screenId: {fileID: 0}
   panel: {fileID: 1093578546}
   rootCanvas: {fileID: 1932417517}
   descriptionText: {fileID: 0}
@@ -52890,7 +52961,6 @@ MonoBehaviour:
   partSlotPrefab: {fileID: 0}
   test_items: []
   DayUI: {fileID: 0}
-  canOpen: 1
 --- !u!1 &1455370884
 GameObject:
   m_ObjectHideFlags: 0
@@ -53951,6 +54021,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatUI
   background: {fileID: 1876694410}
   fill: {fileID: 542510858}
+  counter: {fileID: 0}
   visualData: {fileID: 11400000, guid: 8c617dd836af6464298c727557b5fab5, type: 2}
   worldStateManual: {fileID: 1205996424}
   smoothSpeed: 5
@@ -54188,6 +54259,7 @@ MonoBehaviour:
   displayDuration: 3
   fadeDuration: 0.5
   showOnStart: 0
+  showOnceFlag: 
 --- !u!1001 &1535895272
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -55933,7 +56005,13 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  triggerSound: {fileID: 0}
+  triggerSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   disable: 1
 --- !u!65 &1590753620
 BoxCollider:
@@ -57055,6 +57133,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimRewind
   animator: {fileID: 1620959601}
   rewindSpeed: -5
+  forwardSpeed: 1
   cleanStateName: Clean_Father
   idleStateName: idle
 --- !u!114 &1620959604
@@ -57635,6 +57714,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b426e41b9a1e4d45a628e2651d61854, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayNoteUI
+  screenId: {fileID: 0}
   panel: {fileID: 219766780}
   NoteSlotParent: {fileID: 76765161}
   NoteSlotPrefab: {fileID: 170690607658339504, guid: 863077273901c6e4d988c1f19ec51fba, type: 3}
@@ -57644,7 +57724,6 @@ MonoBehaviour:
   rootCanvas: {fileID: 0}
   isOpen: 0
   isTextOpen: 0
-  canOpen: 1
   dialogueManager: {fileID: 1652231360}
   NoteManager: {fileID: 1652231359}
 --- !u!114 &1652231359
@@ -62292,7 +62371,13 @@ MonoBehaviour:
           m_StringArgument: show
           m_BoolArgument: 0
         m_CallState: 2
-  triggerSound: {fileID: 0}
+  triggerSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   disable: 0
 --- !u!4 &1826388598
 Transform:
@@ -62358,6 +62443,7 @@ MonoBehaviour:
   displayDuration: 3
   fadeDuration: 0.5
   showOnStart: 0
+  showOnceFlag: 
 --- !u!1 &1828671593
 GameObject:
   m_ObjectHideFlags: 0
@@ -62487,6 +62573,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueController
   view: {fileID: 1828953327}
+  DefaultTypeSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   cg: {fileID: 0}
 --- !u!114 &1828953327
 MonoBehaviour:
@@ -62878,6 +62971,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatUI
   background: {fileID: 152495457}
   fill: {fileID: 245316987}
+  counter: {fileID: 0}
   visualData: {fileID: 11400000, guid: cb35e98ccbfa52b4ea052d2bc6895f30, type: 2}
   worldStateManual: {fileID: 1205996424}
   smoothSpeed: 5
@@ -65255,6 +65349,7 @@ MonoBehaviour:
   - {fileID: 1024592947}
   - {fileID: 1242958723}
   worldState: {fileID: 1205996424}
+  _isPreviewEnabled: 0
 --- !u!1 &1940274107 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100000, guid: d119f9920a8205b45b1e51485a2163a5, type: 3}
@@ -68784,6 +68879,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatUI
   background: {fileID: 416655966}
   fill: {fileID: 299619283}
+  counter: {fileID: 0}
   visualData: {fileID: 11400000, guid: 1dfe7a99469fa0c46962abeae16e1f22, type: 2}
   worldStateManual: {fileID: 1205996424}
   smoothSpeed: 5
@@ -70358,7 +70454,13 @@ MonoBehaviour:
           m_StringArgument: show
           m_BoolArgument: 0
         m_CallState: 2
-  triggerSound: {fileID: 0}
+  triggerSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   disable: 0
 --- !u!4 &2074410539
 Transform:
@@ -72423,6 +72525,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatUI
   background: {fileID: 66863484}
   fill: {fileID: 6368460}
+  counter: {fileID: 0}
   visualData: {fileID: 11400000, guid: 63cc7e487a01a294db98c15e4e06f433, type: 2}
   worldStateManual: {fileID: 1205996424}
   smoothSpeed: 5

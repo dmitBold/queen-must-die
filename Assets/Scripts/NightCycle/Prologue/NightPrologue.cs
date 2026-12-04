@@ -30,6 +30,9 @@ namespace NightCycle
         /// <summary>Взаимодействия, которые работают только после катсцены (например, ворота KingBlockGate). До неё выключены.</summary>
         [SerializeField] private Interactable[] _afterInteractables;
 
+        /// <summary>Замки, которые открываются после катсцены (например, створки двери вечной лестницы). До неё заперты так, как стоят в сцене.</summary>
+        [SerializeField] private LockObject[] _afterUnlocks;
+
         private WorldEventSaver _saver;
         private bool _isPlaying;
 
@@ -95,6 +98,11 @@ namespace NightCycle
             SetStairs(false);
             SetAfterInteractables(true);
             DisableTrigger();
+
+            foreach (LockObject lockObject in _afterUnlocks)
+            {
+                if (lockObject != null) lockObject.Unlock();
+            }
             _afterState.SetActive(true);
             _hallGuide.enabled = true;
         }
