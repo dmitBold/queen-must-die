@@ -5,7 +5,7 @@
 			<value>Eye Vanish</value>
 		</property>
 		<property name="outputFormat">
-			<value>1</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{889e443c-6347-458c-8551-eb86aea0b632}</destination>
@@ -95,6 +95,11 @@
 		<property name="volume">
 			<value>-7</value>
 		</property>
+		<relationship name="modulators">
+			<destination>{3315cd64-f97b-4db4-86f5-de5e6ed1c0b0}</destination>
+			<destination>{7e5ab7a1-b3b0-453c-bb7f-020ccad31c39}</destination>
+			<destination>{cadb4224-d8e4-436b-bd3a-f7a7635b0a5d}</destination>
+		</relationship>
 		<relationship name="audioFile">
 			<destination>{ab990e18-cfbf-4b0c-932d-121435b660ed}</destination>
 		</relationship>
@@ -116,10 +121,35 @@
 	<object class="MixerBusEffectChain" id="{bb103dd3-64da-43c6-b3fd-e85326aaf915}">
 		<relationship name="effects">
 			<destination>{173e3b38-bd4c-4f96-a1b2-c7be82213598}</destination>
+			<destination>{ec435d83-6792-49b4-9c3c-a2aba223a4fd}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{b07c14d3-0792-4d17-83bf-0c5336687e12}" />
 	<object class="MixerBusFader" id="{2fd4736d-9ea8-46fb-95bf-56b56999249b}" />
+	<object class="RandomizerModulator" id="{3315cd64-f97b-4db4-86f5-de5e6ed1c0b0}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>pitch</value>
+		</property>
+		<property name="amount">
+			<value>7</value>
+		</property>
+	</object>
+	<object class="RandomizerModulator" id="{7e5ab7a1-b3b0-453c-bb7f-020ccad31c39}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>volume</value>
+		</property>
+		<property name="amount">
+			<value>4.4000001</value>
+		</property>
+	</object>
+	<object class="RandomizerModulator" id="{cadb4224-d8e4-436b-bd3a-f7a7635b0a5d}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>startOffset</value>
+		</property>
+		<property name="amount">
+			<value>9</value>
+		</property>
+	</object>
 	<object class="MixerBusEffectChain" id="{9bc8fc3d-7dd7-407d-9504-557f0c6a8325}">
 		<relationship name="effects">
 			<destination>{0879de44-0c18-4686-b3e6-a7c23f652e5f}</destination>
@@ -127,5 +157,6 @@
 	</object>
 	<object class="MixerBusPanner" id="{ec05c7eb-6281-4785-acf2-c66b64e2dbf1}" />
 	<object class="MixerBusFader" id="{173e3b38-bd4c-4f96-a1b2-c7be82213598}" />
+	<object class="SpatialiserEffect" id="{ec435d83-6792-49b4-9c3c-a2aba223a4fd}" />
 	<object class="MixerBusFader" id="{0879de44-0c18-4686-b3e6-a7c23f652e5f}" />
 </objects>
