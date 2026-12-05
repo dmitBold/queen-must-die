@@ -6,6 +6,7 @@ using NightCycle;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Playables;
 using Visitors;
 using Zenject;
 using static Cards.CardManager;
@@ -38,6 +39,15 @@ namespace Core
 
         /// <summary>Вызывается в Start, когда день действительно начинается (не восстановлен как оконченный).</summary>
         [SerializeField] private UnityEvent _onDayStarted;
+
+        /// <summary>
+        /// Вступительная катсцена дня. Её запускает _onDayStarted; день начинается, когда таймлайн остановится.
+        /// Таймлайн должен сам закончиться в затемнение. Пусто — день начинается сразу.
+        /// </summary>
+        [SerializeField] private PlayableDirector _introCutscene;
+
+        /// <summary>Сколько секунд экран проявляется из затемнения после вступительной катсцены.</summary>
+        [SerializeField] private float _introFadeInDuration = 1f;
 
         [Inject]
         public void Constructor(WorldState state)
@@ -322,6 +332,16 @@ namespace Core
             //test
             cardManager.OnAnyChoiceResolved += FinishChoice;
 
+            if (_introCutscene != null && _introCutscene.state == PlayState.Playing)
+                _introCutscene.stopped += OnIntroFinished;
+            else
+                StartDay();
+        }
+
+        private void OnIntroFinished(PlayableDirector director)
+        {
+            director.stopped -= OnIntroFinished;
+            FadeController.Instance.FadeToClear(_introFadeInDuration);
             StartDay();
         }
 
