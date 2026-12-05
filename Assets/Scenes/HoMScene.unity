@@ -1449,6 +1449,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 556459861369751388, guid: 17940eebc6e2883498c3b544d3220fdc, type: 3}
+      propertyPath: InitialModule.startSizeY.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 556459861369751388, guid: 17940eebc6e2883498c3b544d3220fdc, type: 3}
+      propertyPath: InitialModule.startSizeZ.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6917661950771098826, guid: 17940eebc6e2883498c3b544d3220fdc, type: 3}
       propertyPath: _restPositions.Array.size
       value: 16
@@ -1970,8 +1978,8 @@ MonoBehaviour:
   NonRigidbodyVelocity: 0
   Params: []
   OverrideAttenuation: 0
-  OverrideMinDistance: 0
-  OverrideMaxDistance: 20
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 35
 --- !u!114 &158031873
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6963,6 +6971,37 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!1 &688276031
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 688276032}
+  m_Layer: 0
+  m_Name: Door knock
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &688276032
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 688276031}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.245, y: 0.85, z: 7.403}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1811466095}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &695834606
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8257,15 +8296,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4379276163588916207, guid: 3142a80b0a2c5244b95498c1a9a868ae, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.8768606
+      value: -0.8768607
       objectReference: {fileID: 0}
     - target: {fileID: 4379276163588916207, guid: 3142a80b0a2c5244b95498c1a9a868ae, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.3438426
+      value: 1.3438427
       objectReference: {fileID: 0}
     - target: {fileID: 4379276163588916207, guid: 3142a80b0a2c5244b95498c1a9a868ae, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.5941417
+      value: 3.594142
       objectReference: {fileID: 0}
     - target: {fileID: 4379276163588916207, guid: 3142a80b0a2c5244b95498c1a9a868ae, type: 3}
       propertyPath: m_LocalRotation.w
@@ -20200,11 +20239,11 @@ MonoBehaviour:
   CollisionTag: 
   EventReference:
     Guid:
-      Data1: 566271538
-      Data2: 1180463590
-      Data3: 1820833200
-      Data4: 1987031510
-    Path: event:/Scenes/Hom/Door Knock
+      Data1: 1492886305
+      Data2: 1198772906
+      Data3: -204546144
+      Data4: -1756812114
+    Path: event:/Test
   Event: 
   EventPlayTrigger: 0
   EventStopTrigger: 0
@@ -20246,7 +20285,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 688276032}
   m_Father: {fileID: 589877322}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!320 &1811466096
@@ -20284,6 +20324,8 @@ PlayableDirector:
     value: {fileID: 362553305}
   - key: {fileID: 1869940840764009851, guid: e911e43bb81c27d4da8cf7749c373b7b, type: 2}
     value: {fileID: 1666348425}
+  - key: {fileID: 2855085388562557319, guid: e911e43bb81c27d4da8cf7749c373b7b, type: 2}
+    value: {fileID: 688276031}
   m_ExposedReferences:
     m_References: []
 --- !u!114 &1811466097
@@ -22836,6 +22878,46 @@ PrefabInstance:
     - target: {fileID: 6229177264099137306, guid: 01dd6edeb82a7aa43bd41bca34101c0a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8834335237715989733, guid: 01dd6edeb82a7aa43bd41bca34101c0a, type: 3}
+      propertyPath: EyeAppearance.Path
+      value: event:/Scenes/Hom/Eye/Eye Notice
+      objectReference: {fileID: 0}
+    - target: {fileID: 8834335237715989733, guid: 01dd6edeb82a7aa43bd41bca34101c0a, type: 3}
+      propertyPath: EyeDisappearance.Path
+      value: event:/Scenes/Hom/Eye/Eye Vanish
+      objectReference: {fileID: 0}
+    - target: {fileID: 8834335237715989733, guid: 01dd6edeb82a7aa43bd41bca34101c0a, type: 3}
+      propertyPath: EyeAppearance.Guid.Data1
+      value: 177662072
+      objectReference: {fileID: 0}
+    - target: {fileID: 8834335237715989733, guid: 01dd6edeb82a7aa43bd41bca34101c0a, type: 3}
+      propertyPath: EyeAppearance.Guid.Data2
+      value: 1157706254
+      objectReference: {fileID: 0}
+    - target: {fileID: 8834335237715989733, guid: 01dd6edeb82a7aa43bd41bca34101c0a, type: 3}
+      propertyPath: EyeAppearance.Guid.Data3
+      value: -1377817690
+      objectReference: {fileID: 0}
+    - target: {fileID: 8834335237715989733, guid: 01dd6edeb82a7aa43bd41bca34101c0a, type: 3}
+      propertyPath: EyeAppearance.Guid.Data4
+      value: 5436890
+      objectReference: {fileID: 0}
+    - target: {fileID: 8834335237715989733, guid: 01dd6edeb82a7aa43bd41bca34101c0a, type: 3}
+      propertyPath: EyeDisappearance.Guid.Data1
+      value: 1820681950
+      objectReference: {fileID: 0}
+    - target: {fileID: 8834335237715989733, guid: 01dd6edeb82a7aa43bd41bca34101c0a, type: 3}
+      propertyPath: EyeDisappearance.Guid.Data2
+      value: 1318297148
+      objectReference: {fileID: 0}
+    - target: {fileID: 8834335237715989733, guid: 01dd6edeb82a7aa43bd41bca34101c0a, type: 3}
+      propertyPath: EyeDisappearance.Guid.Data3
+      value: 855239069
+      objectReference: {fileID: 0}
+    - target: {fileID: 8834335237715989733, guid: 01dd6edeb82a7aa43bd41bca34101c0a, type: 3}
+      propertyPath: EyeDisappearance.Guid.Data4
+      value: -293265139
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

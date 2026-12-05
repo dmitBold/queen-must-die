@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using Zenject;
+using FMOD;
+using FMODUnity;
 
 namespace NightCycle
 {
@@ -50,6 +52,10 @@ namespace NightCycle
         [Tooltip("Длительность финального растворения, сек")]
         [SerializeField] private float _evaporateTime = 1.8f;
 
+        [Header("Звук")]
+        [SerializeField] public EventReference EyeAppearance;
+        [SerializeField] public EventReference EyeDisappearance;
+
         private readonly Collider[] _overlaps = new Collider[OverlapBufferSize];
         private readonly RaycastHit[] _rayHits = new RaycastHit[OverlapBufferSize];
         private readonly List<Bounds> _propBounds = new List<Bounds>();
@@ -95,6 +101,7 @@ namespace NightCycle
 
         private void Evaporate()
         {
+          //  PlayEyeEvent(EyeDisappearance);
             Restart(DissolveRoutine(1f, _evaporateTime));
         }
 
@@ -102,6 +109,11 @@ namespace NightCycle
         {
             if (_routine != null) StopCoroutine(_routine);
             _routine = StartCoroutine(routine);
+        }
+
+        private void PlayEyeEvent(EventReference ev)
+        {
+            RuntimeManager.PlayOneShot(ev, transform.position);
         }
 
         private IEnumerator HauntRoutine()
@@ -114,17 +126,19 @@ namespace NightCycle
                     if (!_warned)
                     {
                         _warned = true;
-                        Debug.LogWarning("EyeApparition: нет подходящей точки за спиной игрока, ищем дальше.", this);
+                       // Debug.LogWarning("EyeApparition: нет подходящей точки за спиной игрока, ищем дальше.", this);
                     }
                     yield return new WaitForSeconds(RetryInterval);
                 }
 
                 transform.position = spot;
+                PlayEyeEvent(EyeAppearance);
                 yield return DissolveRoutine(0f, _appearTime);
 
                 while (Vector3.ProjectOnPlane(_body.position - transform.position, Vector3.up).sqrMagnitude > _keepOutDistance * _keepOutDistance)
                     yield return null;
 
+                PlayEyeEvent(EyeDisappearance);
                 yield return DissolveRoutine(1f, _relocateFadeTime);
             }
         }
