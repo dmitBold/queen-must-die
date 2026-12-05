@@ -5,7 +5,7 @@
 			<value>Rune Activation</value>
 		</property>
 		<property name="outputFormat">
-			<value>1</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{06c3908f-8d09-4e72-b7d7-1fbe4b37ba80}</destination>
@@ -116,6 +116,8 @@
 	<object class="MixerBusEffectChain" id="{c0ba40bd-7b20-47c4-b050-79c5e637a8ec}">
 		<relationship name="effects">
 			<destination>{2e1395df-8688-43d2-9981-b2d11531ec1f}</destination>
+			<destination>{a5455d87-c59c-4873-a45d-d01295198ed7}</destination>
+			<destination>{dd1369dd-5049-42d6-a3d1-e787d5e3baf0}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{58252122-c599-4ff3-bc2a-b251a0e7003c}" />
@@ -127,5 +129,14 @@
 	</object>
 	<object class="MixerBusPanner" id="{550fb436-97b2-4f6a-8806-85497f7124f2}" />
 	<object class="MixerBusFader" id="{2e1395df-8688-43d2-9981-b2d11531ec1f}" />
+	<object class="SpatialiserEffect" id="{a5455d87-c59c-4873-a45d-d01295198ed7}" />
+	<object class="ThreeEQEffect" id="{dd1369dd-5049-42d6-a3d1-e787d5e3baf0}">
+		<property name="lowGain">
+			<value>-5</value>
+		</property>
+		<property name="midGain">
+			<value>-3.5</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{7b86ce1a-99fd-4c6b-b2c0-71822564d89d}" />
 </objects>

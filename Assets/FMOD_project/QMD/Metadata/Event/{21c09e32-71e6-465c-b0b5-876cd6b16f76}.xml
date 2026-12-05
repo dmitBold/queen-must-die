@@ -56,7 +56,11 @@
 			<destination>{dd0f59a9-5804-4982-aa89-b2ad5b777fbe}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{6a76fbd7-187a-40a4-bc97-791a01a386dc}" />
+	<object class="EventAutomatableProperties" id="{6a76fbd7-187a-40a4-bc97-791a01a386dc}">
+		<property name="maximumDistance">
+			<value>35</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{c1c41d8e-311a-4c45-ad9d-460a130fd15c}" />
 	<object class="GroupTrack" id="{00fc0d5a-28b1-48ac-94c1-c98a0cc161a9}">
 		<relationship name="modules">
@@ -72,6 +76,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{bbfa8bcc-eafc-41f0-869a-bfeef6356dbf}">
+		<property name="volume">
+			<value>5</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{0e925800-2fc8-4ef3-b318-ef5a3ee94c9a}</destination>
 		</relationship>
@@ -113,6 +120,8 @@
 	<object class="MixerBusEffectChain" id="{0e925800-2fc8-4ef3-b318-ef5a3ee94c9a}">
 		<relationship name="effects">
 			<destination>{59732d16-1338-41b9-8393-32f2744685d7}</destination>
+			<destination>{e2f4c727-5860-4c09-857e-40ed3b0c9b3b}</destination>
+			<destination>{ccb37255-0ae6-47cd-81f1-30943e1e4eea}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{3f8bb2ea-3dd0-4312-bf51-7a21c6562551}" />
@@ -120,11 +129,18 @@
 	<object class="MixerBusEffectChain" id="{0730525b-a5ab-4a61-98a2-6783a8df4297}">
 		<relationship name="effects">
 			<destination>{abaddb13-fc3b-482a-924a-bc5f6edbc31c}</destination>
-			<destination>{2da1d8a2-31d1-4e4b-996a-aff78c9e101d}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{8f86e398-5a94-44e9-9cf8-feac19a6afaa}" />
 	<object class="MixerBusFader" id="{59732d16-1338-41b9-8393-32f2744685d7}" />
+	<object class="SpatialiserEffect" id="{e2f4c727-5860-4c09-857e-40ed3b0c9b3b}" />
+	<object class="SFXReverbEffect" id="{ccb37255-0ae6-47cd-81f1-30943e1e4eea}">
+		<property name="decayTime">
+			<value>750</value>
+		</property>
+		<property name="wetLevel">
+			<value>-13.5</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{abaddb13-fc3b-482a-924a-bc5f6edbc31c}" />
-	<object class="SpatialiserEffect" id="{2da1d8a2-31d1-4e4b-996a-aff78c9e101d}" />
 </objects>
