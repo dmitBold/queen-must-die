@@ -1,5 +1,7 @@
 using System.Collections;
 using Core;
+using FMOD.Studio;
+using FMODUnity;
 using UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -28,6 +30,9 @@ namespace NightCycle
         private SaveManager _saveManager;
         private SceneTransitionService _transitionService;
 
+        public EventReference HiveTriggerEvent;
+        public EventReference ScreamEvent;
+
         /// <summary>Идёт ли сцена смерти.</summary>
         public bool IsPlaying { get; private set; }
 
@@ -46,6 +51,9 @@ namespace NightCycle
             if (IsPlaying) return;
             IsPlaying = true;
             StartCoroutine(PlayRoutine());
+            RuntimeManager.PlayOneShot(HiveTriggerEvent);
+
+            RuntimeManager.PlayOneShot(ScreamEvent);
         }
 
         private IEnumerator PlayRoutine()
