@@ -31,6 +31,12 @@ namespace NightCycle
         private bool hasTriggeredEvent = false;
         //test
 
+        [Header("Открытие и закрытие диалога")]
+        /// <summary>Вызывается при каждом открытии диалога, например чтобы персонаж начал говорить.</summary>
+        [SerializeField] private UnityEvent _onDialogueStarted;
+        /// <summary>Вызывается при каждом закрытии диалога: и после последней реплики, и при выходе из него раньше.</summary>
+        [SerializeField] private UnityEvent _onDialogueClosed;
+
         [Header("Взгляд на игрока")]
         /// <summary>Сколько секунд голова поворачивается к игроку в начале диалога и возвращается после него.</summary>
         [SerializeField] private float _headTurnDuration = 0.6f;
@@ -94,6 +100,7 @@ namespace NightCycle
             if (HUDController.instance != null) HUDController.instance.DisableInteractionText();
             StartLookingAtPlayer();
             PlayIneractionSound();
+            _onDialogueStarted?.Invoke();
 
             NightDialogueManager.Instance.StartDialogue(this, dialoguePages, dialogueNames, typeSound, () =>
             {
@@ -108,6 +115,7 @@ namespace NightCycle
         {
             _isLookingAtPlayer = false;
             NightDialogueManager.Instance.ForceEndDialogue();
+            _onDialogueClosed?.Invoke();
         }
 
         private void StartLookingAtPlayer()
