@@ -62,6 +62,11 @@ namespace UI
         public IReadOnlyList<UIScreenId> ScreenIds => _screenIds;
 
         /// <summary>
+        /// Вызывается после смены открытого окна. Аргумент — идентификатор нового окна или null, если все окна закрыты.
+        /// </summary>
+        public event Action<UIScreenId> CurrentScreenChanged;
+
+        /// <summary>
         /// Истина, пока идёт переход через сцену загрузки или она активна. Окна и ввод в это время игнорируются.
         /// </summary>
         public bool IsLoading => _transitionService.IsTransitioning || _isLoadingSceneActive;
@@ -215,6 +220,7 @@ namespace UI
             }
 
             Recompute();
+            CurrentScreenChanged?.Invoke(id);
             return true;
         }
 
@@ -470,6 +476,7 @@ namespace UI
             _current = null;
             _currentId = null;
             screen.Close();
+            CurrentScreenChanged?.Invoke(null);
             return true;
         }
 
