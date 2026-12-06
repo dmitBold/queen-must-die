@@ -1,5 +1,6 @@
 using NightCycle;
 using UnityEngine;
+using UnityEngine.Animations.Rigging;
 using UnityEngine.Playables;
 using Zenject;
 
@@ -25,6 +26,15 @@ public class AlexanderHeadLook : MonoBehaviour
     /// <summary>За сколько секунд взгляд переходит на новую цель. 0 — мгновенно.</summary>
     [SerializeField, Min(0f)] private float _retargetDuration = 0.5f;
 
+    /// <summary>Риг головы, вес которого плавно меняет SetFollowing. Пусто — вес рига скрипт не трогает.</summary>
+    [SerializeField] private Rig _rig;
+
+    /// <summary>За сколько секунд SetFollowing(true) доводит вес рига до 1.</summary>
+    [SerializeField, Min(0f)] private float _rigFadeDuration = 1f;
+
+    /// <summary>За сколько секунд SetFollowing(false) доводит вес рига до 0, то есть как долго голова отворачивается.</summary>
+    [SerializeField, Min(0f)] private float _rigFadeOutDuration = 1f;
+
     // Optional: префаб стоит и в катсценах, где игрок может быть не забинжен.
     [InjectOptional] private FirstPersonController _player;
 
@@ -32,6 +42,8 @@ public class AlexanderHeadLook : MonoBehaviour
     private Transform _currentTarget;
     private Vector3 _blendFrom;
     private float _blendElapsed;
+    private bool _rigControlled;
+    private float _rigTargetWeight;
 
     /// <summary>Смотреть на указанный объект вместо игрока и цели для чтения, например на камеру катсцены поимки.</summary>
     public void LookAt(Transform target)
@@ -39,8 +51,26 @@ public class AlexanderHeadLook : MonoBehaviour
         _overrideTarget = target;
     }
 
+    /// <summary>
+    /// Плавно включает или выключает слежение головы через вес рига _rig. Включение заодно включает сам компонент:
+    /// на сидящем Александре он выключен до катсцены, а вне её голову ведёт NightDialogueInteractable.
+    /// </summary>
+    public void SetFollowing(bool follow)
+    {
+        _rigControlled = true;
+        _rigTargetWeight = follow ? 1f : 0f;
+        if (follow) enabled = true;
+    }
+
     private void Update()
     {
+        if (_rigControlled && _rig != null)
+        {
+            float duration = _rigTargetWeight > 0f ? _rigFadeDuration : _rigFadeOutDuration;
+            float step = duration > 0f ? Time.deltaTime / duration : 1f;
+            _rig.weight = Mathf.MoveTowards(_rig.weight, _rigTargetWeight, step);
+        }
+
         if (_lookTarget == null)
         {
             return;
