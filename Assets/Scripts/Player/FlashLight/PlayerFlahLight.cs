@@ -1,5 +1,7 @@
-using System.Collections;
 using Core;
+using FMOD.Studio;
+using FMODUnity;
+using System.Collections;
 using UnityEngine;
 using Zenject;
 
@@ -49,6 +51,11 @@ namespace NightCycle
         [SerializeField] private float essenceDrainPerSecond = 0.5f;
         [SerializeField] private float uiFadeDuration = 0.5f; // Настройка скорости анимации текста
 
+        [Header("CrownSounds (FMOD)")]
+        [SerializeField] private EventReference FirstActivationSound;
+        [SerializeField] private EventReference ActivationSound;
+        private bool first_use = true;
+
         public bool blockEssense = false;
         public bool blockUI = false;
 
@@ -92,9 +99,33 @@ namespace NightCycle
                 else if (currentEssence > 0 && IsEssenceObtained())
                 {
                     TurnOnCrown();
+                    PlayCrownSound();
                     ShowFirstUseHint();
                 }
             }
+        }
+
+        private void PlayCrownSound()
+        {
+            EventReference targetSound;
+            string parameterName;
+
+            if (first_use)
+            {
+                targetSound = FirstActivationSound;
+                parameterName = "Crounching";
+                first_use = false;
+            }
+            else
+            {
+                targetSound = ActivationSound;
+                parameterName = "Crounching";
+            }
+
+            EventInstance instance = RuntimeManager.CreateInstance(targetSound);
+            instance.setParameterByName(parameterName, 1f);
+            instance.start();
+            instance.release();
         }
 
         private void ProcessEssence()
