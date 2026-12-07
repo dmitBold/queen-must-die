@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 8411479665512441087}
   - component: {fileID: 5086084161814094729}
   - component: {fileID: 5439702741017780981}
+  - component: {fileID: 5210997190171538769}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -198,6 +199,35 @@ MonoBehaviour:
   _throwHintText: "H \u2013 \u0432\u044B\u043A\u0438\u043D\u0443\u0442\u044C"
   _throwHintDuration: 4
   _throwHintFade: 0.5
+--- !u!114 &5210997190171538769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 587563254775125431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da96b6ee5e4fd1348bd45b74cf5dcf3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightCycle.FallDeath
+  _deadlyHeight: 9
+  _duration: 1.5
+  _collapseDuration: 0.5
+  _fadeDuration: 0.5
+  _groundCameraHeight: 0.25
+  _roll: 80
+  _pitch: 10
+  _impactSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  _characterController: {fileID: 1127454649717024361}
+  _playerStateController: {fileID: 8411479665512441087}
+  _player: {fileID: 281060584833038633}
 --- !u!1 &1635382380957145471
 GameObject:
   m_ObjectHideFlags: 0
