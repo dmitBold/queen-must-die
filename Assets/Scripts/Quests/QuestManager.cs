@@ -118,6 +118,21 @@ public bool HasQuest(Quest quest)
         }
     }
 
+    /// <summary>
+    /// Завершает квест с любого этапа без уведомлений о пропущенных этапах: только итоговое «квест выполнен».
+    /// </summary>
+    public void CompleteQuest(Quest quest)
+    {
+        var progress = GetQuestProgress(quest);
+        if (progress == null || progress.IsCompleted) return;
+
+        if (progress.Quest.QuestStages != null && progress.Quest.QuestStages.Count > 0)
+            progress.CurrentStageIndex = progress.Quest.QuestStages.Count - 1;
+        progress.IsCompleted = true;
+        OnQuestFinished?.Invoke(quest);
+        OnQuestPoolChanged?.Invoke();
+    }
+
     public void DeleteQuest(Quest quest)
     {
         var progress = GetQuestProgress(quest);

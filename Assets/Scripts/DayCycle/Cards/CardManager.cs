@@ -283,6 +283,11 @@ namespace Cards
                 return ChoiceAvailability.CustomBlocked;
             }
 
+            if (choice.requiredFlags != null && choice.requiredFlags.Any(flag => !worldState.HasFlag(flag)))
+            {
+                return ChoiceAvailability.MissingFlag;
+            }
+
             foreach (var effect in choice.effects)
             {
                 if (effect.type == CardEffectType.ModifyStat)

@@ -44,6 +44,9 @@ namespace Cards
         [Tooltip("Забрать требуемый предмет из инвентаря при выборе")]
         public bool consumeRequiredItem = true;
 
+        [Tooltip("Выбор недоступен, пока в WorldState нет всех этих флагов")]
+        public List<string> requiredFlags;
+
         [Tooltip("Если включено, факт выдачи наград этого выбора сохраняется (флаг в WorldState) и они выдаются один раз за всю игру. " +
                  "Если выключено, награды выдаются при каждом выборе, как раньше. Требуемый предмет списывается в любом случае.")]
         public bool saveGrantStatus = false;

@@ -8,7 +8,8 @@ using Zenject;
 /// Второй этап наступает после любого решения по ExcavationCard2: оба выбора ставят флаг, и компонент переносит его
 /// в общий WorldState, поэтому если решение принято до разговора с Ромом, квест выдаётся сразу со второго этапа.
 /// Третий этап наступает при прочтении любого из писем в пещерах Cave Day 1 (OnLetterRead): там стоит свой экземпляр
-/// компонента без доков. Этапы только растут.
+/// компонента без доков; он же ставит флаг знания о смерти Филадельфа (MarkPhiladelphusDead). Этапы только растут.
+/// В DayCycle третий экземпляр слушает CardManager дня и завершает квест, когда карта Рома ставит флаг отчёта.
 /// </summary>
 public class ForbiddenArchaeologyQuest : MonoBehaviour
 {
@@ -18,19 +19,32 @@ public class ForbiddenArchaeologyQuest : MonoBehaviour
     [SerializeField] private Quest _quest;
 
     /// <summary>
-    /// CardManager доков, в которых принимается решение по ExcavationCard2. Пуст в сцене без доков (Cave Day 1),
-    /// где компонент только принимает прочтение писем.
+    /// CardManager, чьи решения слушает компонент: доков в King block Day (ExcavationCard2) или дня в DayCycle
+    /// (карта Рома). Пуст в Cave Day 1, где компонент только принимает письма и труп.
     /// </summary>
     [SerializeField] private CardManager _cardManager;
 
     /// <summary>
     /// StateManager, в который пишет CardManager доков (его поле World State Manual). В King block Day доки
-    /// намеренно работают с локальным состоянием сцены, а не с общим WorldState. Назначается вместе с CardManager.
+    /// намеренно работают с локальным состоянием сцены, а не с общим WorldState. Нужен только в King block Day: в DayCycle
+    /// CardManager дня пишет в общий WorldState, и поле пустое.
     /// </summary>
     [SerializeField] private WorldState _docsWorldState;
 
     /// <summary>Флаг, который ставят оба выбора ExcavationCard2 (поле Add Flags). Должен совпадать с картой.</summary>
     [SerializeField] private string _excavationDecidedFlag = "quest:forbidden_archaeology:caves";
+
+    /// <summary>Флаг в общем WorldState: квест взят. По нему в День 1 приходит Ром (RequiredFlags его карты).</summary>
+    [SerializeField] private string _questTakenFlag = "quest:forbidden_archaeology:taken";
+
+    /// <summary>
+    /// Флаг в общем WorldState: Бет знает о смерти Филадельфа (осмотрела труп или прочла его письмо).
+    /// Открывает ответ «Он мёртв» в карте Рома.
+    /// </summary>
+    [SerializeField] private string _philadelphusDeadFlag = "quest:forbidden_archaeology:philadelphus_dead";
+
+    /// <summary>Флаг, который ставят итоговые выборы карты Рома в День 1. По нему квест завершается.</summary>
+    [SerializeField] private string _reportedFlag = "quest:forbidden_archaeology:reported";
 
     private QuestManager _quests;
     private WorldState _worldState;
@@ -47,8 +61,6 @@ public class ForbiddenArchaeologyQuest : MonoBehaviour
         if (_cardManager == null) return;
 
         _cardManager.OnAnyChoiceResolved += OnChoiceResolved;
-        if (_docsWorldState == null)
-            Debug.LogError($"{name}: не назначен StateManager доков, решение по карте не будет учтено.", this);
     }
 
     private void OnDisable()
@@ -62,6 +74,7 @@ public class ForbiddenArchaeologyQuest : MonoBehaviour
         if (_quests == null || _quest == null || _quests.HasQuest(_quest)) return;
 
         _quests.AddQuest(_quest, IsExcavationDecided() ? FindCavesStage : 0);
+        _worldState?.AddFlag(_questTakenFlag);
     }
 
     /// <summary>
@@ -78,8 +91,18 @@ public class ForbiddenArchaeologyQuest : MonoBehaviour
         _quests.AdvanceQuest(_quest);
     }
 
+    /// <summary>
+    /// Отмечает, что Бет знает о смерти Филадельфа; вызывается из событий трупа и его письма в Cave Day 1.
+    /// </summary>
+    public void MarkPhiladelphusDead()
+    {
+        _worldState?.AddFlag(_philadelphusDeadFlag);
+    }
+
     private void OnChoiceResolved()
     {
+        CompleteIfReported();
+
         // Локальное состояние доков не сохраняется, поэтому решение переносится в общий WorldState:
         // по нему квест выдаётся сразу со второго этапа, в том числе после загрузки.
         if (_docsWorldState != null && _worldState != null && _docsWorldState.HasFlag(_excavationDecidedFlag))
@@ -93,6 +116,14 @@ public class ForbiddenArchaeologyQuest : MonoBehaviour
         if (progress == null || progress.IsCompleted || progress.CurrentStageIndex >= FindCavesStage) return;
 
         _quests.AdvanceQuest(_quest);
+    }
+
+    // Рому можно отчитаться с любого этапа (например, не открыв комнату), поэтому квест завершается сразу.
+    private void CompleteIfReported()
+    {
+        if (_quests == null || _quest == null || _worldState == null || !_worldState.HasFlag(_reportedFlag)) return;
+
+        _quests.CompleteQuest(_quest);
     }
 
     private bool IsExcavationDecided()
