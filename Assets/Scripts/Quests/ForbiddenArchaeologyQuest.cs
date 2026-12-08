@@ -8,12 +8,13 @@ using Zenject;
 /// Второй этап наступает после любого решения по ExcavationCard2: оба выбора ставят флаг, и компонент переносит его
 /// в общий WorldState, поэтому если решение принято до разговора с Ромом, квест выдаётся сразу со второго этапа.
 /// Третий этап наступает при прочтении любого из писем в пещерах Cave Day 1 (OnLetterRead): там стоит свой экземпляр
-/// компонента без доков; он же ставит флаг знания о смерти Филадельфа (MarkPhiladelphusDead). Этапы только растут.
+/// компонента без доков; он же переводит квест на этап отчёта при подборе пальца (OnFingerPicked) и ставит флаг знания о смерти Филадельфа (MarkPhiladelphusDead). Этапы только растут.
 /// В DayCycle третий экземпляр слушает CardManager дня и завершает квест, когда карта Рома ставит флаг отчёта.
 /// </summary>
 public class ForbiddenArchaeologyQuest : MonoBehaviour
 {
     private const int FindCavesStage = 1;
+    private const int ReportStage = 3;
 
     /// <summary>Ассет квеста «Запретная археология».</summary>
     [SerializeField] private Quest _quest;
@@ -89,6 +90,21 @@ public class ForbiddenArchaeologyQuest : MonoBehaviour
         if (progress == null || progress.IsCompleted || progress.CurrentStageIndex != FindCavesStage) return;
 
         _quests.AdvanceQuest(_quest);
+    }
+
+    /// <summary>
+    /// Переводит квест на этап «Сообщите Рому…»; вызывается при подборе указательного пальца в Cave Day 1.
+    /// Если палец взят раньше письма, пропущенные этапы засчитываются по очереди. На этапе отчёта и позже ничего не делает.
+    /// </summary>
+    public void OnFingerPicked()
+    {
+        if (_quests == null || _quest == null) return;
+
+        QuestProgress progress = _quests.GetActiveQuests().Find(q => q.Quest == _quest);
+        while (progress != null && !progress.IsCompleted && progress.CurrentStageIndex < ReportStage)
+        {
+            _quests.AdvanceQuest(_quest);
+        }
     }
 
     /// <summary>
