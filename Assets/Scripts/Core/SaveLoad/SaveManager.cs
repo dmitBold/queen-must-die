@@ -106,8 +106,10 @@ public class SaveManager : MonoBehaviour
         }
     }
 
+#if QMD_DEBUG_KEYS
     private void Update()
     {
+        if (Keyboard.current == null) return;
         if (Keyboard.current.numpad1Key.wasPressedThisFrame)
         {
             SaveGame();
@@ -117,6 +119,7 @@ public class SaveManager : MonoBehaviour
             LoadGame();
         }
     }
+#endif
 
     public void SaveGame()
     {

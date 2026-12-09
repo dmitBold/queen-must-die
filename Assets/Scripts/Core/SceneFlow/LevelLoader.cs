@@ -48,6 +48,7 @@ namespace NightCycle
 
         private bool _isFadingOut;
 
+#if QMD_DEBUG_KEYS
         void Update()
         {
             if (Input.GetKeyDown(KeyCode.P))
@@ -55,6 +56,7 @@ namespace NightCycle
                 LoadNext();
             }
         }
+#endif
 
         /// <summary>Затемняет экран через CrossFade и переходит в targetScene через сцену загрузки.</summary>
         public void LoadNext()

@@ -117,6 +117,7 @@ namespace Inventory
                 else if (scroll < 0f) ScrollList(1);
             }
 
+#if QMD_DEBUG_KEYS
             if (Input.GetKeyDown(KeyCode.B))
             {
                 // DEBUG: B - все основы и детали из ItemDatabase (+ test_items), которых ещё нет в инвентаре
@@ -131,6 +132,7 @@ namespace Inventory
                     inventory.AddItem(item);
                 }
             }
+#endif
         }
 
         public void Open()

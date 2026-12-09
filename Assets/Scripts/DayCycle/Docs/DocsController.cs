@@ -61,10 +61,12 @@ namespace Core
             //StartDocs();
         }
 
+#if QMD_DEBUG_KEYS
         private void Update()
         {
             if (Input.GetKeyDown(KeyCode.T)) EndDocs();
         }
+#endif
 
         public void StartDocs()
         {

@@ -75,6 +75,7 @@ namespace NightCycle
                 ToggleInteraction();
             }
             //дкъ реярнб - онрнл сапюрэ нрйкчвемхе опхжекю!!!
+#if QMD_DEBUG_KEYS
             if (Input.GetKeyDown(KeyCode.Alpha1))
             {
                 if (HUDController.instance.CrosshairImage.isActiveAndEnabled)
@@ -86,6 +87,7 @@ namespace NightCycle
                     HUDController.instance.SetCrosshairActivity(true);
                 }
             }
+#endif
         }
 
         private void TryInteract()

@@ -76,6 +76,7 @@ namespace Core
         DayState state = DayState.Idle;
 
         //TEST TEST TEST TEST
+#if QMD_DEBUG_KEYS
         private void Update()
         {
             if (Input.GetKeyDown(KeyCode.R))
@@ -84,6 +85,7 @@ namespace Core
             }
         }
         //TEST TEST TEST TEST
+#endif
 
         //public int MaxVisitors = 9;
         //private int CurrentVisitor = 0;

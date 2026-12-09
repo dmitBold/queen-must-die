@@ -62,7 +62,9 @@ public class HeartPulse : MonoBehaviour
         {
             if (!_hasBeaten && Time.time - _lastBeatTime >= soundLength)
             {
-                FMODUnity.RuntimeManager.PlayOneShot(BaseHeartBeatEvent, transform.position);
+                // Звук назначен только части сердец: пустое событие FMOD каждый раз пишет предупреждение в консоль.
+                if (!BaseHeartBeatEvent.IsNull)
+                    FMODUnity.RuntimeManager.PlayOneShot(BaseHeartBeatEvent, transform.position);
                 _lastBeatTime = Time.time;
                 _hasBeaten = true;
             }
