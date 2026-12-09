@@ -46,6 +46,12 @@ public class FMOD_Reverb_Zones : MonoBehaviour
             eventInitialized = false;
         }
 
+        // При выгрузке сцены OnTriggerExit не приходит, а счётчики статические и параметр FMOD глобальный:
+        // без сброса эхо переходит в следующую сцену. Зоны живут только вместе со сценой, поэтому сброс здесь безопасен.
+        FirstCount = 0;
+        SecondCount = 0;
+        ThirdCount = 0;
+        RuntimeManager.StudioSystem.setParameterByName(parameterName, 0);
     }
 
     private void OnTriggerEnter(Collider other)

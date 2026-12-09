@@ -23,7 +23,7 @@ namespace NightCycle
         /// <summary>Точка над ульем, где рой держится в покое.</summary>
         [SerializeField] private Transform _swarmHome;
 
-        /// <summary>Радиус зоны слышимости. Стены звук не глушат. За эту границу рой не вылетает.</summary>
+        /// <summary>Радиус зоны слышимости. Стены звук не глушат. За эту границу рой не вылетает, до неё же слышен гул роя.</summary>
         [Header("Зона")]
         [SerializeField] private float _zoneRadius = 8f;
         /// <summary>Если центр Бет ближе этого к точке улья, рой нападает сразу, без шума.</summary>
@@ -60,7 +60,6 @@ namespace NightCycle
         [SerializeField] private EventReference _buzzEvent;
         [SerializeField] private string _alarmParameter = "Alarm";
         [SerializeField] private float _buzzMinDistance = 1f;
-        [SerializeField] private float _buzzMaxDistance = 20f;
 
         private readonly Collider[] _torchHits = new Collider[TorchBufferSize];
         private readonly List<TorchItem> _seenTorches = new List<TorchItem>();
@@ -99,8 +98,9 @@ namespace NightCycle
             _swarm.SetIgnoredRoot(_player.transform);
             _swarm.transform.position = _swarmHome.position;
             _lastTorchCheck = Time.time;
+            // Гул слышен ровно до границы зоны: игрок по звуку понимает, что вошёл туда, где рой его слышит.
             if (_audio != null)
-                _buzz = _audio.PlayFMODEventAtPoint(_buzzEvent, _swarm.Position, _buzzMinDistance, _buzzMaxDistance);
+                _buzz = _audio.PlayFMODEventAtPoint(_buzzEvent, _swarm.Position, _buzzMinDistance, _zoneRadius);
         }
 
         private void OnDestroy()

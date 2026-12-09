@@ -22,7 +22,7 @@ namespace NightCycle
 
         public DayNoteData noteData;
 
-        /// <summary>Хинт про журнал записок: один раз за прохождение, после закрытия первой записки, попавшей в журнал.</summary>
+        /// <summary>Хинт про журнал записок: один раз за прохождение, после закрытия первой записки, попавшей в журнал, и только в сцене King Block(Night 1).</summary>
         [SerializeField] private string journalHintText = "Нажмите N, чтобы открыть журнал записок";
         [SerializeField] private float journalHintDuration = 4f;
         [SerializeField] private float journalHintFade = 0.5f;
@@ -79,6 +79,8 @@ namespace NightCycle
 
         private void ShowJournalHint()
         {
+            // Хинт обучающий и привязан к первой ночи: записки других сцен его не показывают и не тратят флаг.
+            if (gameObject.scene.name != SceneNames.Night) return;
             if (_hints == null || _worldState == null || _worldState.HasFlag(JournalHintFlag)) return;
             _worldState.AddFlag(JournalHintFlag);
             _hints.ShowHint(journalHintText, journalHintDuration, journalHintFade);
