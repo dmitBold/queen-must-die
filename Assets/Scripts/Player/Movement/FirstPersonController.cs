@@ -265,6 +265,7 @@ namespace NightCycle
                 else if (rh.collider.tag == "Cobblestone") Material = 2f;
                 else if (rh.collider.tag == "Cobblestone_Heels") Material = 3f;
                 else if (rh.collider.tag == "Carpet") Material = 4f;
+                else if (rh.collider.tag == "Plank") Material = 5f;
                 else Material = 0f;
             }
         }

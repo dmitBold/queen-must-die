@@ -1,6 +1,9 @@
 using Core;
 using UnityEngine;
 using Zenject;
+using FMOD;
+using FMODUnity;
+using FMOD.Studio;
 
 namespace NightCycle
 {
@@ -62,6 +65,11 @@ namespace NightCycle
         /// <summary>Закрутка щепок при сломе, рад/с.</summary>
         [SerializeField] private float _splinterSpin = 15f;
 
+
+        public EventReference PlankBreakEvent;
+        public EventReference PlankCreakEvent;
+        private EventInstance PlankCreakInstance;
+
         private FirstPersonController _player;
         private PlayerInputManager _input;
         private CharacterController _controller;
@@ -88,9 +96,10 @@ namespace NightCycle
 
         private void Start()
         {
+            PlankCreakInstance = RuntimeManager.CreateInstance(PlankCreakEvent);
             if (_support == null || _halves == null || _halves.Length == 0 || _pieces == null || _pieces.Length == 0)
             {
-                Debug.LogError($"{nameof(FragilePlank)} на {name}: не назначены коллайдер, половины или куски.", this);
+               // Debug.LogError($"{nameof(FragilePlank)} на {name}: не назначены коллайдер, половины или куски.", this);
                 enabled = false;
                 return;
             }
@@ -115,6 +124,17 @@ namespace NightCycle
             else
             {
                 _playerOnPlank = IsPlayerOnPlank();
+
+                PLAYBACK_STATE creakState = PLAYBACK_STATE.STOPPED;
+                if (PlankCreakInstance.isValid())
+                {
+                    PlankCreakInstance.getPlaybackState(out creakState);
+                    if (_playerOnPlank && creakState != PLAYBACK_STATE.PLAYING)
+                        PlankCreakInstance.start();
+                    if (!_playerOnPlank && creakState == PLAYBACK_STATE.PLAYING)
+                        PlankCreakInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+                }
+
                 if (_playerOnPlank && _airTime >= _minAirTime)
                 {
                     _stress.Add(_landingStress);
@@ -198,9 +218,11 @@ namespace NightCycle
 
         private void Break()
         {
+            PlankCreakInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
             _broken = true;
             _support.enabled = false;
             SetDustRate(0f);
+            RuntimeManager.PlayOneShot(PlankBreakEvent);
             if (_breakDust != null) _breakDust.Play();
 
             Bounds playerBounds = _controller.bounds;
@@ -246,5 +268,14 @@ namespace NightCycle
                 }
             }
         }
+        private void OnDestroy()
+        {
+            if (PlankCreakInstance.isValid())
+            {
+                PlankCreakInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+                PlankCreakInstance.release();
+            }
+        }
+
     }
 }

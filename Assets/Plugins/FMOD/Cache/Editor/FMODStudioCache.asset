@@ -1010,10 +1010,10 @@ MonoBehaviour:
   Path: Assets/FMOD_project/QMD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639322003200758624
+  lastModified: 639325515817838558
   FileSizes:
   - Name: Desktop
-    Value: 18463968
+    Value: 18829600
   Exists: 1
 --- !u!114 &-4528472134983763805
 MonoBehaviour:
@@ -1117,6 +1117,34 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 4075
+--- !u!114 &-3550638323617452700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Environment/Plank/Crackle
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Environment/Plank/Crackle
+  Guid:
+    Data1: -1519397062
+    Data2: 1213750521
+    Data3: 1820838280
+    Data4: -1462499551
+  Banks:
+  - {fileID: -4548252348506558157}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: -2471439246775522669}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 8500
 --- !u!114 &-3425617969210589484
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1307,6 +1335,30 @@ MonoBehaviour:
   MinDistance: 0
   MaxDistance: 9.400001
   Length: 45688
+--- !u!114 &-2471439246775522669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Crackle/Reverb_zone
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Reverb_zone
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 713378534
+    data2: 718669509
+  Type: 0
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
 --- !u!114 &-2415121274917147001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1631,6 +1683,8 @@ MonoBehaviour:
   - {fileID: 7472741834840232000}
   - {fileID: -7265930046598208943}
   - {fileID: -7193196993019236415}
+  - {fileID: -3550638323617452700}
+  - {fileID: 8697143979664846174}
   EditorParameters:
   - {fileID: 4742735435840111238}
   - {fileID: -401231331353995621}
@@ -1640,7 +1694,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: 6213692079555805138}
   cacheVersion: 131859
-  cacheTime: 639322003200788885
+  cacheTime: 639325515817894035
   SerializableEventsDict:
   - key: event:/Scenes/NightSycle/Torch
     index: 0
@@ -1838,6 +1892,10 @@ MonoBehaviour:
     index: 96
   - key: event:/Characters/Main/Voice/Slow death
     index: 97
+  - key: event:/Environment/Plank/Crackle
+    index: 98
+  - key: event:/Environment/Plank/Break
+    index: 99
 --- !u!114 &31738051923773394
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2370,6 +2428,30 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 300
+--- !u!114 &2709791435628093197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Break/Reverb_zone
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Reverb_zone
+  StudioPath: 
+  Min: 0
+  Max: 2
+  Default: 0
+  ID:
+    data1: 713378534
+    data2: 718669509
+  Type: 0
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
 --- !u!114 &2751307508067744402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2647,7 +2729,7 @@ MonoBehaviour:
   Name: Surface
   StudioPath: 
   Min: 0
-  Max: 4
+  Max: 5
   Default: 4
   ID:
     data1: 1177358128
@@ -2660,6 +2742,7 @@ MonoBehaviour:
   - Cobblestone
   - Cobblestone_Heels
   - Carpet
+  - Plank
   Exists: 1
 --- !u!114 &3735723611286234264
 MonoBehaviour:
@@ -3020,10 +3103,10 @@ MonoBehaviour:
   Path: Assets/FMOD_project/QMD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639322003200788885
+  lastModified: 639325515817894035
   FileSizes:
   - Name: Desktop
-    Value: 5862
+    Value: 5954
   Exists: 1
 --- !u!114 &6277741222414721491
 MonoBehaviour:
@@ -3455,6 +3538,34 @@ MonoBehaviour:
   MinDistance: 2.4
   MaxDistance: 30
   Length: 1050
+--- !u!114 &8697143979664846174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Environment/Plank/Break
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Environment/Plank/Break
+  Guid:
+    Data1: -1266196347
+    Data2: 1292975074
+    Data3: -1947824505
+    Data4: 50597927
+  Banks:
+  - {fileID: -4548252348506558157}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 2709791435628093197}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
 --- !u!114 &8925253013725625245
 MonoBehaviour:
   m_ObjectHideFlags: 0
