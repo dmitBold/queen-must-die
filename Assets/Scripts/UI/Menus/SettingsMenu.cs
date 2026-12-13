@@ -26,7 +26,12 @@ public class SettingsMenu : MonoBehaviour, IUIScreen
     [SerializeField] private Button _saveButton;
 
     [SerializeField] private GameObject BrightnessRoot;
+    [Tooltip("Canvas подменю яркости: прячется вместе с меню на время скриншота. Необязательно.")]
+    [SerializeField] private Canvas _brightnessCanvas;
 
+    [Header("Save Slots")]
+    [Tooltip("Подменю слотов сохранения и загрузки. Закрывается вместе с паузой.")]
+    [SerializeField] private SaveSlotMenu _saveSlotMenu;
     public TMP_Dropdown ResolutionDropdown;
 
 
@@ -211,6 +216,7 @@ public class SettingsMenu : MonoBehaviour, IUIScreen
         isOpen = false;
         panel.SetActive(false);
         BrightnessRoot.SetActive(false);
+        if (_saveSlotMenu != null) _saveSlotMenu.Close();
         CloseSoundPage();
         BrightnessCamera.gameObject.SetActive(false);
         ResumeGame();
@@ -238,17 +244,47 @@ public class SettingsMenu : MonoBehaviour, IUIScreen
         #endif
     }
 
-    public void LoadLastSave()
+    /// <summary>Кнопка «Сохранить» паузы: открывает меню слотов в режиме сохранения.</summary>
+    public void OpenSaveMenu()
     {
-        LockButtons();
-        _saveManager.LoadGame();
+        OpenSlotMenu(SaveSlotMenu.Mode.Save);
     }
 
-    public void SaveOnExit()
+    /// <summary>Кнопка «Загрузить» паузы: открывает меню слотов в режиме загрузки.</summary>
+    public void OpenLoadMenu()
+    {
+        OpenSlotMenu(SaveSlotMenu.Mode.Load);
+    }
+
+    /// <summary>Кнопка «Назад» в меню слотов: закрывает его и возвращает к меню паузы.</summary>
+    public void CloseSaveMenu()
+    {
+        if (_saveSlotMenu != null) _saveSlotMenu.Close();
+    }
+
+    /// <summary>Выход из игры без сохранения. Чтобы вернуть «Сохранить и выйти», достаточно вызвать _saveManager.SaveGame() перед QuitGame().</summary>
+    public void ExitGame()
     {
         LockButtons();
-        _saveManager.SaveGame();
         QuitGame();
+    }
+
+    private void OpenSlotMenu(SaveSlotMenu.Mode mode)
+    {
+        if (_saveSlotMenu == null)
+        {
+            Debug.LogError("[SettingsMenu] Не назначено меню слотов (Save Slot Menu).", this);
+            return;
+        }
+
+        _saveSlotMenu.Open(mode, SetMenuHidden);
+    }
+
+    // Временно прячет меню паузы на кад скриншота. Обычный Canvas.enabled, а не SetActive: объекты не деактивируются и состояние не теряется.
+    private void SetMenuHidden(bool hidden)
+    {
+        if (rootCanvas != null) rootCanvas.enabled = !hidden;
+        if (_brightnessCanvas != null) _brightnessCanvas.enabled = !hidden;
     }
 
     private void LockButtons()
