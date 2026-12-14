@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using Core;
 using FMODUnity;
+using FMOD.Studio;
 using UI;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using Zenject;
+
 
 namespace NightCycle
 {
@@ -48,7 +50,18 @@ namespace NightCycle
         /// <summary>Предел числа клинков фронта, чтобы не просела производительность. Клинки под догнанной Бет в него не входят.</summary>
         [SerializeField, Min(1)] private int _maxBlades = 800;
         /// <summary>Звук выезда клинка. Пусто — без звука.</summary>
-        [SerializeField] private EventReference _bladeSound;
+        [SerializeField] private EventReference _oneBladeSound;
+        [SerializeField] private EventReference _bladeSoundEvent;
+        [SerializeField] private EventReference _bladeMonoSoundEvent;
+        [SerializeField] private EventReference _suspenseSoundEvent;
+        [SerializeField] private EventReference _deathSoundEvent;
+        [SerializeField] private EventReference _ambienceEvent;
+         private EventInstance _bladeSoundInstance;
+         private EventInstance _bladeMonoSoundInstance;
+         private EventInstance _suspenseSoundInstance;
+         private EventInstance _ambienceSoundInstance;
+
+
 
         /// <summary>Скорость фронта в начале и в конце разгона, м/с.</summary>
         [Header("Фронт")]
@@ -90,6 +103,8 @@ namespace NightCycle
         private int _spawned;
 
         [Inject]
+
+      
         private void Construct(UIManager uiManager, SaveManager saveManager, SceneTransitionService transitionService,
             AudioService audioService, FirstPersonController player)
         {
@@ -98,11 +113,15 @@ namespace NightCycle
             _transitionService = transitionService;
             _audioService = audioService;
             _player = player.GetComponent<CharacterController>();
+
+            _ambienceSoundInstance = RuntimeManager.CreateInstance(_ambienceEvent);
+            _ambienceSoundInstance.start();
         }
 
         /// <summary>Запускает ловушку: первые клинки и фронт. Повторный вызов ничего не делает.</summary>
         public void Begin()
         {
+           
             if (_started) return;
             _started = true;
             _spawning = true;
@@ -115,6 +134,14 @@ namespace NightCycle
                 _openingSet.Add(blade);
                 Show(blade);
             }
+
+             RuntimeManager.PlayOneShot(_oneBladeSound, transform.position);
+            _bladeSoundInstance = RuntimeManager.CreateInstance(_bladeSoundEvent);
+            _bladeMonoSoundInstance = RuntimeManager.CreateInstance(_bladeMonoSoundEvent);
+            _suspenseSoundInstance = RuntimeManager.CreateInstance(_suspenseSoundEvent);
+
+
+
         }
 
         /// <summary>Останавливает появление новых клинков. Уже выезжающие довыезжают и остаются опасными до конца выезда.</summary>
@@ -157,7 +184,27 @@ namespace NightCycle
             blade.SetTrigger(ShowTrigger);
             _rising.Add(blade);
             _risingSet.Add(blade);
-            _audioService.PlayFMODEvent(_bladeSound, blade.transform.position);
+
+            PLAYBACK_STATE BladesState = PLAYBACK_STATE.STOPPED;
+            if (_bladeSoundInstance.isValid())
+            {
+                _bladeSoundInstance.getPlaybackState(out BladesState);
+                _bladeSoundInstance.set3DAttributes(RuntimeUtils.To3DAttributes(blade.transform.position));
+
+                if (BladesState != PLAYBACK_STATE.PLAYING)
+                {
+                    _bladeSoundInstance.start();
+                    _bladeMonoSoundInstance.start();
+                    _suspenseSoundInstance.start();
+                    
+                    _bladeMonoSoundInstance.release();
+                    _suspenseSoundInstance.release();
+                }
+
+            }
+            
+            
+            
         }
 
         private void UpdateRising()
@@ -360,6 +407,12 @@ namespace NightCycle
             _dead = true;
             _spawning = false;
             _uiManager.BeginCutscene();
+
+            RuntimeManager.PlayOneShot(_deathSoundEvent);
+            _bladeSoundInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            _bladeMonoSoundInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            _suspenseSoundInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            _ambienceSoundInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
 
             System.Action next = _finale ? (System.Action)(() => _onFinaleDeath?.Invoke()) : LoadCheckpoint;
             if (FadeController.Instance != null)
