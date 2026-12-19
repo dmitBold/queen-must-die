@@ -61,6 +61,12 @@ public class SettingsMenu : MonoBehaviour, IUIScreen
     [SerializeField] private Slider musicSlider;
     [SerializeField] private Slider sfxSlider;
 
+    //ќЅ–ј“Ќјя —¬я«№
+    [Header("ќЅ–ј“Ќјя —¬я«№")]
+    [SerializeField] private string googleFormUrl = "https://docs.google.com/forms/d/1Nn2q9abYi95c9CWV0TD7RvaI60YyS-_33hocVDWieYM/edit#responses";
+    public bool useGoogleForm = true;
+    [SerializeField] private Toggle googleFormToggle;
+
     private UIManager _uiManager;
     private AudioService _audioService;
 
@@ -92,6 +98,11 @@ public class SettingsMenu : MonoBehaviour, IUIScreen
 
     private void Start()
     {
+        if (googleFormToggle != null)
+        {
+            useGoogleForm = googleFormToggle.isOn;
+        }
+
         SetUPResolution();
 
         // 1. »нициализаци€ чувствительности
@@ -235,13 +246,22 @@ public class SettingsMenu : MonoBehaviour, IUIScreen
         Screen.fullScreen = isFullScreen;
     }
 
+    public void SetURL(bool useURL)
+    {
+        useGoogleForm = useURL;
+    }
+
     public void QuitGame()
     {
         #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
-        #else
+#else
+        if (!string.IsNullOrEmpty(googleFormUrl) && useGoogleForm)
+        {
+            Application.OpenURL(googleFormUrl);
+        }
         Application.Quit();
-        #endif
+#endif
     }
 
     /// <summary> нопка Ђ—охранитьї паузы: открывает меню слотов в режиме сохранени€.</summary>
