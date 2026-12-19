@@ -1,5 +1,9 @@
 using UnityEngine;
 using Zenject;
+using FMODUnity;
+using FMOD.Studio;
+using Core;
+
 
 namespace NightCycle
 {
@@ -45,6 +49,17 @@ namespace NightCycle
         /// <summary>Затухание вращения после первого касания: факел падает и больше не катается.</summary>
         [SerializeField] private float _landedAngularDamping = 8f;
 
+        [Header("Interaction Sounds (FMOD)")]
+        [SerializeField] private EventReference _pickupSound;
+        [SerializeField] private EventReference _throwSound;
+        [SerializeField] private EventReference _impactSound;
+        private EventInstance _throwInstance;
+        private EventInstance _impactInstance;
+
+        private AudioService _audioService;
+
+
+
         private const float LightSurfaceMargin = 0.15f;
         private const float MinProbeSpeed = 0.5f;
 
@@ -76,10 +91,11 @@ namespace NightCycle
         public float LandedTime { get; private set; } = float.NegativeInfinity;
 
         [Inject]
-        private void Construct(PlayerTorch player, PlayerStateController state)
+        private void Construct(PlayerTorch player, PlayerStateController state, AudioService audioService)
         {
             _player = player;
             _state = state;
+            _audioService = audioService;
         }
 
         private void Awake()
@@ -164,6 +180,9 @@ namespace NightCycle
         /// <summary>Переводит факел в режим «в руке»: физика и подбор выключены.</summary>
         public void TakeInHand()
         {
+            if (!_pickupSound.IsNull)
+                _audioService.PlayFMODEvent(_pickupSound, transform.position);
+
             _held = true;
             // Интерполяция кинематического тела перезаписывает позицию родителя и даёт дрожание в руке.
             _body.interpolation = RigidbodyInterpolation.None;
@@ -187,12 +206,22 @@ namespace NightCycle
             transform.SetParent(null);
             transform.position = position;
 
+           
+
             SetCollidersEnabled(true);
             // Сброс при выключении коллайдера: игнор ставим только после его включения.
             foreach (var part in _colliders) Physics.IgnoreCollision(_player.Controller, part);
             _body.isKinematic = false;
             _body.interpolation = RigidbodyInterpolation.Interpolate;
             _body.linearVelocity = velocity;
+            if (!_throwSound.IsNull)
+            {
+                EventInstance instance = RuntimeManager.CreateInstance(_throwSound);
+                instance.set3DAttributes(transform.To3DAttributes());
+                instance.setParameterByName("ThrowStrength", Mathf.Clamp01(velocity.magnitude / 8f));
+                instance.start();
+                instance.release();
+            }
             _body.angularDamping = _flightAngularDamping;
             _body.angularVelocity = spin;
 
@@ -206,11 +235,29 @@ namespace NightCycle
         {
             if (_held) return;
             _body.angularDamping = _landedAngularDamping;
+            _impactInstance = RuntimeManager.CreateInstance(_impactSound);
+            RuntimeManager.AttachInstanceToGameObject(_impactInstance, gameObject);
+            _impactInstance.start();
+            _impactInstance.release();
             // Падением считается только первое касание после броска: отскоки и перекатывание шума не дают.
             if (_inFlight)
             {
+                if (_held) return;
+                _body.angularDamping = _landedAngularDamping;
+                Debug.Log($"[Torch] Collision with {collision.collider.name}, inFlight={_inFlight}");
                 _inFlight = false;
                 LandedTime = Time.time;
+
+                if (!_impactSound.IsNull)
+                {
+
+                    Debug.Log($"[Torch] Impact sound: null={_impactSound.IsNull}");
+                    EventInstance instance = RuntimeManager.CreateInstance(_impactSound);
+                    instance.set3DAttributes(transform.To3DAttributes());
+                   
+                    instance.start();
+                    instance.release();
+                }
             }
         }
 
