@@ -55,6 +55,7 @@ namespace NightCycle
         [SerializeField] private EventReference FirstActivationSound;
         [SerializeField] private EventReference ActivationSound;
         private bool first_use = true;
+        [SerializeField] private string parameterName = "Light_active";
 
         public bool blockEssense = false;
         public bool blockUI = false;
@@ -242,6 +243,7 @@ namespace NightCycle
 
             if (crownEffect != null) crownEffect.SetVisible(true);
             light_active = true;
+            RuntimeManager.StudioSystem.setParameterByName(parameterName, 1);
         }
 
         public void TurnOffCrown()
@@ -255,6 +257,7 @@ namespace NightCycle
 
             if (crownEffect != null) crownEffect.SetVisible(false);
             light_active = false;
+            RuntimeManager.StudioSystem.setParameterByName(parameterName, 0);
         }
 
         // Без WorldState (сцена без ночного контекста) корону не запираем.

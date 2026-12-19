@@ -294,6 +294,30 @@ MonoBehaviour:
   MinDistance: 40
   MaxDistance: 90
   Length: 3996
+--- !u!114 &-8560152606634653122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Placeholder/Light_active
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Light_active
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 3788785860
+    data2: 3810924950
+  Type: 0
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
 --- !u!114 &-8294556767446969489
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -585,10 +609,11 @@ MonoBehaviour:
   IsStream: 1
   Is3D: 0
   IsOneShot: 0
-  Parameters: []
+  Parameters:
+  - {fileID: -8560152606634653122}
   MinDistance: 1
   MaxDistance: 20
-  Length: 131520
+  Length: 126000
 --- !u!114 &-7329575337743277253
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -917,6 +942,30 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 3186
+--- !u!114 &-5533737489146124092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Crown Active/Random
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Random
+  StudioPath: 
+  Min: 0
+  Max: 10
+  Default: 0
+  ID:
+    data1: 1054341798
+    data2: 4083055007
+  Type: 0
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
 --- !u!114 &-5447485895416645513
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1091,10 +1140,10 @@ MonoBehaviour:
   Path: Assets/FMOD_project/QMD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639328956423536226
+  lastModified: 639332993976598077
   FileSizes:
   - Name: Desktop
-    Value: 20329120
+    Value: 20337664
   Exists: 1
 --- !u!114 &-4529192222653609066
 MonoBehaviour:
@@ -1922,12 +1971,13 @@ MonoBehaviour:
   - {fileID: 4742735435840111238}
   - {fileID: -401231331353995621}
   - {fileID: 6277741222414721491}
+  - {fileID: 8714692015904563029}
   MasterBanks:
   - {fileID: -4548252348506558157}
   StringsBanks:
   - {fileID: 6213692079555805138}
   cacheVersion: 131859
-  cacheTime: 639328956423589552
+  cacheTime: 639332993976658350
   SerializableEventsDict:
   - key: event:/Scenes/NightSycle/Torch
     index: 0
@@ -2667,10 +2717,12 @@ MonoBehaviour:
   IsStream: 1
   Is3D: 0
   IsOneShot: 0
-  Parameters: []
+  Parameters:
+  - {fileID: -5533737489146124092}
+  - {fileID: 7651341992163031255}
   MinDistance: 1
   MaxDistance: 20
-  Length: 11755
+  Length: 13375
 --- !u!114 &2183989540255411249
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2691,6 +2743,30 @@ MonoBehaviour:
   ID:
     data1: 3886461460
     data2: 2608001279
+  Type: 0
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
+--- !u!114 &2222892081563598383
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Rune_hum/Light_active
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Light_active
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 3788785860
+    data2: 3810924950
   Type: 0
   IsGlobal: 1
   Labels: []
@@ -3112,7 +3188,8 @@ MonoBehaviour:
   IsStream: 1
   Is3D: 1
   IsOneShot: 0
-  Parameters: []
+  Parameters:
+  - {fileID: 2222892081563598383}
   MinDistance: 1
   MaxDistance: 20
   Length: 13750
@@ -3559,10 +3636,10 @@ MonoBehaviour:
   Path: Assets/FMOD_project/QMD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639328956423589552
+  lastModified: 639332993976658350
   FileSizes:
   - Name: Desktop
-    Value: 6682
+    Value: 6824
   Exists: 1
 --- !u!114 &6277741222414721491
 MonoBehaviour:
@@ -3778,6 +3855,30 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 3500
+--- !u!114 &7651341992163031255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Crown Active/Light_active
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Light_active
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 3788785860
+    data2: 3810924950
+  Type: 0
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
 --- !u!114 &7810744014075749809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4076,6 +4177,30 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 1000
+--- !u!114 &8714692015904563029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Light_active
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Light_active
+  StudioPath: parameter:/Light_active
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 3788785860
+    data2: 3810924950
+  Type: 0
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
 --- !u!114 &8925253013725625245
 MonoBehaviour:
   m_ObjectHideFlags: 0
