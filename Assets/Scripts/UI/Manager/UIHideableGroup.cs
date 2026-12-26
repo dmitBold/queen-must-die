@@ -13,6 +13,7 @@ namespace UI
         [Tooltip("CanvasGroup корня оверлея. Если пусто, берётся с этого объекта.")]
         [SerializeField] private CanvasGroup group;
 
+        private UIManager _uiManager;
         private float _shownAlpha;
         private bool _shownBlocksRaycasts;
         private bool _shownInteractable;
@@ -21,13 +22,16 @@ namespace UI
         [Inject]
         private void Construct(UIManager uiManager)
         {
-            uiManager.RegisterHideable(this);
-        }
-
-        private void Awake()
-        {
             if (group == null)
                 group = GetComponent<CanvasGroup>();
+
+            _uiManager = uiManager;
+            _uiManager.RegisterHideable(this);
+        }
+
+        private void OnDestroy()
+        {
+            _uiManager?.UnregisterHideable(this);
         }
 
         public void SetHidden(bool hidden)

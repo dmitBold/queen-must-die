@@ -173,6 +173,8 @@ namespace UI
                 hideable.SetHidden(true);
         }
 
+        public void UnregisterHideable(IUIHideable hideable) => _hideables.Remove(hideable);
+
         /// <summary>
         /// Истина, если окно с этим идентификатором сейчас открыто.
         /// </summary>
@@ -351,6 +353,7 @@ namespace UI
                 return;
 
             _cutsceneActive = true;
+            ApplyHidden();
             CancelAssembly();
             CancelFocus();
             CloseCurrentInternal();
@@ -367,6 +370,7 @@ namespace UI
 
             _cutsceneActive = false;
             _cutsceneCursor = false;
+            ApplyHidden();
             Recompute();
         }
 
@@ -537,7 +541,7 @@ namespace UI
 
         private void ApplyHidden()
         {
-            bool desired = IsLoading || _hideOwners.Count > 0;
+            bool desired = IsLoading || _cutsceneActive || _hideOwners.Count > 0;
             if (desired == _hidden)
                 return;
 
