@@ -30,7 +30,7 @@ namespace UI
         float waveTime;
         const float WaveDuration = 1.15f;
 
-        void ShowWave(bool increase)
+        void ShowWave(Color32 tint)
         {
             if (wave == null)
             {
@@ -51,9 +51,8 @@ namespace UI
             }
 
             wave.sprite = background.overrideSprite;
-            wave.color = increase
-                ? new Color32(0x13, 0xA6, 0x75, 0)
-                : new Color32(0xA3, 0x14, 0x39, 0);
+            tint.a = 0;
+            wave.color = tint;
             waveTime = 0f;
             wave.enabled = true;
         }
@@ -85,6 +84,13 @@ namespace UI
             if (waveMaterial != null) Destroy(waveMaterial);
         }
 
+        internal bool TryGetResource(out WorldState.Stats id, out DrumCounter drum)
+        {
+            drum = counter;
+            id = visualData != null ? visualData.stat : default;
+            return visualData != null && WorldState.IsResourceStat(id) && drum != null && drum.Template != null;
+        }
+
         void Start()
         {
             worldState.OnStatChanged += OnStatChanged;
@@ -92,7 +98,7 @@ namespace UI
             worldState.OnStatLocked += OnStatLocked;
             //test
             ApplyVisual();
-            // Первое значение барабан берёт без прокрутки, дальше он крутится.
+            // При первом показе подсветка не нужна.
             UpdateTarget(false);
             if (counter == null && fill != null)
                 fill.fillAmount = targetFill;
@@ -133,16 +139,23 @@ namespace UI
         void UpdateTarget(bool animate = true)
         {
             int value = worldState.GetStatValue(visualData.stat);
-            if (animate && isActiveAndEnabled && value != lastValue &&
-                visualData.stat != WorldState.Stats.WealthStat &&
-                visualData.stat != WorldState.Stats.OrderStat)
-                ShowWave(value > lastValue);
+            bool resource = WorldState.IsResourceStat(visualData.stat);
+            if (counter != null)
+                counter.SetValue(value, animate && !resource);
+
+            if (animate && isActiveAndEnabled && value != lastValue)
+            {
+                Color32 tint = value > lastValue
+                    ? new Color32(0x13, 0xA6, 0x75, 255)
+                    : new Color32(0xA3, 0x14, 0x39, 255);
+                if (resource && counter != null)
+                    counter.ShowContour(tint);
+                else if (!resource)
+                    ShowWave(tint);
+            }
 
             lastValue = value;
             targetFill = value / 100f;
-
-            if (counter != null)
-                counter.SetValue(value, animate);
         }
 
         public void Refresh()
@@ -173,7 +186,7 @@ namespace UI
 
             // Залоченный стат барабан показывает как 0.
             if (counter != null)
-                counter.SetValue(0);
+                counter.SetValue(0, false);
 
             //
             // animator?.SetTrigger("Lock");

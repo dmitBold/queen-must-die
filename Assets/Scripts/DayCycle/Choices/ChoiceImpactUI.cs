@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Cards;
 using Core;
+using UI;
 using UnityEngine;
 
 namespace Choices
@@ -24,12 +25,33 @@ namespace Choices
         [SerializeField] private bool _isPreviewEnabled = false;
 
 
-        public void Show(Choice choice)
+        private readonly List<ResourceDeltaUI> resources = new();
+        private Choice current;
+
+        void BindResources()
         {
+            foreach (var stat in FindObjectsByType<StatUI>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (stat.gameObject.scene != gameObject.scene || !stat.TryGetResource(out var id, out var counter))
+                    continue;
+
+                var preview = stat.gameObject.AddComponent<ResourceDeltaUI>();
+                preview.Initialize(id, counter.Template);
+                resources.Add(preview);
+            }
+        }
+
+        public void Show(Choice choice, bool available)
+        {
+            current = choice;
+            if (resources.Count == 0) BindResources();
+            foreach (var preview in resources)
+                preview.Show(choice, available);
+
             foreach (var icon in icons)
                 icon.HideImmediate();
 
-            if (!_isPreviewEnabled)
+            if (!_isPreviewEnabled || !available)
                 return;
 
             foreach (var effect in choice.effects)
@@ -51,13 +73,20 @@ namespace Choices
 
         public void Hide()
         {
+            current = null;
+            foreach (var preview in resources)
+                if (preview != null) preview.Hide(true);
             foreach (var icon in icons)
                 //icon.Hide();
                 icon.HideImmediate();
         }
 
-        public void Hide_Anim()
+        public void HideAnimated(Choice choice)
         {
+            if (current != choice) return;
+            current = null;
+            foreach (var preview in resources)
+                preview.Hide(false);
             foreach (var icon in icons)
                 icon.Hide();
             //icon.HideImmediate();

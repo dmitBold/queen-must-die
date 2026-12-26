@@ -33,6 +33,7 @@ namespace UI
 
         private void Update()
         {
+            if (contour != null && contour.enabled) UpdateContour();
             if (!isBuilt || state == State.Idle)
             {
                 return;

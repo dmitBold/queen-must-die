@@ -32,8 +32,6 @@ namespace Choices
 
         private InventoryManager inventory;
         private bool inventorySubscribed;
-        private bool lastLeftAvailable = true;
-        private bool lastRightAvailable = true;
 
         [Inject]
         public void Construct(InventoryManager inventoryManager)
@@ -72,6 +70,7 @@ namespace Choices
 
         void Select(Choice choice)
         {
+            impactUI.Hide();
             OnChoiceSelected?.Invoke(choice);
         }
 
@@ -91,8 +90,6 @@ namespace Choices
         //test
         public void SetChoiceAvailability(bool leftAvailable, bool rightAvailable)
         {
-            lastLeftAvailable = leftAvailable;
-            lastRightAvailable = rightAvailable;
             leftButton.interactable = leftAvailable;
             rightButton.interactable = rightAvailable;
         }
@@ -121,15 +118,9 @@ namespace Choices
             bool leftAvailable = cardManager.CanChoose(leftChoice) == CardManager.ChoiceAvailability.Available;
             bool rightAvailable = cardManager.CanChoose(rightChoice) == CardManager.ChoiceAvailability.Available;
 
-            // Если выбор стал недоступен под курсором, панель влияния нужно убрать
-            bool becameUnavailable = (lastLeftAvailable && !leftAvailable) || (lastRightAvailable && !rightAvailable);
-
             SetChoiceAvailability(leftAvailable, rightAvailable);
-
-            if (becameUnavailable)
-            {
-                impactUI.Hide();
-            }
+            leftButton.GetComponent<ChoiceHoverHandler>()?.Refresh();
+            rightButton.GetComponent<ChoiceHoverHandler>()?.Refresh();
         }
 
         void OnDestroy()

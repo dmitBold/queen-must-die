@@ -26,6 +26,7 @@ namespace UI
 
         [Tooltip("Шаблон оформления: с него копируются шрифт, размер, цвет и материал. После сборки объект выключается.")]
         [SerializeField] private TextMeshProUGUI template;
+        internal TextMeshProUGUI Template => template;
 
         [Tooltip("Сколько разрядов может показать счётчик. Ведущие нули становятся прозрачными, место под них сохраняется.")]
         [SerializeField] private int maxDigits = 2;
@@ -77,12 +78,89 @@ namespace UI
 
         private void OnDisable()
         {
+            StopContour();
             // Пока счётчика не видно, барабан не догоняет значение: иначе при повторном показе он прыгнет из прошлого кадра.
             shown = target;
             velocity = 0f;
             state = State.Idle;
 
             Render();
+        }
+
+        private TextMeshProUGUI contour;
+        private Color contourColor;
+        private float contourTime;
+
+        internal void ShowContour(Color color)
+        {
+            if (!isBuilt || !isActiveAndEnabled) return;
+
+            if (contour == null)
+            {
+                // Keep the expanding outline outside the wheel viewport's RectMask2D.
+                contour = Instantiate(template, transform);
+                contour.name = "Digit contour";
+                contour.gameObject.SetActive(true);
+                contour.raycastTarget = false;
+                contour.enableAutoSizing = false;
+                contour.richText = true;
+                contour.alignment = TextAlignmentOptions.Center;
+                contour.textWrappingMode = TextWrappingModes.NoWrap;
+                contour.overflowMode = TextOverflowModes.Overflow;
+                contour.color = Color.white;
+                contour.faceColor = new Color32(255, 255, 255, 0);
+                contour.outlineWidth = .13f;
+                var material = contour.fontMaterial;
+                material.EnableKeyword(ShaderUtilities.Keyword_Underlay);
+                material.SetFloat(ShaderUtilities.ID_UnderlaySoftness, .75f);
+                contour.UpdateMeshPadding();
+            }
+
+            string digits = target.ToString();
+            var rect = contour.rectTransform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
+            rect.sizeDelta = new Vector2(digits.Length * digitWidth, rowStep);
+            rect.anchoredPosition = Vector2.right * ((viewport.rect.width - rect.sizeDelta.x) * .5f);
+            contour.text = System.FormattableString.Invariant($"<mspace={digitWidth}>{digits}</mspace>");
+            contourColor = color;
+            contour.outlineColor = color;
+            contour.fontMaterial.SetColor(ShaderUtilities.ID_UnderlayColor, color);
+            contourTime = 0f;
+            contour.enabled = true;
+            UpdateContour();
+        }
+
+        private void UpdateContour()
+        {
+            const float duration = 1.15f;
+            contourTime += Time.unscaledDeltaTime;
+            if (contourTime >= duration)
+            {
+                StopContour();
+                return;
+            }
+
+            float t = Mathf.SmoothStep(0f, 1f, contourTime / duration);
+            float intensity = Mathf.Clamp01(4f * Mathf.Min(t, 1f - t));
+            contour.rectTransform.localScale = Vector3.one * (1f + .32f * t);
+            contour.alpha = intensity * Mathf.Lerp(1f, .86f, (t - .5f) * 4f);
+            TintDigits(Color.Lerp(template.color, contourColor, intensity));
+        }
+
+        private void StopContour()
+        {
+            if (contour == null || !contour.enabled) return;
+            contour.enabled = false;
+            TintDigits(template.color);
+        }
+
+        private void TintDigits(Color color)
+        {
+            foreach (var wheel in wheels)
+            {
+                color.a = wheel.alpha;
+                wheel.color = color;
+            }
         }
 
         /// <summary>
