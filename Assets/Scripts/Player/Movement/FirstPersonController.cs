@@ -440,6 +440,8 @@ namespace NightCycle
             currentMovement = Vector3.zero;
         }
 
+        public float LastLookTime { get; private set; }
+
         private void HandleRotation()
         {
             if (Time.timeScale == 0f)
@@ -449,8 +451,12 @@ namespace NightCycle
             float mouseXRotation = rotationInput.x * mouseSensitivity;
             float mouseYRotation = rotationInput.y * mouseSensitivity;
 
+            float previousPitch = verticalRotation;
             ApplyHorizontalRotation(mouseXRotation);
             ApplyVerticalRotation(mouseYRotation);
+
+            if (mouseXRotation != 0f || verticalRotation != previousPitch)
+                LastLookTime = Time.time;
         }
 
         //test
