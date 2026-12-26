@@ -24,6 +24,66 @@ namespace UI
         [SerializeField] float smoothSpeed = 5f;
 
         float targetFill;
+        int lastValue;
+        Image wave;
+        Material waveMaterial;
+        float waveTime;
+        const float WaveDuration = 1.15f;
+
+        void ShowWave(bool increase)
+        {
+            if (wave == null)
+            {
+                var shader = Resources.Load<Shader>("StatContourWave");
+                if (shader == null) return;
+                waveMaterial = new Material(shader);
+                var layer = new GameObject("Stat contour wave", typeof(RectTransform), typeof(Image));
+                layer.layer = background.gameObject.layer;
+                wave = layer.GetComponent<Image>();
+                wave.raycastTarget = false;
+                wave.material = waveMaterial;
+                wave.preserveAspect = background.preserveAspect;
+                var rect = wave.rectTransform;
+                rect.SetParent(background.rectTransform, false);
+                rect.anchorMin = Vector2.zero;
+                rect.anchorMax = Vector2.one;
+                rect.offsetMin = rect.offsetMax = Vector2.zero;
+            }
+
+            wave.sprite = background.overrideSprite;
+            wave.color = increase
+                ? new Color32(0x13, 0xA6, 0x75, 0)
+                : new Color32(0xA3, 0x14, 0x39, 0);
+            waveTime = 0f;
+            wave.enabled = true;
+        }
+
+        void UpdateWave()
+        {
+            waveTime += Time.unscaledDeltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, waveTime / WaveDuration);
+            wave.rectTransform.localScale = Vector3.one * (1f + .26f * t);
+            var tint = wave.color;
+            tint.a = Mathf.Min(Mathf.Clamp01(t * 4f), Mathf.Clamp01((1f - t) * 4f))
+                * Mathf.Lerp(1f, .86f, (t - .5f) * 4f);
+            wave.color = tint;
+            if (waveTime >= WaveDuration) wave.enabled = false;
+        }
+
+        void OnDisable()
+        {
+            if (wave != null) wave.enabled = false;
+        }
+
+        void OnDestroy()
+        {
+            if (worldState != null)
+            {
+                worldState.OnStatChanged -= OnStatChanged;
+                worldState.OnStatLocked -= OnStatLocked;
+            }
+            if (waveMaterial != null) Destroy(waveMaterial);
+        }
 
         void Start()
         {
@@ -40,6 +100,8 @@ namespace UI
 
         void Update()
         {
+            if (wave != null && wave.enabled) UpdateWave();
+
             if (counter != null || fill == null)
                 return;
 
@@ -71,6 +133,12 @@ namespace UI
         void UpdateTarget(bool animate = true)
         {
             int value = worldState.GetStatValue(visualData.stat);
+            if (animate && isActiveAndEnabled && value != lastValue &&
+                visualData.stat != WorldState.Stats.WealthStat &&
+                visualData.stat != WorldState.Stats.OrderStat)
+                ShowWave(value > lastValue);
+
+            lastValue = value;
             targetFill = value / 100f;
 
             if (counter != null)
