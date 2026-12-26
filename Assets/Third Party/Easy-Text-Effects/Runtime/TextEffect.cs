@@ -247,7 +247,8 @@ namespace EasyTextEffects
             }
 
             // apply changes and update mesh
-            for (var i = 0; i < textInfo.meshInfo.Length; i++)
+            // TMP retains unused fallback meshes from previous pages. Only submit active materials.
+            for (var i = 0; i < textInfo.materialCount; i++)
             {
                 TMP_MeshInfo meshInfo = textInfo.meshInfo[i];
 

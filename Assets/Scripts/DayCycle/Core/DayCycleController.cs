@@ -98,9 +98,22 @@ namespace Core
 
         void StartDay()
         {
+            if (CutsceneSkipper.IsSkipping)
+            {
+                StartCoroutine(StartDayAfterSkip());
+                return;
+            }
+
             //CurrentVisitor = 0;
             currentSlotIndex = 0;
             NextVisitor();
+        }
+
+        private System.Collections.IEnumerator StartDayAfterSkip()
+        {
+            // The intro's stopped event can fire before the skipper restores FMOD audio.
+            yield return new WaitUntil(() => !CutsceneSkipper.IsSkipping);
+            StartDay();
         }
 
         void NextVisitor()
