@@ -104,9 +104,8 @@ namespace Dialogue
         {
             RuntimeManager.StudioSystem.setParameterByName(TextingParameterName, 1);
             _audioService.PlayFMODEvent(typeSound);
-            int totalCharacters = field.textInfo.characterCount;
-
-            while (currentVisibleCharacters < totalCharacters)
+            // Language can change while the game is paused mid-line.
+            while (currentVisibleCharacters < field.textInfo.characterCount)
             {
                 currentVisibleCharacters++;
                 /*if (typeSound != null && currentVisibleCharacters % 2 == 0 && isTyping)

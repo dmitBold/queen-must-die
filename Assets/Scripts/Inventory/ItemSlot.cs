@@ -46,6 +46,7 @@ namespace Inventory
             tooltip = tooltipInstance;
             isPartSlot = isPart;
 
+            GameLanguage.Bind(label);
             if (label != null) label.text = data.itemName;
 
             if (tooltip != null) tooltip.Hide();

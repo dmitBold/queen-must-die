@@ -21,6 +21,7 @@ public class NoteSlot : MonoBehaviour,
     {
         note = data;
         NoteUI = ui;
+        GameLanguage.Bind(label);
         label.text = data.NoteName;
         gameObject.SetActive(true);
     }

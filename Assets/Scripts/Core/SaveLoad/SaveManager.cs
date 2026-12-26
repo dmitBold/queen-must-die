@@ -245,6 +245,8 @@ public class SaveManager : MonoBehaviour
         return true;
     }
 
+    public bool CanContinue => !string.IsNullOrEmpty(ResolveDefaultLoadSlot());
+
     /// <summary>Загружает слот по правилу: последний использованный (или всегда Autosaves, если включено в инспекторе).</summary>
     public bool LoadGame()
     {

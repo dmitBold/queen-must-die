@@ -156,6 +156,7 @@ namespace UI
                 return;
             }
 
+            if (screen is Component view) GameLanguage.Bind(view.gameObject);
             _screens.Add(screen.Id, screen);
             _screenIds.Add(screen.Id);
         }
@@ -168,6 +169,7 @@ namespace UI
             if (hideable == null || _hideables.Contains(hideable))
                 return;
 
+            if (hideable is Component view) GameLanguage.Bind(view.gameObject);
             _hideables.Add(hideable);
             if (_hidden)
                 hideable.SetHidden(true);

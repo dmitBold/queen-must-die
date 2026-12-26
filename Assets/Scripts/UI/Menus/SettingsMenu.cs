@@ -20,6 +20,9 @@ public class SettingsMenu : MonoBehaviour, IUIScreen
     [SerializeField] private GameObject panel;
     [SerializeField] private Canvas rootCanvas;
     public Camera BrightnessCamera;
+    [SerializeField] private Button brightnessConfirm;
+    private System.Action _afterBrightness;
+    private System.Action _refreshLanguage;
 
     [Header("Save/Load Buttons")]
     [SerializeField] private Button _loadButton;
@@ -103,6 +106,8 @@ public class SettingsMenu : MonoBehaviour, IUIScreen
             useGoogleForm = googleFormToggle.isOn;
         }
 
+        brightnessConfirm.onClick.AddListener(ConfirmBrightness);
+        SetupLanguage();
         SetUPResolution();
 
         // 1. Инициализация чувствительности
@@ -165,10 +170,69 @@ public class SettingsMenu : MonoBehaviour, IUIScreen
     }
     private void OnDestroy()
     {
+        GameLanguage.Changed -= _refreshLanguage;
         sensitivitySlider.onValueChanged.RemoveListener(SetSensitivity);
         retroToggle.onValueChanged.RemoveListener(SetRetroEffect);
         musicSlider.onValueChanged.RemoveListener(_audioService.SetMusicVolume);
         sfxSlider.onValueChanged.RemoveListener(_audioService.SetSfxVolume);
+    }
+
+    public void OpenInitialBrightness(System.Action onConfirmed)
+    {
+        _afterBrightness = onConfirmed;
+        panel.SetActive(false);
+        BrightnessCamera.gameObject.SetActive(true);
+        BrightnessRoot.SetActive(true);
+    }
+
+    private void ConfirmBrightness()
+    {
+        PlayerPrefs.Save();
+        BrightnessRoot.SetActive(false);
+        BrightnessCamera.gameObject.SetActive(false);
+        var next = _afterBrightness;
+        _afterBrightness = null;
+        if (next == null) panel.SetActive(true);
+        else next();
+    }
+
+    private void SetupLanguage()
+    {
+        var labels = new Dictionary<Text, string>();
+        foreach (var label in optionsPage.GetComponentsInChildren<Text>(true))
+            labels[label] = label.text;
+
+        void RefreshLabels()
+        {
+            foreach (var pair in labels)
+                pair.Key.text = GameLanguage.Translate(pair.Value);
+        }
+
+        var dropdown = Instantiate(ResolutionDropdown, optionsPage.transform);
+        dropdown.name = "LanguageDropdown";
+        // Replace the cloned persistent SetResolution callback before changing options.
+        dropdown.onValueChanged = new TMP_Dropdown.DropdownEvent();
+        ((RectTransform)dropdown.transform).anchoredPosition = new Vector2(151, -255);
+        dropdown.ClearOptions();
+        dropdown.AddOptions(new List<string> { "\u0420\u0443\u0441\u0441\u043a\u0438\u0439", "English" });
+        dropdown.onValueChanged.AddListener(GameLanguage.Select);
+
+        var title = Instantiate(dropdown.captionText, optionsPage.transform);
+        title.name = "LanguageLabel";
+        title.rectTransform.anchorMin = title.rectTransform.anchorMax = Vector2.one * .5f;
+        title.rectTransform.sizeDelta = new Vector2(260, 64);
+        title.rectTransform.anchoredPosition = new Vector2(-151, -255);
+        title.alignment = TextAlignmentOptions.Center;
+        title.text = "\u042f\u0417\u042b\u041a";
+        GameLanguage.Bind(title);
+        _refreshLanguage = () =>
+        {
+            dropdown.SetValueWithoutNotify(GameLanguage.English ? 1 : 0);
+            dropdown.RefreshShownValue();
+            RefreshLabels();
+        };
+        GameLanguage.Changed += _refreshLanguage;
+        _refreshLanguage();
     }
 
     public void SetUPResolution()

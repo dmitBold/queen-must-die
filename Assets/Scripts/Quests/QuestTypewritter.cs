@@ -50,9 +50,8 @@ namespace NightCycle
         private IEnumerator TypeRoutine()
         {
             IsTyping = true;
-            int totalCharacters = FieldText.textInfo.characterCount;
-
-            while (currentVisibleCharacters < totalCharacters)
+            // Language can change while the game is paused mid-line.
+            while (currentVisibleCharacters < FieldText.textInfo.characterCount)
             {
                 currentVisibleCharacters++;
 
@@ -72,7 +71,7 @@ namespace NightCycle
         private void LateUpdate()
         {
             if (FieldText.textInfo == null || FieldText.textInfo.characterCount == 0) return;
-            if (currentVisibleCharacters >= FieldText.textInfo.characterCount && !IsTyping) return;
+            if (!IsTyping) return;
 
             TMP_TextInfo textInfo = FieldText.textInfo;
 

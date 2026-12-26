@@ -105,7 +105,7 @@ public class SaveSystem
         return info;
     }
 
-    /// <summary>Id слота с самым свежим файлом сохранения или null, если сохранений нет.</summary>
+    /// <summary>Самый свежий доступный для загрузки слот или null.</summary>
     public string GetNewestSlotId()
     {
         string newest = null;
@@ -115,7 +115,9 @@ public class SaveSystem
             DateTime time = File.GetLastWriteTimeUtc(file);
             if (newest == null || time > newestTime)
             {
-                newest = Path.GetFileNameWithoutExtension(file);
+                string slot = Path.GetFileNameWithoutExtension(file);
+                if (!GetSlotInfo(slot).CanLoad) continue;
+                newest = slot;
                 newestTime = time;
             }
         }

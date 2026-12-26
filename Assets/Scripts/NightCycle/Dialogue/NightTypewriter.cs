@@ -65,9 +65,8 @@ namespace NightCycle
             IsTyping = true;
             RuntimeManager.StudioSystem.setParameterByName(TextingParameterName, 1);
             _audioService.PlayFMODEvent(typeSound);
-            int totalCharacters = dialogueText.textInfo.characterCount;
-
-            while (currentVisibleCharacters < totalCharacters)
+            // Language can change while the game is paused mid-line.
+            while (currentVisibleCharacters < dialogueText.textInfo.characterCount)
             {
                 currentVisibleCharacters++;
 
@@ -79,6 +78,7 @@ namespace NightCycle
                 yield return new WaitForSeconds(typingDelay);
             }
 
+            currentVisibleCharacters = int.MaxValue;
             IsTyping = false;
             
             RuntimeManager.StudioSystem.setParameterByName(TextingParameterName, 0);
@@ -89,7 +89,7 @@ namespace NightCycle
 
             if (typingCoroutine != null) StopCoroutine(typingCoroutine);
 
-            currentVisibleCharacters = dialogueText.textInfo.characterCount;
+            currentVisibleCharacters = int.MaxValue;
             IsTyping = false;
             RuntimeManager.StudioSystem.setParameterByName(TextingParameterName, 0);
         }

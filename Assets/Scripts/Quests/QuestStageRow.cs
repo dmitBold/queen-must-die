@@ -14,6 +14,7 @@ public class QuestStageRow : MonoBehaviour
     /// </summary>
     public void Set(string stageDescription)
     {
+        GameLanguage.Bind(text);
         text.text = stageDescription;
         text.fontStyle |= FontStyles.Strikethrough;
     }

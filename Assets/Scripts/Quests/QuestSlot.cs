@@ -92,6 +92,8 @@ public class QuestSlot : MonoBehaviour
         iconImage.sprite = quest.Icon;
         iconImage.enabled = quest.Icon != null;
 
+        GameLanguage.Bind(nameText);
+        GameLanguage.Bind(currentStageText);
         nameText.text = quest.QuestName;
         nameText.fontStyle = WithStrikethrough(nameText.fontStyle, isCompleted);
 
