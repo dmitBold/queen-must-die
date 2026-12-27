@@ -19,6 +19,7 @@ namespace Core
         public struct WorldStateSaveData
         {
             public List<string> flags;
+            public CaveEyeState caveEye;
 
             public int Wealth, Snakes, Wasps, Spiders, Order, People;
             public int CriticaltWealth, CriticalSnakes, CriticalSpiders, CriticalWasps, CriticalOrder, CriticalPeople;
@@ -33,6 +34,7 @@ namespace Core
             return new WorldStateSaveData
             {
                 flags = new List<string>(flags),
+                caveEye = this.caveEye,
 
                 Wealth = this.Wealth,
                 Snakes = this.Snakes,
@@ -63,6 +65,7 @@ namespace Core
 
         public void LoadSaveData(WorldStateSaveData data)
         {
+            caveEye = data.caveEye;
             flags = new HashSet<string>(data.flags ?? new List<string>());
 
             Wealth = data.Wealth; Snakes = data.Snakes; Wasps = data.Wasps; Spiders = data.Spiders; Order = data.Order; People = data.People;
@@ -85,6 +88,15 @@ namespace Core
             }
         }
 
+        [Serializable]
+        public struct CaveEyeState
+        {
+            public bool triggered, placed, relocating;
+            public float remaining, dissolve;
+            public Vector3 position;
+        }
+
+        [NonSerialized] public CaveEyeState caveEye;
         public HashSet<string> flags = new HashSet<string>();
 
         // Казна и армия — расходуемые ресурсы с другой шкалой, чем у народов: старт 1000, без верхней границы.

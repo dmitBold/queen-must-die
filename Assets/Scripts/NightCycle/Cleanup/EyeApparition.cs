@@ -9,7 +9,7 @@ using FMODUnity;
 namespace NightCycle
 {
     /// <summary>
-    /// Глаз, появляющийся за спиной игрока, пока в HoMScene погашен свет.
+    /// Глаз, появляющийся за спиной игрока, в HoMScene и пещере.
     /// Слежение за игроком — EyeConstraint и AimConstraint на этом же объекте.
     /// </summary>
     public class EyeApparition : MonoBehaviour
@@ -67,22 +67,26 @@ namespace NightCycle
         private MaterialPropertyBlock _block;
         private Coroutine _routine;
         private float _dissolve = 1f;
-        private bool _warned;
 
         [Inject]
-        public void Construct(FirstPersonController firstPerson, CleanupManager cleanupManager)
+        public void Construct(FirstPersonController firstPerson, [InjectOptional] CleanupManager cleanupManager)
         {
             _firstPerson = firstPerson;
             _cleanupManager = cleanupManager;
         }
 
-        private void Start()
+        private void Awake()
         {
             _block = new MaterialPropertyBlock();
+            ApplyDissolve(1f);
+        }
+
+        private void Start()
+        {
             // Тело, а не Camera.main: во вступлении и катсценах камера стоит отдельно от игрока.
             _body = _firstPerson.transform;
             _playerRoot = _body.root;
-            ApplyDissolve(1f);
+            if (_cleanupManager == null) return;
             _cleanupManager.BlackoutCompleted.AddListener(Appear);
             _cleanupManager.LightsRestored.AddListener(Evaporate);
         }
@@ -99,9 +103,9 @@ namespace NightCycle
             Restart(HauntRoutine());
         }
 
-        private void Evaporate()
+        internal void Evaporate()
         {
-          //  PlayEyeEvent(EyeDisappearance);
+            if (_world != null && !_world.caveEye.relocating) PlayEyeEvent(EyeDisappearance);
             Restart(DissolveRoutine(1f, _evaporateTime));
         }
 
@@ -116,28 +120,57 @@ namespace NightCycle
             RuntimeManager.PlayOneShot(ev, transform.position);
         }
 
-        private IEnumerator HauntRoutine()
+        private Core.WorldState _world;
+
+        internal void RunTimed(Core.WorldState world)
+        {
+            _world = world;
+            var state = world.caveEye;
+            if (state.placed)
+            {
+                transform.position = state.position;
+                ApplyDissolve(state.dissolve);
+                if (state.remaining <= 0f)
+                {
+                    Restart(DissolveRoutine(1f, _evaporateTime * (1f - _dissolve)));
+                    return;
+                }
+            }
+            Restart(HauntRoutine(state.placed));
+        }
+
+        private IEnumerator HauntRoutine(bool resume = false)
         {
             while (true)
             {
-                Vector3 spot;
-                while (!TryFindSpot(out spot))
+                if (!resume)
                 {
-                    if (!_warned)
-                    {
-                        _warned = true;
-                       // Debug.LogWarning("EyeApparition: нет подходящей точки за спиной игрока, ищем дальше.", this);
-                    }
-                    yield return new WaitForSeconds(RetryInterval);
-                }
+                    Vector3 spot;
+                    while (!TryFindSpot(out spot))
+                        yield return new WaitForSeconds(RetryInterval);
 
-                transform.position = spot;
-                PlayEyeEvent(EyeAppearance);
-                yield return DissolveRoutine(0f, _appearTime);
+                    transform.position = spot;
+                    if (_world != null)
+                    {
+                        _world.caveEye.placed = true;
+                        _world.caveEye.position = spot;
+                        _world.caveEye.relocating = false;
+                    }
+                    PlayEyeEvent(EyeAppearance);
+                }
+                else if (_world.caveEye.relocating)
+                {
+                    resume = false;
+                    yield return DissolveRoutine(1f, _relocateFadeTime * (1f - _dissolve));
+                    continue;
+                }
+                resume = false;
+                yield return DissolveRoutine(0f, _appearTime * _dissolve);
 
                 while (Vector3.ProjectOnPlane(_body.position - transform.position, Vector3.up).sqrMagnitude > _keepOutDistance * _keepOutDistance)
                     yield return null;
 
+                if (_world != null) _world.caveEye.relocating = true;
                 PlayEyeEvent(EyeDisappearance);
                 yield return DissolveRoutine(1f, _relocateFadeTime);
             }
@@ -157,6 +190,7 @@ namespace NightCycle
         private void ApplyDissolve(float value)
         {
             _dissolve = value;
+            if (_world != null) _world.caveEye.dissolve = value;
             _renderer.enabled = value < 1f;
             _renderer.GetPropertyBlock(_block);
             _block.SetFloat(DissolveId, value);
@@ -169,8 +203,15 @@ namespace NightCycle
         private bool TryFindSpot(out Vector3 spot)
         {
             spot = default;
-            if (!NavMesh.SamplePosition(_body.position, out NavMeshHit feet, NavMeshFeetSearchRadius, NavMesh.AllAreas))
-                return false;
+            Vector3 origin = _body.position;
+            if (_world == null)
+            {
+                if (!NavMesh.SamplePosition(origin, out NavMeshHit feet, NavMeshFeetSearchRadius, NavMesh.AllAreas)) return false;
+                origin = feet.position;
+            }
+            else if (Physics.Raycast(origin + Vector3.up * 0.2f, Vector3.down, out RaycastHit floor,
+                         NavMeshFeetSearchRadius, ~0, QueryTriggerInteraction.Ignore))
+                origin = floor.point;
 
             Vector3 back = -Vector3.ProjectOnPlane(_body.forward, Vector3.up).normalized;
 
@@ -183,7 +224,7 @@ namespace NightCycle
                     Vector3 direction = Quaternion.AngleAxis(angle * sign * (side == 0 ? 1f : -1f), Vector3.up) * back;
                     for (float distance = _maxDistance; distance >= _minDistance; distance -= DistanceStep)
                     {
-                        if (IsValidSpot(feet.position, feet.position + direction * distance, out spot)) return true;
+                        if (IsValidSpot(origin, origin + direction * distance, out spot)) return true;
                     }
                 }
             }
@@ -194,14 +235,23 @@ namespace NightCycle
         {
             eyePoint = default;
 
-            // NavMesh отсекает точки вне комнаты; прямая по NavMesh — что между точками нет стены.
-            if (!NavMesh.SamplePosition(candidate, out NavMeshHit ground, NavMeshSnapRadius, NavMesh.AllAreas)) return false;
-            if (Mathf.Abs(ground.position.y - feet.y) > MaxFloorHeightDifference) return false;
-            if (NavMesh.Raycast(feet, ground.position, out _, NavMesh.AllAreas)) return false;
-            if (NavMesh.FindClosestEdge(ground.position, out NavMeshHit edge, NavMesh.AllAreas) && edge.distance < _wallMargin) return false;
-
             Vector3 view = feet + Vector3.up * _eyeHeight;
-            eyePoint = ground.position + Vector3.up * _eyeHeight;
+            if (_world != null)
+            {
+                // В Cave Day 1 нет NavMesh. Проверяем опору на уровне пола игрока.
+                if (!Physics.Raycast(candidate + Vector3.up * MaxFloorHeightDifference, Vector3.down,
+                        out RaycastHit floor, 2f * MaxFloorHeightDifference, ~0, QueryTriggerInteraction.Ignore)
+                    || floor.normal.y < 0.7f) return false;
+                eyePoint = floor.point + Vector3.up * _eyeHeight;
+            }
+            else
+            {
+                if (!NavMesh.SamplePosition(candidate, out NavMeshHit ground, NavMeshSnapRadius, NavMesh.AllAreas)) return false;
+                if (Mathf.Abs(ground.position.y - feet.y) > MaxFloorHeightDifference) return false;
+                if (NavMesh.Raycast(feet, ground.position, out _, NavMesh.AllAreas)) return false;
+                if (NavMesh.FindClosestEdge(ground.position, out NavMeshHit edge, NavMesh.AllAreas) && edge.distance < _wallMargin) return false;
+                eyePoint = ground.position + Vector3.up * _eyeHeight;
+            }
 
             int count = Physics.OverlapSphereNonAlloc(eyePoint, _clearRadius, _overlaps, ~0, QueryTriggerInteraction.Ignore);
             if (count == OverlapBufferSize) return false;
