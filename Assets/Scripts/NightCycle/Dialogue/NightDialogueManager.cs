@@ -1,6 +1,9 @@
 using Core;
+using EasyTextEffects.Editor.MyBoxCopy.Extensions;
 using FMODUnity;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -20,8 +23,8 @@ namespace NightCycle
         [SerializeField] private NightTypewriter typewriter;
 
         private string[] currentPages;
-        private string[] currentNames;
-        private EventReference[] _currentTypeSounds;
+        private List<DialogueEntry> currentEntries;
+        private EventReference generalTypeSound;
         private string defaultName = " ";
         private int currentPageIndex;
         private NightDialogueInteractable currentNPC;
@@ -84,7 +87,9 @@ namespace NightCycle
 
             currentNPC = npc;
             currentPages = pages;
-            currentNames = null;
+            //currentNames = null;
+            currentEntries = null;
+
             currentPageIndex = 0;
 
             currentDirector = null;
@@ -96,18 +101,16 @@ namespace NightCycle
             PlayCurrentPage();
         }
 
-        public void StartDialogue(NightDialogueInteractable npc, string[] pages, string[] dialNames, EventReference typesound, Action onComplete = null)
+        public void StartDialogue(NightDialogueInteractable npc, string[] pages, List<DialogueEntry> entrys, EventReference typesound, Action onComplete = null)
         {
             typewriter.SetTypeSound(typesound);
+            generalTypeSound = typesound;
             if (pages == null || pages.Length == 0) return;
-            /*if (dialNames[currentPageIndex] != null && dialNames.Length > 0) { 
-                dialogueName.text = dialNames[currentPageIndex];
-                dialogueName.ForceMeshUpdate();
-            }*/
+
+            currentEntries = entrys;
 
             currentNPC = npc;
             currentPages = pages;
-            currentNames = dialNames;
             currentPageIndex = 0;
 
             currentDirector = null;
@@ -130,7 +133,7 @@ namespace NightCycle
 
             currentNPC = npc;
             currentPages = pages;
-            currentNames = dialNames;
+            //currentNames = dialNames;
             currentPageIndex = 0;
 
             currentDirector = null;
@@ -175,10 +178,18 @@ namespace NightCycle
         {
             string resolvedName = defaultName;
 
-            //TEST
-            if (currentNames != null && currentPageIndex < currentNames.Length && !string.IsNullOrEmpty(currentNames[currentPageIndex]))
+            if (currentEntries != null && currentPageIndex < currentEntries.Count && !string.IsNullOrEmpty(currentEntries[currentPageIndex].dialogueName))
             {
-                resolvedName = currentNames[currentPageIndex];
+                resolvedName = currentEntries[currentPageIndex].dialogueName;
+            }
+            if (currentEntries != null && currentPageIndex < currentEntries.Count && !currentEntries[currentPageIndex].dialogueSsound.IsNull)
+            {
+                Debug.Log("TEST!");
+                typewriter.SetTypeSound(currentEntries[currentPageIndex].dialogueSsound);
+            }
+            else
+            {
+                typewriter.SetTypeSound(generalTypeSound);
             }
 
             // Выводим имя в UI
@@ -189,15 +200,17 @@ namespace NightCycle
             }
             //TEST
 
-            if (currentNPC != null)
+
+
+            /*if (currentNPC != null)
             {
                 //
-                if (currentNPC.dialogue_sounds_index < currentNPC.dialogue_sounds.Count)
+                if (currentNPC.dialogue_sounds_index < currentEntries.Count)
                 {
                     _audioService.PlayFMODEvent(currentNPC.dialogue_sounds[currentNPC.dialogue_sounds_index]);
                 }
                 currentNPC.dialogue_sounds_index += 1;
-            }
+            }*/
             //
 
             // В катсцене реплики говорят разные персонажи, поэтому звук меняется на каждой странице.
@@ -212,8 +225,8 @@ namespace NightCycle
 
         private EventReference GetTimelineTypeSound(int pageIndex)
         {
-            if (_currentTypeSounds == null || pageIndex >= _currentTypeSounds.Length) return default;
-            return _currentTypeSounds[pageIndex];
+            if (currentEntries == null || pageIndex >= currentEntries.Count) return default;
+            return currentEntries[pageIndex].dialogueSsound;
         }
 
         /*public void EndDialogue()
@@ -316,8 +329,7 @@ namespace NightCycle
 
             currentNPC = null;
             currentPages = pages;
-            currentNames = null;
-            _currentTypeSounds = null;
+            currentEntries = null;
             currentPageIndex = 0;
 
             if (pauseTimeline && director != null)
@@ -355,8 +367,7 @@ namespace NightCycle
 
             currentNPC = null;
             currentPages = pages;
-            currentNames = dialNames;
-            _currentTypeSounds = typeSounds;
+            currentEntries= null;
             currentPageIndex = 0;
 
             if (pauseTimeline && director != null)

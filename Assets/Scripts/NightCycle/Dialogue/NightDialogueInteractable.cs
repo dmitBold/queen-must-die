@@ -8,19 +8,27 @@ using Zenject;
 
 namespace NightCycle
 {
+
+    [System.Serializable]
+    public class DialogueEntry
+    {
+        public string dialogueName;
+        public EventReference dialogueSsound;
+    }
+
     [RequireComponent(typeof(Interactable))]
     public class NightDialogueInteractable : MonoBehaviour, IFocusable
     {
         [Header("��������� �������")]
         [TextArea(3, 5)]
         public string[] dialoguePages;
-        public string[] dialogueNames;
         //TEST
         public EventReference interact_sound;
         public EventReference typeSound;
         bool play_once = true;
 
-        public List<EventReference> dialogue_sounds;
+        public List<DialogueEntry> dialogues;
+
         public int dialogue_sounds_index = 0;
         //TEST
 
@@ -102,7 +110,7 @@ namespace NightCycle
             PlayIneractionSound();
             _onDialogueStarted?.Invoke();
 
-            NightDialogueManager.Instance.StartDialogue(this, dialoguePages, dialogueNames, typeSound, () =>
+            NightDialogueManager.Instance.StartDialogue(this, dialoguePages, dialogues, typeSound, () =>
             {
                 if (triggerEventOnlyOnce && hasTriggeredEvent) return;
 
