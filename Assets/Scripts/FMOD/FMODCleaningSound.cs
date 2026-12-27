@@ -10,6 +10,7 @@ public class FMODCleaningSound : MonoBehaviour
     private static int Dishescount = 0;
     private static int Cratecount = 0;
     private static int Bookscount = 0;
+    private static int Bodiescount = 0;
 
 
     void Barrel_1()
@@ -17,7 +18,7 @@ public class FMODCleaningSound : MonoBehaviour
         
         // FMODUnity.RuntimeManager.PlayOneShot("event:/Scenes/Hom/Cleaning/Barrel_1", gameObject.transform.position);
         CleaningInstance = RuntimeManager.CreateInstance("event:/Scenes/Hom/Cleaning/Barrel_1");
-        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, transform);
+        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, gameObject);
       
         if(Barrelcount == 0)
         {
@@ -35,7 +36,7 @@ public class FMODCleaningSound : MonoBehaviour
     {
         // RuntimeManager.PlayOneShot("event:/Scenes/Hom/Cleaning/Barrel_2", gameObject.transform.position);
         CleaningInstance = RuntimeManager.CreateInstance("event:/Scenes/Hom/Cleaning/Barrel_2");
-        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, transform);
+        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, gameObject);
 
         if (Barrelcount == 1)
         {
@@ -53,7 +54,7 @@ public class FMODCleaningSound : MonoBehaviour
     {
         //  RuntimeManager.PlayOneShot("event:/Scenes/Hom/Cleaning/Dishes_1", gameObject.transform.position);
         CleaningInstance = RuntimeManager.CreateInstance("event:/Scenes/Hom/Cleaning/Dishes_1");
-        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, transform);
+        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, gameObject);
 
         if (Dishescount == 0)
         {
@@ -70,7 +71,7 @@ public class FMODCleaningSound : MonoBehaviour
     {
         // RuntimeManager.PlayOneShot("event:/Scenes/Hom/Cleaning/Dishes_2", gameObject.transform.position);
         CleaningInstance = RuntimeManager.CreateInstance("event:/Scenes/Hom/Cleaning/Dishes_2");
-        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, transform);
+        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, gameObject);
 
         if (Dishescount == 1)
         {
@@ -87,7 +88,7 @@ public class FMODCleaningSound : MonoBehaviour
     {
         //  FMODUnity.RuntimeManager.PlayOneShot("event:/Scenes/Hom/Cleaning/Dishes_3", gameObject.transform.position);
         CleaningInstance = RuntimeManager.CreateInstance("event:/Scenes/Hom/Cleaning/Dishes_3");
-        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, transform);
+        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, gameObject);
 
         if (Dishescount == 2)
         {
@@ -104,7 +105,7 @@ public class FMODCleaningSound : MonoBehaviour
     {
         //  FMODUnity.RuntimeManager.PlayOneShot("event:/Scenes/Hom/Cleaning/Crate_1", gameObject.transform.position);
         CleaningInstance = RuntimeManager.CreateInstance("event:/Scenes/Hom/Cleaning/Crate_1");
-        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, transform);
+        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, gameObject);
        
 
         if (Cratecount == 0)
@@ -124,7 +125,7 @@ public class FMODCleaningSound : MonoBehaviour
     {
         // FMODUnity.RuntimeManager.PlayOneShot("event:/Scenes/Hom/Cleaning/Crate_2", gameObject.transform.position);
         CleaningInstance = RuntimeManager.CreateInstance("event:/Scenes/Hom/Cleaning/Crate_2");
-        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, transform);
+        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, gameObject);
         
 
         if (Cratecount == 1)
@@ -144,7 +145,7 @@ public class FMODCleaningSound : MonoBehaviour
     {
         //  FMODUnity.RuntimeManager.PlayOneShot("event:/Scenes/Hom/Cleaning/Books_1", gameObject.transform.position);
         CleaningInstance = RuntimeManager.CreateInstance("event:/Scenes/Hom/Cleaning/Books_1");
-        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, transform);
+        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, gameObject);
 
         if (Bookscount == 0)
         {
@@ -161,7 +162,7 @@ public class FMODCleaningSound : MonoBehaviour
     {
         //  FMODUnity.RuntimeManager.PlayOneShot("event:/Scenes/Hom/Cleaning/Books_2", gameObject.transform.position);
         CleaningInstance = RuntimeManager.CreateInstance("event:/Scenes/Hom/Cleaning/Books_2");
-        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, transform);
+        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, gameObject);
 
         if (Bookscount == 1)
         {
@@ -178,7 +179,7 @@ public class FMODCleaningSound : MonoBehaviour
     {
         //  FMODUnity.RuntimeManager.PlayOneShot("event:/Scenes/Hom/Cleaning/Books_3", gameObject.transform.position);
         CleaningInstance = RuntimeManager.CreateInstance("event:/Scenes/Hom/Cleaning/Books_3");
-        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, transform);
+        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, gameObject);
 
         if (Bookscount == 2)
         {
@@ -189,6 +190,58 @@ public class FMODCleaningSound : MonoBehaviour
         else
         {
             Bookscount--;
+        }
+    }
+
+    void Bodies_1()
+    {
+        //  FMODUnity.RuntimeManager.PlayOneShot("event:/Scenes/Hom/Cleaning/Books_3", gameObject.transform.position);
+        CleaningInstance = RuntimeManager.CreateInstance("event:/Scenes/NightSycle/Cleaning/Bodies_01");
+        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, gameObject);
+
+        if (Bodiescount == 0)
+        {
+            Bodiescount++;
+            CleaningInstance.start();
+            CleaningInstance.release();
+        }
+        else
+        {
+            Bodiescount--;
+        }
+    }
+    void Bodies_2()
+    {
+        //  FMODUnity.RuntimeManager.PlayOneShot("event:/Scenes/Hom/Cleaning/Books_3", gameObject.transform.position);
+        CleaningInstance = RuntimeManager.CreateInstance("event:/Scenes/NightSycle/Cleaning/Bodies_02");
+        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, gameObject);
+
+        if (Bodiescount == 1)
+        {
+            Bodiescount++;
+            CleaningInstance.start();
+            CleaningInstance.release();
+        }
+        else
+        {
+            Bodiescount--;
+        }
+    }
+    void Bodies_3()
+    {
+        //  FMODUnity.RuntimeManager.PlayOneShot("event:/Scenes/Hom/Cleaning/Books_3", gameObject.transform.position);
+        CleaningInstance = RuntimeManager.CreateInstance("event:/Scenes/Hom/Cleaning/Books_3");
+        RuntimeManager.AttachInstanceToGameObject(CleaningInstance, gameObject);
+
+        if (Bodiescount == 2)
+        {
+            Bodiescount++;
+            CleaningInstance.start();
+            CleaningInstance.release();
+        }
+        else
+        {
+            Bodiescount--;
         }
     }
 
