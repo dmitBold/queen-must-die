@@ -12,6 +12,8 @@ namespace UI
     {
         [Tooltip("CanvasGroup корня оверлея. Если пусто, берётся с этого объекта.")]
         [SerializeField] private CanvasGroup group;
+        [SerializeField] private bool showDuringAudience;
+        public bool ShowDuringAudience => showDuringAudience;
 
         private UIManager _uiManager;
         private float _shownAlpha;

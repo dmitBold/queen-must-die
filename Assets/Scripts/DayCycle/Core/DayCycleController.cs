@@ -96,6 +96,8 @@ namespace Core
         public int currentSlotIndex = 0;
         //test
 
+        [Inject] private UI.UIManager _uiManager;
+
         void StartDay()
         {
             if (CutsceneSkipper.IsSkipping)
@@ -104,7 +106,8 @@ namespace Core
                 return;
             }
 
-            //CurrentVisitor = 0;
+            _uiManager.SetDayAudience(true);
+            _uiManager.EndCutscene();
             currentSlotIndex = 0;
             NextVisitor();
         }
@@ -316,6 +319,8 @@ namespace Core
             FinishChoice();
             currentSlotIndex = dayPlan.slots.Count;
             //TEST
+            _uiManager.BeginCutscene();
+            _uiManager.SetDayAudience(false);
             onDayEnded.Invoke();
         }
 

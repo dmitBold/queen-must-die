@@ -37,6 +37,7 @@ namespace UI
         private UIScreenId _currentId;
 
         private bool _cutsceneActive;
+        private bool _dayAudience;
         private bool _cutsceneCursor;
         private bool _doorState;
 
@@ -171,7 +172,7 @@ namespace UI
 
             if (hideable is Component view) GameLanguage.Bind(view.gameObject);
             _hideables.Add(hideable);
-            if (_hidden)
+            if (ShouldHide(hideable))
                 hideable.SetHidden(true);
         }
 
@@ -466,10 +467,11 @@ namespace UI
             _blockOwners.Clear();
             _hideOwners.Clear();
             _cutsceneActive = false;
+            _dayAudience = false;
             _doorState = false;
             ClearAssembly();
             ClearFocus();
-            ApplyHidden();
+            ApplyHidden(true);
             Recompute();
         }
 
@@ -541,15 +543,26 @@ namespace UI
             _focusCancel = null;
         }
 
-        private void ApplyHidden()
+        // Во время приёма посетителей курсор свободен, но движение игрока заблокировано.
+        public void SetDayAudience(bool active)
+        {
+            _dayAudience = active;
+            ApplyHidden(true);
+            Recompute();
+        }
+
+        private bool ShouldHide(IUIHideable overlay) =>
+            _hidden || (_dayAudience && overlay is UIHideableGroup group && !group.ShowDuringAudience);
+
+        private void ApplyHidden(bool force = false)
         {
             bool desired = IsLoading || _cutsceneActive || _hideOwners.Count > 0;
-            if (desired == _hidden)
+            if (!force && desired == _hidden)
                 return;
 
             _hidden = desired;
             for (int i = 0; i < _hideables.Count; i++)
-                _hideables[i].SetHidden(desired);
+                _hideables[i].SetHidden(ShouldHide(_hideables[i]));
         }
 
         private PlayerMode ResolveMode()
@@ -557,7 +570,7 @@ namespace UI
             if (_cutsceneActive)
                 return _cutsceneCursor ? PlayerMode.Focused : CutsceneMode;
 
-            if (_assemblyActive || _focusActive || _current != null)
+            if (_dayAudience || _assemblyActive || _focusActive || _current != null)
                 return PlayerMode.Focused;
 
             if (_doorState)
