@@ -1,8 +1,11 @@
 using System.Collections;
 using UnityEngine;
+using FMOD;
+using FMODUnity;
 
 namespace NightCycle
 {
+   
     public class CodeLockCylinder : MonoBehaviour
     {
         public int CurrentValue { get; private set; } = 1;
@@ -23,6 +26,9 @@ namespace NightCycle
 
             CurrentValue = (CurrentValue + 1) % segmentsCount;
             StartCoroutine(RotateRoutine());
+          
+                RuntimeManager.PlayOneShot("event:/Environment/Lock/Click"); // 2D-звук в фокусе сборки
+            
         }
 
         private IEnumerator RotateRoutine()

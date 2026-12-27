@@ -1,4 +1,7 @@
 using UnityEngine;
+using Zenject;
+using FMODUnity;
+using Core;
 
 namespace NightCycle
 {
@@ -29,6 +32,16 @@ namespace NightCycle
         private Interactable _interactable;
         private Collider _collider;
 
+        [Header("FMOD")]
+        [SerializeField] private EventReference _openSound;
+        private AudioService _audioService;
+
+        [Inject]
+        public void Constructor(AudioService audioService)
+        {
+            _audioService = audioService;
+        }
+
         private void Awake()
         {
             _assembly = GetComponent<AssemblyInteractable>();
@@ -55,6 +68,10 @@ namespace NightCycle
 
         private void Unlock()
         {
+            if (!_openSound.IsNull)
+            {
+                _audioService.PlayFMODEvent(_openSound, transform.position);
+            }
             OpenPassage();
             if (_saver != null)
             {
