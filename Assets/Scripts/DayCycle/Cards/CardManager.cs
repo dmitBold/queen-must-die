@@ -18,6 +18,7 @@ namespace Cards
         //test
 
         public System.Action OnCardResolved;
+        public event System.Action<Visitors.VisitorEmotion> ReactionStarted;
         public DialogueController dialogue;
 
         //test
@@ -126,14 +127,7 @@ namespace Cards
             //test
             GrantChoiceRewards(choice, currData);
 
-            if (choice.reactionText != null && choice.reactionText.Length > 0)
-            {
-                dialogue.ShowReaction(choice.reactionText, EndCard);
-            }
-            else
-            {
-                EndCard();
-            }
+            Respond(choice.reactionText, choice.emotion);
 
             //test
             OnAnyChoiceResolved?.Invoke();
@@ -149,6 +143,19 @@ namespace Cards
             }
 
             GrantChoiceRewards(choice, card);
+        }
+
+        void Respond(string[] lines, Visitors.VisitorEmotion emotion)
+        {
+            if (lines == null || !lines.Any(line => !string.IsNullOrWhiteSpace(line)))
+            {
+                EndCard();
+                return;
+            }
+
+            if (emotion != Visitors.VisitorEmotion.None)
+                ReactionStarted?.Invoke(emotion);
+            dialogue.ShowReaction(lines, EndCard);
         }
 
         void EndCard()
@@ -216,14 +223,7 @@ namespace Cards
 
             ApplyItemReaction(reaction);
 
-            if (reaction.reactionText != null)
-            {
-                dialogue.ShowReaction(reaction.reactionText, EndCard);
-            }
-            else
-            {
-                EndCard();
-            }
+            Respond(reaction.reactionText, reaction.emotion);
             OnAnyChoiceResolved?.Invoke();
             return true;
         }

@@ -334,6 +334,7 @@ namespace Core
             visitor.OnVisitorArrived += OnVisitorArrived;
             visitor.OnVisitorLeft += OnVisitorLeft;
             cardManager.OnCardResolved += OnCardResolved;
+            cardManager.ReactionStarted += visitor.React;
 
             dialogue.OnTextFinished += OnDialogueFinished;
             dialogue.OnPageFinished += HandlePageFinished;
@@ -351,6 +352,12 @@ namespace Core
                 _introCutscene.stopped += OnIntroFinished;
             else
                 StartDay();
+        }
+
+        private void OnDestroy()
+        {
+            if (cardManager != null && visitor != null)
+                cardManager.ReactionStarted -= visitor.React;
         }
 
         private void OnIntroFinished(PlayableDirector director)

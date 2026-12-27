@@ -2,6 +2,8 @@ using System;
 using Cards;
 using Environment;
 using UnityEngine;
+using UnityEngine.Animations;
+using UnityEngine.Playables;
 using Zenject;
 using Core;
 using FMODUnity;
@@ -17,6 +19,13 @@ namespace Visitors
         [SerializeField] private Transform visitorSlot;
 
         private GameObject currentVisitor;
+        private Animator model;
+        private PlayableGraph graph;
+        private AnimationMixerPlayable mixer;
+        private AnimationClip currentClip;
+        private int channel;
+        private float elapsed;
+        private const float BlendTime = 0.16f;
         public CardData currentCard;
 
         public EventReference cage_arrive;
@@ -39,20 +48,100 @@ namespace Visitors
         public void Spawn(CardData card)
         {
             currentCard = card;
-            if (currentCard.visitor != null)
+            if (currentCard.visitor != null && currentCard.visitor.prefab != null)
             {
                 var visitorPrefab = currentCard.visitor.prefab;
                 currentVisitor = Instantiate(visitorPrefab, visitorSlot);
 
                 currentVisitor.transform.localRotation = Quaternion.Euler(card.visitor.localRotation);
                 currentVisitor.transform.localScale = Vector3.one * card.visitor.scaleMultiplier;
-                currentVisitor.transform.localPosition = card.visitor.localOffset;   
-
+                currentVisitor.transform.localPosition = card.visitor.localOffset;
+                model = currentVisitor.GetComponentInChildren<Animator>();
+                PlayIdle();
             }
 
             _audioService.PlayFMODEvent(cage_arrive);
 
             cage.PlayArrival();
+        }
+
+        public void React(VisitorEmotion emotion)
+        {
+            if (model == null || currentCard == null) return;
+            var clip = Pick(currentCard.visitor.Reactions(emotion));
+            if (clip != null) Play(clip);
+        }
+
+        // Cosmetic variation must not advance the random stream used by the deck.
+        private readonly System.Random animationRandom = new System.Random();
+
+        private AnimationClip Pick(AnimationClip[] pool)
+        {
+            if (pool == null || pool.Length == 0) return null;
+            int start = animationRandom.Next(pool.Length);
+            for (int i = 0; i < pool.Length; i++)
+            {
+                var clip = pool[(start + i) % pool.Length];
+                if (clip != null && !clip.legacy && clip.length > 0) return clip;
+            }
+            return null;
+        }
+
+        private void PlayIdle()
+        {
+            if (model == null) return;
+            var idle = Pick(currentCard.visitor.idle);
+            if (idle != null) Play(idle);
+            else StopPlayback();
+        }
+
+        private void Play(AnimationClip clip)
+        {
+            if (!graph.IsValid())
+            {
+                graph = PlayableGraph.Create("Visitor animations");
+                mixer = AnimationMixerPlayable.Create(graph, 2);
+                AnimationPlayableOutput.Create(graph, "Visitor", model).SetSourcePlayable(mixer);
+                graph.Play();
+            }
+
+            channel = 1 - channel;
+            var previous = mixer.GetInput(channel);
+            if (previous.IsValid())
+            {
+                mixer.DisconnectInput(channel);
+                graph.DestroyPlayable(previous);
+            }
+            var input = AnimationClipPlayable.Create(graph, clip);
+            bool first = currentClip == null;
+            mixer.ConnectInput(channel, input, 0, first ? 1f : 0f);
+            mixer.SetInputWeight(1 - channel, first ? 0f : 1f);
+            currentClip = clip;
+            elapsed = 0;
+        }
+
+        private void Update()
+        {
+            if (!graph.IsValid()) return;
+            elapsed += Time.deltaTime;
+            if (mixer.GetInput(1 - channel).IsValid())
+            {
+                float weight = Mathf.Clamp01(elapsed / BlendTime);
+                mixer.SetInputWeight(channel, weight);
+                mixer.SetInputWeight(1 - channel, 1 - weight);
+            }
+            if (elapsed >= currentClip.length) PlayIdle();
+        }
+
+        private void StopPlayback()
+        {
+            if (graph.IsValid()) graph.Destroy();
+            currentClip = null;
+        }
+
+        private void OnDestroy()
+        {
+            StopPlayback();
         }
 
         public void Despawn()
@@ -85,7 +174,7 @@ namespace Visitors
             if (currentCard.visitor != null)
             {
                 var anim = currentVisitor.GetComponent<Animator>();
-                if (anim != null)
+                if (anim != null && !graph.IsValid())
                 {
                     anim.runtimeAnimatorController = currentCard.visitor.animator;
                 }
@@ -96,6 +185,8 @@ namespace Visitors
 
         void Left()
         {
+            StopPlayback();
+            model = null;
             if (currentVisitor != null)
             {
                 Destroy(currentVisitor);

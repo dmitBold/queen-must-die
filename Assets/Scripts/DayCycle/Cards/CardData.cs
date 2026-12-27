@@ -32,6 +32,8 @@ namespace Cards
         //public string reactionText;
         [TextArea(3, 5)]
         public string[] reactionText;
+        [InspectorName("Эмоция при ответной реплике")]
+        public VisitorEmotion emotion;
 
         //test
         public ItemData rewardItem;
@@ -64,6 +66,8 @@ namespace Cards
 
         [TextArea(3, 5)]
         public string[] reactionText;
+        [InspectorName("Эмоция при ответной реплике")]
+        public VisitorEmotion emotion;
     }
 
     [System.Serializable]
