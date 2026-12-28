@@ -36,10 +36,15 @@ namespace NightCycle
         private Coroutine _humFadeRoutine;
         private bool _humSilenced;
         private int _openStateHash;
+        private Renderer[] _runeRenderers;
 
         private void Awake()
         {
             _openStateHash = Animator.StringToHash(_openStateName);
+            if (_runeHum == null) return;
+
+            _runeHum.transform.SetParent(_animator.transform, true);
+            _runeRenderers = _runeHum.GetComponentsInChildren<Renderer>(true);
         }
 
         // Конец открытия ловим по состоянию аниматора, а не событием клипа: клип открытия библиотеки
@@ -52,6 +57,8 @@ namespace NightCycle
             if (!_animator.IsInTransition(0) && IsPlaying(_openStateHash, out float openTime) && openTime >= 1f)
             {
                 _humSilenced = true;
+                foreach (var renderer in _runeRenderers)
+                    renderer.forceRenderingOff = true;
                 _humFadeRoutine = StartCoroutine(FadeOutHum());
             }
         }
@@ -90,6 +97,9 @@ namespace NightCycle
             {
                 // Рычаг архива ставит play и при уже открытой двери: несброшенный триггер открыл бы её сразу после закрытия.
                 _animator.ResetTrigger(OpenTrigger);
+                if (_runeRenderers != null)
+                    foreach (var renderer in _runeRenderers)
+                        renderer.forceRenderingOff = false;
                 _animator.SetTrigger(CloseTrigger);
 
                 while (!IsPlaying(ClosedStateHash, out float closeTime) || closeTime < 1f || _animator.IsInTransition(0))

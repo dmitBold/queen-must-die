@@ -324,6 +324,16 @@ namespace Inventory
 
         // --- �������� ������� ---
 
+        public bool IsPointerOverParts()
+        {
+            if (!miniPartsPanel.activeInHierarchy || !rootCanvas.enabled) return false;
+            Camera eventCamera = rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : rootCanvas.worldCamera;
+            foreach (Transform slot in partsSlotsParent)
+                if (slot is RectTransform rect && RectTransformUtility.RectangleContainsScreenPoint(rect, Input.mousePosition, eventCamera))
+                    return true;
+            return false;
+        }
+
         public void OpenPartsMenuForSocket(AssemblySocket socket, AssemblyView assemblyView)
         {
             activeSocket = socket;

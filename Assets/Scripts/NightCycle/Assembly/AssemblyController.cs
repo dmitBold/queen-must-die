@@ -55,8 +55,11 @@ namespace NightCycle
             //test
         }
 
+        private string defaultHintText;
+
         private void Awake()
         {
+            defaultHintText = _hintText.text;
             camera = Camera.main;
 
             if (assemblyCamera)
@@ -251,8 +254,7 @@ namespace NightCycle
 
         public void SetHintText(string text)
         {
-            if (!string.IsNullOrEmpty(text))
-                _hintText.text = text;
+            _hintText.text = string.IsNullOrEmpty(text) ? defaultHintText : text;
         }
 
         private void OnAssemblyCompleted()
@@ -286,6 +288,11 @@ namespace NightCycle
             if (Physics.Raycast(ray, out RaycastHit hit, 100f, socketLayer))
             {
                 AssemblySocket socket = hit.collider.GetComponentInParent<AssemblySocket>();
+                if (socket == null || !socket.transform.IsChildOf(currentAssemblyView.transform))
+                {
+                    ClearSocketHighlight();
+                    return;
+                }
                 if (socket != currentSocket)
                 {
                     ClearSocketHighlight();
@@ -311,7 +318,7 @@ namespace NightCycle
         {
             if (Input.GetMouseButtonDown(0) && currentSocket != null && currentSocket.IsEmpty)
             {
-                if (inventoryUI != null)
+                if (inventoryUI != null && !inventoryUI.IsPointerOverParts())
                 {
                     inventoryUI.OpenPartsMenuForSocket(currentSocket, currentAssemblyView);
                 }

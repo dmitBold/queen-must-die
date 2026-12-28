@@ -133,7 +133,7 @@ namespace NightCycle
 
             currentNPC = npc;
             currentPages = pages;
-            //currentNames = dialNames;
+            currentEntries = BuildEntries(pages.Length, dialNames);
             currentPageIndex = 0;
 
             currentDirector = null;
@@ -314,6 +314,20 @@ namespace NightCycle
         }
 
 
+        private static List<DialogueEntry> BuildEntries(int count, string[] names, EventReference[] sounds = null)
+        {
+            var entries = new List<DialogueEntry>(count);
+            for (int i = 0; i < count; i++)
+            {
+                entries.Add(new DialogueEntry
+                {
+                    dialogueName = names != null && i < names.Length ? names[i] : null,
+                    dialogueSsound = sounds != null && i < sounds.Length ? sounds[i] : default
+                });
+            }
+            return entries;
+        }
+
         public void StartTimelineDialogue(string[] pages, PlayableDirector director, bool pauseTimeline)
         {
             if (pages == null || pages.Length == 0) return;
@@ -367,7 +381,7 @@ namespace NightCycle
 
             currentNPC = null;
             currentPages = pages;
-            currentEntries= null;
+            currentEntries = BuildEntries(pages.Length, dialNames, typeSounds);
             currentPageIndex = 0;
 
             if (pauseTimeline && director != null)
