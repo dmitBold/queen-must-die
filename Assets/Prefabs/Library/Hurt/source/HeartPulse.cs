@@ -21,6 +21,7 @@ public class HeartPulse : MonoBehaviour
     public float maxEmissionIntensity = 3f;
 
     [Header("Звук (FMOD)")]
+    [SerializeField] private bool playHeartbeatSound = false;
     public FMODUnity.EventReference BaseHeartBeatEvent;
 
     [Tooltip("Длина звука стука в секундах — защита от наложения")]
@@ -58,7 +59,7 @@ public class HeartPulse : MonoBehaviour
         float pulseCurve = Mathf.Sin(_phase * Mathf.PI * 2f);
         float compress = Mathf.Max(0f, pulseCurve);
 
-        if (_phase < 0.5f)
+        if (playHeartbeatSound && _phase < 0.5f)
         {
             if (!_hasBeaten && Time.time - _lastBeatTime >= soundLength)
             {
