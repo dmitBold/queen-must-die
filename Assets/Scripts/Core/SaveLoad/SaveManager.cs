@@ -52,6 +52,7 @@ public class SaveManager : MonoBehaviour
     [System.Serializable]
     public struct SaveData
     {
+        public AudienceProgress audience;
         public float posX;
         public float posY;
         public float posZ;
@@ -97,6 +98,16 @@ public class SaveManager : MonoBehaviour
             currentStageIndex = stageIndex;
             isCompleted = completed;
         }
+    }
+
+    public DayCycleController Audience { get; set; }
+    public AudienceProgress PendingAudience { get; private set; }
+
+    public AudienceProgress TakeAudience()
+    {
+        var pending = PendingAudience;
+        PendingAudience = null;
+        return pending;
     }
 
     private void OnEnable()
@@ -168,6 +179,7 @@ public class SaveManager : MonoBehaviour
         _isProcessing = true;
 
         SaveData data = new SaveData();
+        data.audience = Audience != null ? Audience.Capture() : PendingAudience;
 
         //var player = _container.TryResolve<Player>();
         var player = _playerProvider.CurrentPlayer;
@@ -305,6 +317,7 @@ public class SaveManager : MonoBehaviour
                 _questManager.LoadQuestData(_saveSystem.CurrentData.savedQuests);
             }
 
+            PendingAudience = _saveSystem.CurrentData.audience;
             _worldState.LoadSaveData(_saveSystem.CurrentData.savedWorldState);
 
             return true;

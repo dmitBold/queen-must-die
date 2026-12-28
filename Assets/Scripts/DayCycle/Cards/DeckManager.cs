@@ -12,7 +12,7 @@ namespace Cards
         public List<CardData> AllCards;
         private WorldState worldState;
 
-        public Dictionary<CardData, int> last_seen;
+        public Dictionary<CardData, int> last_seen = new();
         public int currentTurn = 0;
 
         [Inject]
@@ -199,10 +199,7 @@ namespace Cards
         }
 
 
-        public void Start()
-        {
-            last_seen = new Dictionary<CardData, int>();
-        }
+
 
     }
 }

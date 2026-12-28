@@ -78,9 +78,9 @@ namespace Cards
                 }
             }
 
-            foreach (var flag in choice.addFlags)
+            if (string.IsNullOrEmpty(choice.addFlagsIf) || worldState.HasFlag(choice.addFlagsIf))
             {
-                worldState.AddFlag(flag);
+                foreach (var flag in choice.addFlags) worldState.AddFlag(flag);
             }
 
             foreach (var flag in choice.removeFlags)
@@ -145,6 +145,14 @@ namespace Cards
             GrantChoiceRewards(choice, card);
         }
 
+        public event System.Action<string[], Visitors.VisitorEmotion> ReactionOpening;
+
+        public void ResumeReaction(string[] lines, Visitors.VisitorEmotion emotion)
+        {
+            ReactionStarted?.Invoke(emotion);
+            dialogue.ShowReaction(lines, EndCard);
+        }
+
         void Respond(string[] lines, Visitors.VisitorEmotion emotion)
         {
             if (lines == null || !lines.Any(line => !string.IsNullOrWhiteSpace(line)))
@@ -153,9 +161,8 @@ namespace Cards
                 return;
             }
 
-            if (emotion != Visitors.VisitorEmotion.None)
-                ReactionStarted?.Invoke(emotion);
-            dialogue.ShowReaction(lines, EndCard);
+            ReactionOpening?.Invoke(lines, emotion);
+            ResumeReaction(lines, emotion);
         }
 
         void EndCard()
@@ -324,11 +331,12 @@ namespace Cards
         private const string RewardFlagPrefix = "reward:";
 
         // Grants the reward bound to a card page. Any index is safe: missing or empty rewards do nothing.
-        public void GrantPageReward(CardData card, int pageIndex)
+        public void GrantPageReward(CardData card, DialogueLine line)
         {
-            if (card == null || !card.TryGetPageReward(pageIndex, out CardPageReward reward)) return;
+            var reward = line.reward;
+            if (reward == null || reward.IsEmpty) return;
 
-            string key = reward.SaveGrantStatus ? RewardFlagPrefix + card.name + ":page:" + pageIndex : null;
+            string key = reward.SaveGrantStatus ? RewardFlagPrefix + card.name + ":page:" + line.rewardId : null;
             if (IsRewardGranted(key)) return;
 
             GrantRewards(reward.Item, reward.Amount, reward.Quest, reward.Note);
@@ -387,28 +395,7 @@ namespace Cards
         // Key is derived from the asset name and the choice slot, e.g. reward:CardName:left, reward:CardName:inter0:right
         private static string BuildChoiceRewardKey(Choice choice, CardData card)
         {
-            if (card == null) return null;
-
-            string prefix = RewardFlagPrefix + card.name + ":";
-
-            if (ReferenceEquals(choice, card.LeftChoice)) return prefix + "left";
-            if (ReferenceEquals(choice, card.RightChoice)) return prefix + "right";
-
-            if (card.intermediateChoices != null)
-            {
-                for (int i = 0; i < card.intermediateChoices.Count; i++)
-                {
-                    var inter = card.intermediateChoices[i];
-                    if (inter == null) continue;
-
-                    if (ReferenceEquals(choice, inter.leftChoice)) return prefix + "inter" + i + ":left";
-                    if (ReferenceEquals(choice, inter.rightChoice)) return prefix + "inter" + i + ":right";
-                }
-            }
-
-            return null;
+            return card == null ? null : RewardFlagPrefix + card.name + ":" + choice.rewardId;
         }
-        //test
-
     }
 }

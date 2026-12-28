@@ -31,6 +31,7 @@ namespace Dialogue
 
         public event System.Action OnDialogueFinished;
         public event System.Action<int> OnPageFinished;
+        public event System.Action<int> OnPageStarted;
         public event System.Action OnDialogueBack;
         private AudioService _audioService;
 
@@ -65,6 +66,7 @@ namespace Dialogue
 
             if (routine != null) StopCoroutine(routine);
 
+            OnPageStarted?.Invoke(pageIndex);
             field.text = pages[pageIndex];
             field.maxVisibleCharacters = 99999;
             field.ForceMeshUpdate();

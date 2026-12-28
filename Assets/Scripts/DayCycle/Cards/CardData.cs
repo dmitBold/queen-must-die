@@ -23,10 +23,13 @@ namespace Cards
     [System.Serializable]
     public class Choice
     {
+        public string next;
+        public string rewardId;
         public string text;
-        public List<Effect> effects;
-        public List<string> addFlags;
-        public List<string> removeFlags;
+        public List<Effect> effects = new();
+        public List<string> addFlags = new();
+        public string addFlagsIf;
+        public List<string> removeFlags = new();
 
         //[TextArea]
         //public string reactionText;
@@ -47,7 +50,7 @@ namespace Cards
         public bool consumeRequiredItem = true;
 
         [Tooltip("Выбор недоступен, пока в WorldState нет всех этих флагов")]
-        public List<string> requiredFlags;
+        public List<string> requiredFlags = new();
 
         [Tooltip("Если включено, факт выдачи наград этого выбора сохраняется (флаг в WorldState) и они выдаются один раз за всю игру. " +
                  "Если выключено, награды выдаются при каждом выборе, как раньше. Требуемый предмет списывается в любом случае.")]
@@ -60,9 +63,9 @@ namespace Cards
     {
         public ItemData item;
 
-        public List<Effect> effects;
-        public List<string> addFlags;
-        public List<string> removeFlags;
+        public List<Effect> effects = new();
+        public List<string> addFlags = new();
+        public List<string> removeFlags = new();
 
         [TextArea(3, 5)]
         public string[] reactionText;
@@ -71,25 +74,31 @@ namespace Cards
     }
 
     [System.Serializable]
-    public class IntermediateChoice
+    public class DialogueLine
     {
-        public int triggerAfterPage;
-        public Choice leftChoice;
-        public Choice rightChoice;
+        public string rewardId = System.Guid.NewGuid().ToString("N");
+        [TextArea] public string text;
+        public VisitorEmotion emotion;
+        public CardPageReward reward = new();
     }
 
+    [System.Serializable]
+    public class DialogueNode
+    {
+        public string id = System.Guid.NewGuid().ToString("N");
+        public Vector2 position;
+        public List<DialogueLine> lines = new() { new DialogueLine() };
+        public Choice left = new() { rewardId = System.Guid.NewGuid().ToString("N") };
+        public Choice right = new() { rewardId = System.Guid.NewGuid().ToString("N") };
+        public bool HasContinuation => !string.IsNullOrEmpty(left.next) || !string.IsNullOrEmpty(right.next);
+    }
 
     [CreateAssetMenu(fileName = "CardData", menuName = "Scriptable Objects/CardData")]
     public class CardData : ScriptableObject
     {
-        [TextArea(3, 5)]
-        public string[] CardPages;
-
-        [Tooltip("Награды за страницы. Индекс элемента равен индексу страницы в CardPages. Может быть короче CardPages.")]
-        [SerializeField] private CardPageReward[] pageRewards;
         public string Card_name;
-        public Choice LeftChoice;
-        public Choice RightChoice;
+        [HideInInspector] public List<DialogueNode> nodes = new() { new DialogueNode() };
+        public DialogueNode FindNode(string id) => nodes.Find(n => n.id == id);
 
         public List<string> RequiredFlags;
         public List<string> BlockedFlags;
@@ -103,7 +112,7 @@ namespace Cards
 
         //test
         public List<ItemReaction> itemReactions;
-        public List<IntermediateChoice> intermediateChoices;
+
 
         //test
 
@@ -111,21 +120,6 @@ namespace Cards
         public bool IsMandatory;
         public bool IsRandom;
         //test
-
-        /// <summary>
-        /// Награда за страницу. Возвращает false, если массив не задан, индекс вне границ, элемент null или награда пустая.
-        /// </summary>
-        public bool TryGetPageReward(int pageIndex, out CardPageReward reward)
-        {
-            reward = null;
-            if (pageRewards == null || pageIndex < 0 || pageIndex >= pageRewards.Length) return false;
-
-            var candidate = pageRewards[pageIndex];
-            if (candidate == null || candidate.IsEmpty) return false;
-
-            reward = candidate;
-            return true;
-        }
 
         public ItemReaction GetReactionForItem(ItemData item)
         {

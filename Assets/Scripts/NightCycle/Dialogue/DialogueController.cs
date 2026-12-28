@@ -6,6 +6,15 @@ namespace Dialogue
 {
     public class DialogueController : MonoBehaviour
     {
+        public event Action<int> PageStarted;
+        public bool ForwardOnly { get; set; }
+
+        public void ConfigureVisitor(string visitorName, EventReference sound)
+        {
+            view.set_type_sound(sound.IsNull ? DefaultTypeSound : sound);
+            view.set_name(visitorName);
+        }
+
         public event Action OnTextFinished;
         public event Action<int> OnPageFinished;
 
@@ -35,9 +44,9 @@ namespace Dialogue
                 view.set_type_sound(DefaultTypeSound);
             }
             view.set_name(card_name);
-            view.PlayText(pages);
             view.SetSkipVisible(true);
-            view.SetBackVisible(view.typewriter.CanGoBack);
+            view.PlayText(pages);
+            view.SetBackVisible(!ForwardOnly && view.typewriter.CanGoBack);
         }
 
         public void ShowReaction(string[] text, Action onClosed)
@@ -55,11 +64,12 @@ namespace Dialogue
 
         public void OnSkipPressed()
         {
+            if (isNavigationLocked) return;
             var result = view.Skip();
 
             if (!isNavigationLocked)
             {
-                view.SetBackVisible(view.typewriter.CanGoBack);
+                view.SetBackVisible(!ForwardOnly && view.typewriter.CanGoBack);
             }
             if (mode == Mode.Normal) return;
 
@@ -72,8 +82,9 @@ namespace Dialogue
 
         public void OnBackPressed()
         {
+            if (ForwardOnly || isNavigationLocked) return;
             view.typewriter.back();
-            view.SetBackVisible(view.typewriter.CanGoBack);
+            view.SetBackVisible(!ForwardOnly && view.typewriter.CanGoBack);
         }
 
         public void Hide()
@@ -84,6 +95,7 @@ namespace Dialogue
         public void Start()
         {
             view.Hide();
+            view.typewriter.OnPageStarted += index => PageStarted?.Invoke(index);
             view.typewriter.OnDialogueFinished += HandleTypewriterFinished;
             view.typewriter.OnDialogueBack += HandleTypewriterBack;
             view.typewriter.OnPageFinished += HandlePageFinished;
@@ -101,7 +113,7 @@ namespace Dialogue
             if (interactable)
             {
                 view.SetSkipVisible(true);
-                view.SetBackVisible(view.typewriter.CanGoBack);
+                view.SetBackVisible(!ForwardOnly && view.typewriter.CanGoBack);
             }
             else
             {

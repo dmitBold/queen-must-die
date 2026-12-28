@@ -12,34 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00c7e4b39926d0b42b78e88af0359330, type: 3}
   m_Name: CardData
   m_EditorClassIdentifier: Assembly-CSharp::CardData
-  CardText: 
-  LeftChoice:
-    text: 
-    effects:
-    - type: 0
-      stat: 0
-      value: 240
-    - type: 0
-      stat: 1
-      value: -10
-    - type: 0
-      stat: 0
-      value: 0
-    addFlags:
-    - 
-    - 
-    removeFlags: []
-    reactionText: 
-    rewardItem: {fileID: 0}
-    rewardAmount: 1
-  RightChoice:
-    text: 
-    effects: []
-    addFlags: []
-    removeFlags: []
-    reactionText: 
-    rewardItem: {fileID: 0}
-    rewardAmount: 1
   RequiredFlags: []
   BlockedFlags: []
   MinWeek: 0
@@ -50,3 +22,38 @@ MonoBehaviour:
   itemReactions: []
   IsMandatory: 0
   IsRandom: 0
+  nodes:
+  - id: n
+    position: {x: 0, y: 0}
+    lines: []
+    left:
+      rewardId: left
+      next:
+      text:
+      effects:
+      - type: 0
+        stat: 0
+        value: 240
+      - type: 0
+        stat: 1
+        value: -10
+      - type: 0
+        stat: 0
+        value: 0
+      addFlags:
+      -
+      -
+      removeFlags: []
+      reactionText:
+      rewardItem: {fileID: 0}
+      rewardAmount: 1
+    right:
+      rewardId: right
+      next:
+      text:
+      effects: []
+      addFlags: []
+      removeFlags: []
+      reactionText:
+      rewardItem: {fileID: 0}
+      rewardAmount: 1

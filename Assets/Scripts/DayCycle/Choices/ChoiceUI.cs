@@ -17,6 +17,7 @@ namespace Choices
         [SerializeField] private TMP_Text rightText;
 
         public event Action<Choice> OnChoiceSelected;
+        public event Action NoChoicesAvailable;
 
         private Choice leftChoice;
         private Choice rightChoice;
@@ -119,6 +120,7 @@ namespace Choices
             bool rightAvailable = cardManager.CanChoose(rightChoice) == CardManager.ChoiceAvailability.Available;
 
             SetChoiceAvailability(leftAvailable, rightAvailable);
+            if (!leftAvailable && !rightAvailable) NoChoicesAvailable?.Invoke();
             leftButton.GetComponent<ChoiceHoverHandler>()?.Refresh();
             rightButton.GetComponent<ChoiceHoverHandler>()?.Refresh();
         }

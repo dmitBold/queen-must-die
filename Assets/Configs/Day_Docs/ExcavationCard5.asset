@@ -12,41 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00c7e4b39926d0b42b78e88af0359330, type: 3}
   m_Name: ExcavationCard5
   m_EditorClassIdentifier: Assembly-CSharp::Cards.CardData
-  CardPages: []
-  pageRewards: []
   Card_name: 
-  LeftChoice:
-    text: "\u041F\u043E\u0441\u043B\u0430\u0442\u044C \u043E\u0441"
-    effects:
-    - type: 0
-      stat: 2
-      value: -20
-    addFlags: []
-    removeFlags: []
-    reactionText: []
-    rewardItem: {fileID: 0}
-    quest: {fileID: 0}
-    rewardNote: {fileID: 0}
-    rewardAmount: 1
-    requiredItem: {fileID: 0}
-    consumeRequiredItem: 1
-    saveGrantStatus: 0
-  RightChoice:
-    text: "\u041F\u043E\u0441\u043B\u0430\u0442\u044C \u043F\u0430\u0443\u043A\u043E\u0432"
-    effects:
-    - type: 0
-      stat: 3
-      value: -20
-    addFlags: []
-    removeFlags: []
-    reactionText: []
-    rewardItem: {fileID: 0}
-    quest: {fileID: 0}
-    rewardNote: {fileID: 0}
-    rewardAmount: 1
-    requiredItem: {fileID: 0}
-    consumeRequiredItem: 1
-    saveGrantStatus: 0
   RequiredFlags: []
   BlockedFlags: []
   MinWeek: 0
@@ -55,6 +21,45 @@ MonoBehaviour:
   cooldown: 0
   visitor: {fileID: 0}
   itemReactions: []
-  intermediateChoices: []
   IsMandatory: 0
   IsRandom: 0
+  nodes:
+  - id: n
+    position: {x: 0, y: 0}
+    lines: []
+    left:
+      rewardId: left
+      next:
+      text: "\u041F\u043E\u0441\u043B\u0430\u0442\u044C \u043E\u0441"
+      effects:
+      - type: 0
+        stat: 2
+        value: -20
+      addFlags: []
+      removeFlags: []
+      reactionText: []
+      rewardItem: {fileID: 0}
+      quest: {fileID: 0}
+      rewardNote: {fileID: 0}
+      rewardAmount: 1
+      requiredItem: {fileID: 0}
+      consumeRequiredItem: 1
+      saveGrantStatus: 0
+    right:
+      rewardId: right
+      next:
+      text: "\u041F\u043E\u0441\u043B\u0430\u0442\u044C \u043F\u0430\u0443\u043A\u043E\u0432"
+      effects:
+      - type: 0
+        stat: 3
+        value: -20
+      addFlags: []
+      removeFlags: []
+      reactionText: []
+      rewardItem: {fileID: 0}
+      quest: {fileID: 0}
+      rewardNote: {fileID: 0}
+      rewardAmount: 1
+      requiredItem: {fileID: 0}
+      consumeRequiredItem: 1
+      saveGrantStatus: 0

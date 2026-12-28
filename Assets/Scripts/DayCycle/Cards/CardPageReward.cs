@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Cards
 {
     /// <summary>
-    /// Награда за прочтение страницы карты. Индекс элемента в CardData.pageRewards равен индексу страницы в CardPages.
+    /// Награда за прочтение страницы карты. Хранится в DialogueLine.
     /// </summary>
     [Serializable]
     public class CardPageReward

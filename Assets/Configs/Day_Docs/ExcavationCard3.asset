@@ -12,42 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00c7e4b39926d0b42b78e88af0359330, type: 3}
   m_Name: ExcavationCard3
   m_EditorClassIdentifier: Assembly-CSharp::Cards.CardData
-  CardPages: []
-  pageRewards: []
   Card_name: 
-  LeftChoice:
-    text: "\u041F\u043E\u0441\u0442\u0430\u0432\u0438\u0442\u044C \u043E\u0445\u0440\u0430\u043D\u0443"
-    effects:
-    - type: 0
-      stat: 5
-      value: -15
-    addFlags: []
-    removeFlags: []
-    reactionText: []
-    rewardItem: {fileID: 0}
-    quest: {fileID: 0}
-    rewardNote: {fileID: 0}
-    rewardAmount: 1
-    requiredItem: {fileID: 0}
-    consumeRequiredItem: 1
-    saveGrantStatus: 0
-  RightChoice:
-    text: "\u0414\u043E\u043A\u0443\u043F\u0438\u0442\u044C \u0444\u0430\u043A\u0435\u043B\u044B"
-    effects:
-    - type: 0
-      stat: 0
-      value: -15
-    addFlags:
-    - docs:excavation:torches
-    removeFlags: []
-    reactionText: []
-    rewardItem: {fileID: 0}
-    quest: {fileID: 0}
-    rewardNote: {fileID: 0}
-    rewardAmount: 1
-    requiredItem: {fileID: 0}
-    consumeRequiredItem: 1
-    saveGrantStatus: 0
   RequiredFlags: []
   BlockedFlags: []
   MinWeek: 0
@@ -56,6 +21,46 @@ MonoBehaviour:
   cooldown: 0
   visitor: {fileID: 0}
   itemReactions: []
-  intermediateChoices: []
   IsMandatory: 0
   IsRandom: 0
+  nodes:
+  - id: n
+    position: {x: 0, y: 0}
+    lines: []
+    left:
+      rewardId: left
+      next:
+      text: "\u041F\u043E\u0441\u0442\u0430\u0432\u0438\u0442\u044C \u043E\u0445\u0440\u0430\u043D\u0443"
+      effects:
+      - type: 0
+        stat: 5
+        value: -15
+      addFlags: []
+      removeFlags: []
+      reactionText: []
+      rewardItem: {fileID: 0}
+      quest: {fileID: 0}
+      rewardNote: {fileID: 0}
+      rewardAmount: 1
+      requiredItem: {fileID: 0}
+      consumeRequiredItem: 1
+      saveGrantStatus: 0
+    right:
+      rewardId: right
+      next:
+      text: "\u0414\u043E\u043A\u0443\u043F\u0438\u0442\u044C \u0444\u0430\u043A\u0435\u043B\u044B"
+      effects:
+      - type: 0
+        stat: 0
+        value: -15
+      addFlags:
+      - docs:excavation:torches
+      removeFlags: []
+      reactionText: []
+      rewardItem: {fileID: 0}
+      quest: {fileID: 0}
+      rewardNote: {fileID: 0}
+      rewardAmount: 1
+      requiredItem: {fileID: 0}
+      consumeRequiredItem: 1
+      saveGrantStatus: 0

@@ -103,7 +103,8 @@ namespace DI
 
         private void OnDestroy()
         {
-            HUDController.instance.SetCrosshairActivity(false);
+            var hud = HUDController.instance;
+            if (hud != null && hud.CrosshairImage != null) hud.SetCrosshairActivity(false);
             //Container.Resolve<InventoryUI>().SetMode(InventoryUI.InventoryMode.Disable);
 
             //TEST
@@ -112,7 +113,7 @@ namespace DI
                 _playerProvider.CurrentPlayer = null;
             }
 
-            _flashlightProvider.Current = null;
+            if (_flashlightProvider != null) _flashlightProvider.Current = null;
             //TEST
         }
     }

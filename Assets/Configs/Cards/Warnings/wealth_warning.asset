@@ -12,29 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00c7e4b39926d0b42b78e88af0359330, type: 3}
   m_Name: wealth_warning
   m_EditorClassIdentifier: Assembly-CSharp::CardData
-  CardPages:
-  - TEST_WEALTH_WARNING
   Card_name: 
-  LeftChoice:
-    text: "\u041A\u043E\u0440\u043E\u043D\u0430 \u0440\u0430\u0437\u0431\u0435\u0440\u0435\u0442\u0441\u044F"
-    effects: []
-    addFlags: []
-    removeFlags: []
-    reactionText: []
-    rewardItem: {fileID: 0}
-    quest: {fileID: 0}
-    rewardNote: {fileID: 0}
-    rewardAmount: 1
-  RightChoice:
-    text: "\u041F\u0440\u043E\u043C\u043E\u043B\u0447\u0430\u0442\u044C"
-    effects: []
-    addFlags: []
-    removeFlags: []
-    reactionText: []
-    rewardItem: {fileID: 0}
-    quest: {fileID: 0}
-    rewardNote: {fileID: 0}
-    rewardAmount: 1
   RequiredFlags: []
   BlockedFlags: []
   MinWeek: 0
@@ -43,6 +21,36 @@ MonoBehaviour:
   cooldown: 0
   visitor: {fileID: 11400000, guid: d211f0213e49cd84ea113d5a7f792190, type: 2}
   itemReactions: []
-  intermediateChoices: []
   IsMandatory: 0
   IsRandom: 0
+  nodes:
+  - id: n
+    position: {x: 0, y: 0}
+    lines:
+    - rewardId: "0"
+      text: TEST_WEALTH_WARNING
+      emotion: 0
+    left:
+      rewardId: left
+      next:
+      text: "\u041A\u043E\u0440\u043E\u043D\u0430 \u0440\u0430\u0437\u0431\u0435\u0440\u0435\u0442\u0441\u044F"
+      effects: []
+      addFlags: []
+      removeFlags: []
+      reactionText: []
+      rewardItem: {fileID: 0}
+      quest: {fileID: 0}
+      rewardNote: {fileID: 0}
+      rewardAmount: 1
+    right:
+      rewardId: right
+      next:
+      text: "\u041F\u0440\u043E\u043C\u043E\u043B\u0447\u0430\u0442\u044C"
+      effects: []
+      addFlags: []
+      removeFlags: []
+      reactionText: []
+      rewardItem: {fileID: 0}
+      quest: {fileID: 0}
+      rewardNote: {fileID: 0}
+      rewardAmount: 1

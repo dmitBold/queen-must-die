@@ -45,6 +45,9 @@ namespace Core
             }
         }
 
+        public IEnumerable<CardData> Pending => warningQueue;
+        public void Restore(IEnumerable<CardData> cards) => warningQueue = new Queue<CardData>(cards);
+
         public bool HasPendingWarnings()
         {
             return warningQueue.Count > 0;

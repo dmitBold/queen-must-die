@@ -13,10 +13,87 @@ using static Cards.CardManager;
 
 namespace Core
 {
+    [System.Serializable]
+    public class AudienceProgress
+    {
+        public string card, node;
+        public int slot, turn, page;
+        public bool rewardGranted, leaving;
+        public string[] reaction;
+        public VisitorEmotion emotion;
+        public List<string> warnings = new();
+        public List<string> seen = new();
+        public List<int> turns = new();
+    }
+
     public class DayCycleController : MonoBehaviour
     {
+        [Inject] private SaveManager saves;
+        [Inject] private SceneTransitionService transitions;
+        private AudienceProgress pending;
+        private DialogueNode node;
+        private int page, offset;
+        private bool rewardGranted;
+        private string[] reaction;
+        private VisitorEmotion reactionEmotion;
 
-        private WorldState worldState;
+        public AudienceProgress Capture()
+        {
+            if (pending != null) return pending;
+            if (state == DayState.Idle || state == DayState.EndOfDay || visitor.currentCard == null) return null;
+            var snapshot = new AudienceProgress
+            {
+                slot = currentSlotIndex, card = visitor.currentCard.name,
+                turn = deckManager.currentTurn, leaving = state == DayState.VisitorLeaving
+            };
+            if (state != DayState.VisitorComing)
+            {
+                snapshot.node = node?.id;
+                snapshot.page = page;
+                snapshot.rewardGranted = rewardGranted;
+                snapshot.reaction = reaction;
+                snapshot.emotion = reactionEmotion;
+            }
+            foreach (var warning in warningManager.Pending) snapshot.warnings.Add(warning.name);
+            foreach (var entry in deckManager.last_seen)
+            {
+                snapshot.seen.Add(entry.Key.name);
+                snapshot.turns.Add(entry.Value);
+            }
+            return snapshot;
+        }
+
+        private CardData FindCard(string cardName)
+        {
+            var card = deckManager.AllCards.Find(c => c != null && c.name == cardName);
+            if (card != null) return card;
+            foreach (var entry in warningManager.config.warnings)
+                if (entry.warningCard != null && entry.warningCard.name == cardName) return entry.warningCard;
+            return null;
+        }
+
+        private void RestoreAudience()
+        {
+            currentSlotIndex = pending.slot;
+            deckManager.currentTurn = pending.turn;
+            for (int i = 0; i < pending.seen.Count; i++)
+            {
+                var seen = FindCard(pending.seen[i]);
+                if (seen != null) deckManager.last_seen[seen] = pending.turns[i];
+            }
+            warningManager.Restore(pending.warnings.ConvertAll(FindCard).FindAll(c => c != null));
+            var card = FindCard(pending.card);
+            if (pending.leaving || card == null)
+            {
+                if (card == null) Debug.LogWarning($"Не найдена карточка {pending.card}");
+                pending = null;
+                NextVisitor();
+                return;
+            }
+            state = DayState.VisitorComing;
+            visitor.Spawn(card);
+        }
+
         public CardManager cardManager;
         public DeckManager deckManager;
         public VisitorController visitor;
@@ -48,19 +125,6 @@ namespace Core
 
         /// <summary>Сколько секунд экран проявляется из затемнения после вступительной катсцены.</summary>
         [SerializeField] private float _introFadeInDuration = 1f;
-
-        [Inject]
-        public void Constructor(WorldState state)
-        {
-            this.worldState = state;
-        }
-
-        //test
-        private HashSet<int> resolvedIntermediatePages = new HashSet<int>();
-        // Страницы текущей карты, награда за которые уже выдана в этот показ (защита от повторов при листании назад-вперёд)
-        private HashSet<int> grantedPageRewards = new HashSet<int>();
-        private int currentIntermediatePage = -1;
-        //test
 
         enum DayState
         {
@@ -98,8 +162,13 @@ namespace Core
 
         [Inject] private UI.UIManager _uiManager;
 
+        // Stopping the intro while unloading a scene must not start a new audience.
+        private bool CanStartDay => isActiveAndEnabled && !transitions.IsTransitioning
+            && (_dayEndedEvent == null || !_dayEndedEvent.IsTriggered);
+
         void StartDay()
         {
+            if (!CanStartDay) return;
             if (CutsceneSkipper.IsSkipping)
             {
                 StartCoroutine(StartDayAfterSkip());
@@ -108,6 +177,11 @@ namespace Core
 
             _uiManager.SetDayAudience(true);
             _uiManager.EndCutscene();
+            if (pending != null)
+            {
+                RestoreAudience();
+                return;
+            }
             currentSlotIndex = 0;
             NextVisitor();
         }
@@ -121,40 +195,14 @@ namespace Core
 
         void NextVisitor()
         {
-            /*if (CurrentVisitor >= MaxVisitors)
-        {
-            EndDay();
-            return;
-        }
-
-        CurrentVisitor++;
-        state = DayState.VisitorComing;
-
-        CardData card = deckManager.GetRandomCard();
-
-
-
-        if (card == null)
-        {
-            Debug.LogError("NO CARD FROM DECK");
-            EndDay();
-            return;
-        }
-
-        
-
-        visitor.Spawn(card);*/
-
-            //TEST
             if (warningManager.HasPendingWarnings())
             {
 
                 CardData warningCard = warningManager.GetNextWarning();
 
 
-                visitor.Spawn(warningCard);
-
                 state = DayState.VisitorComing;
+                visitor.Spawn(warningCard);
                 return;
             }
             //TEST
@@ -196,118 +244,133 @@ namespace Core
         void OnVisitorArrived()
         {
             if (state != DayState.VisitorComing) return;
-
-            resolvedIntermediatePages.Clear();
-            grantedPageRewards.Clear();
-            //
-            currentIntermediatePage = -1;
-            //
-            state = DayState.ShowingDialogue;
-            //TEST!!!
-            dialogue.Show(visitor.currentCard.CardPages, visitor.currentCard.Card_name, visitor.currentCard.visitor.VisitortypeSound); 
+            var card = visitor.currentCard;
+            var saved = pending;
+            pending = null;
+            node = string.IsNullOrEmpty(saved?.node) ? card.nodes[0] : card.FindNode(saved.node);
+            if (node == null)
+            {
+                Debug.LogError($"В {card.name} отсутствует сохранённая ветка {saved.node}", card);
+                state = DayState.VisitorLeaving;
+                visitor.Despawn();
+                return;
+            }
+            reaction = saved?.reaction;
+            rewardGranted = saved?.rewardGranted ?? false;
+            if (reaction != null && reaction.Length > 0)
+            {
+                state = DayState.WaitingForChoice;
+                reactionEmotion = saved.emotion;
+                offset = Mathf.Clamp(saved.page, 0, reaction.Length - 1);
+                dialogue.ConfigureVisitor(card.Card_name, card.visitor != null ? card.visitor.VisitortypeSound : default);
+                cardManager.SetCurrData(card);
+                cardManager.ResumeReaction(reaction[offset..], reactionEmotion);
+                return;
+            }
+            reaction = null;
+            ShowNode(saved?.page ?? 0);
         }
 
-        void GrantPageRewardOnce(int pageIndex)
+        void ShowNode(int start)
         {
-            if (visitor.currentCard == null) return;
-            if (!grantedPageRewards.Add(pageIndex)) return;
+            state = DayState.ShowingDialogue;
+            var card = visitor.currentCard;
+            if (node.lines.Count == 0)
+            {
+                OnDialogueFinished();
+                return;
+            }
+            offset = Mathf.Clamp(start, 0, node.lines.Count - 1);
+            var pages = node.lines.ConvertAll(line => line.text).ToArray();
+            dialogue.Show(pages[offset..], card.Card_name, card.visitor != null ? card.visitor.VisitortypeSound : default);
+        }
 
-            cardManager.GrantPageReward(visitor.currentCard, pageIndex);
+        void OnPageStarted(int index)
+        {
+            page = offset + index;
+            if (index > 0) rewardGranted = false;
+            if (reaction == null) visitor.React(node.lines[page].emotion);
+            saves.SaveGame();
+        }
+
+        void HandlePageFinished(int index)
+        {
+            if (state != DayState.ShowingDialogue || rewardGranted || node.lines.Count == 0) return;
+            rewardGranted = true;
+            var line = node.lines[page];
+            if (line.reward == null || line.reward.IsEmpty) return;
+            cardManager.GrantPageReward(visitor.currentCard, line);
+            saves.SaveGame();
         }
 
         void OnVisitorLeft()
         {
-            if (state != DayState.VisitorLeaving) return;
-
-            NextVisitor();
+            if (state == DayState.VisitorLeaving) NextVisitor();
         }
-
-        /*void OnCardResolved()
-    {
-        if (state != DayState.WaitingForChoice) return;
-
-        state = DayState.VisitorLeaving;
-        visitor.Despawn();
-    }*/
-
 
         void OnCardResolved()
         {
             if (state != DayState.WaitingForChoice) return;
+            deckManager.NotifyCardShown(visitor.currentCard);
             dialogue.Hide();
             state = DayState.VisitorLeaving;
+            saves.SaveGame();
             visitor.Despawn();
         }
 
         void OnDialogueFinished()
         {
             if (state != DayState.ShowingDialogue) return;
-
-            //dialogue.Hide();
-
-            // Последняя страница приходит без индекса (событие окончания диалога), поэтому её награда выдаётся здесь,
-            // до расчёта доступности финального выбора
-            var cardPages = visitor.currentCard.CardPages;
-            if (cardPages != null && cardPages.Length > 0)
+            HandlePageFinished(page);
+            dialogue.SetNavigationInteractable(false);
+            state = DayState.WaitingForChoice;
+            // Предметы и Глаз, как прежде, доступны у финальной пары.
+            if (!node.HasContinuation) cardManager.ShowCard(visitor.currentCard);
+            bool left = cardManager.CanChoose(node.left) == ChoiceAvailability.Available;
+            bool right = cardManager.CanChoose(node.right) == ChoiceAvailability.Available;
+            if (!left && !right)
             {
-                GrantPageRewardOnce(cardPages.Length - 1);
+                SkipCurrentCard();
+                return;
             }
 
-            cardManager.ShowCard(visitor.currentCard);
-
-            deckManager.NotifyCardShown(visitor.currentCard);
-
-            //test
-
-            var left = visitor.currentCard.LeftChoice;
-            var right = visitor.currentCard.RightChoice;
-
-            bool left_availible = cardManager.CanChoose(left) == CardManager.ChoiceAvailability.Available;
-            bool right_availible = cardManager.CanChoose(right) == CardManager.ChoiceAvailability.Available;
-
-
-            choiceUI.SetChoiceAvailability(left_availible, right_availible);
-            //test
-
-
-            choiceUI.Show(
-                visitor.currentCard.LeftChoice,
-                visitor.currentCard.RightChoice
-            );
-
+            choiceUI.SetChoiceAvailability(left, right);
+            choiceUI.NoChoicesAvailable += SkipCurrentCard;
+            choiceUI.Show(node.left, node.right);
             choiceUI.OnChoiceSelected += OnChoiceSelected;
-
-            state = DayState.WaitingForChoice;
         }
 
         void OnChoiceSelected(Choice choice)
         {
-            //test test test
-
-            if (cardManager.CanChoose(choice) != ChoiceAvailability.Available)
+            if (state != DayState.WaitingForChoice || cardManager.CanChoose(choice) != ChoiceAvailability.Available) return;
+            var card = visitor.currentCard;
+            if (string.IsNullOrEmpty(choice.next))
             {
+                FinishChoice();
+                cardManager.ShowCard(card);
+                cardManager.ResolveChoice(choice);
                 return;
             }
 
-            //test test test
-
-
-            if (state != DayState.WaitingForChoice) return;
-
-            //choiceUI.OnChoiceSelected -= OnChoiceSelected;
-            //choiceUI.Hide();
+            var next = card.FindNode(choice.next);
+            if (next == null)
+            {
+                Debug.LogError($"В {card.name} отсутствует ветка {choice.next}", card);
+                return;
+            }
             FinishChoice();
-
-            cardManager.ResolveChoice(choice);
+            cardManager.ResolveIntermediateChoice(choice, card);
+            node = next;
+            rewardGranted = false;
+            ShowNode(0);
         }
 
-
-        //void EndDay()
-        //{
-            //CurrentState = DayState.EndOfDay;
-            //Debug.Log("Day ended. Total visitors: " + currentSlotIndex);
-            //LevelLoader.LoadNext();
-        //}
+        void OpenReaction(string[] lines, VisitorEmotion emotion)
+        {
+            reaction = lines;
+            reactionEmotion = emotion;
+            offset = 0;
+        }
 
         void EndDay()
         {
@@ -330,7 +393,15 @@ namespace Core
             if (_dayEndedEvent != null && _dayEndedEvent.IsTriggered)
                 return;
 
-            _onDayStarted.Invoke();
+            pending = saves.TakeAudience();
+            saves.Audience = this;
+            dialogue.ForwardOnly = true;
+            if (string.IsNullOrEmpty(pending?.card))
+            {
+                pending = null;
+                _onDayStarted.Invoke();
+            }
+            else FadeController.Instance?.FadeToClear(_introFadeInDuration);
 
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
@@ -341,6 +412,8 @@ namespace Core
             cardManager.OnCardResolved += OnCardResolved;
             cardManager.ReactionStarted += visitor.React;
 
+            cardManager.ReactionOpening += OpenReaction;
+            dialogue.PageStarted += OnPageStarted;
             dialogue.OnTextFinished += OnDialogueFinished;
             dialogue.OnPageFinished += HandlePageFinished;
 
@@ -359,8 +432,16 @@ namespace Core
                 StartDay();
         }
 
+        private void OnDisable()
+        {
+            if (_introCutscene != null) _introCutscene.stopped -= OnIntroFinished;
+        }
+
         private void OnDestroy()
         {
+            if (saves != null && saves.Audience == this) saves.Audience = null;
+            if (cardManager != null) cardManager.ReactionOpening -= OpenReaction;
+            if (dialogue != null) dialogue.PageStarted -= OnPageStarted;
             if (cardManager != null && visitor != null)
                 cardManager.ReactionStarted -= visitor.React;
         }
@@ -368,6 +449,7 @@ namespace Core
         private void OnIntroFinished(PlayableDirector director)
         {
             director.stopped -= OnIntroFinished;
+            if (!CanStartDay) return;
             FadeController.Instance.FadeToClear(_introFadeInDuration);
             StartDay();
         }
@@ -382,70 +464,24 @@ namespace Core
         //test
         void FinishChoice()
         {
+            choiceUI.NoChoicesAvailable -= SkipCurrentCard;
             choiceUI.OnChoiceSelected -= OnChoiceSelected;
             choiceUI.Hide();
         }
 
-        //test
         void OnEyeSelected()
         {
-            if (state != DayState.WaitingForChoice)
-                return;
+            if (state != DayState.WaitingForChoice || node.HasContinuation) return;
+            SkipCurrentCard();
+        }
 
-            //SUPER TEST
-            if (currentIntermediatePage != -1) return;
-            //
-
-            choiceUI.Hide();
-
-            //inventoryUI.CancelDrag();
-
+        void SkipCurrentCard()
+        {
+            if (state != DayState.WaitingForChoice || reaction != null) return;
+            FinishChoice();
+            // У промежуточной развилки текущая карта ещё не передана CardManager.
+            if (node.HasContinuation) cardManager.ShowCard(visitor.currentCard);
             cardManager.SkipCard();
         }
-
-        void HandlePageFinished(int pageIndex)
-        {
-            if (state != DayState.ShowingDialogue) return;
-
-            // Награда за страницу выдаётся до логики промежуточного выбора, чтобы предмет мог его разблокировать
-            GrantPageRewardOnce(pageIndex);
-
-            if (resolvedIntermediatePages.Contains(pageIndex)) return;
-            var interChoice = visitor.currentCard.intermediateChoices?.Find(c => c.triggerAfterPage == pageIndex);
-
-            if (interChoice != null)
-            {
-                state = DayState.WaitingForChoice;
-                currentIntermediatePage = pageIndex;
-
-                dialogue.SetNavigationInteractable(false);
-
-                bool left_availible = cardManager.CanChoose(interChoice.leftChoice) == CardManager.ChoiceAvailability.Available;
-                bool right_availible = cardManager.CanChoose(interChoice.rightChoice) == CardManager.ChoiceAvailability.Available;
-
-                choiceUI.SetChoiceAvailability(left_availible, right_availible);
-
-                choiceUI.Show(interChoice.leftChoice, interChoice.rightChoice);
-                choiceUI.OnChoiceSelected += OnIntermediateChoiceSelected;
-            }
-        }
-
-        void OnIntermediateChoiceSelected(Choice choice)
-        {
-            if (cardManager.CanChoose(choice) != ChoiceAvailability.Available) return;
-
-            choiceUI.OnChoiceSelected -= OnIntermediateChoiceSelected;
-            choiceUI.Hide();
-
-            resolvedIntermediatePages.Add(currentIntermediatePage);
-            //
-            currentIntermediatePage = -1;
-            //
-            cardManager.ResolveIntermediateChoice(choice, visitor.currentCard);
-
-            state = DayState.ShowingDialogue;
-            dialogue.SetNavigationInteractable(true);
-        }
-
     }
 }

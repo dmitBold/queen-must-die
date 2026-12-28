@@ -12,23 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00c7e4b39926d0b42b78e88af0359330, type: 3}
   m_Name: P5
   m_EditorClassIdentifier: Assembly-CSharp::Cards.CardData
-  CardText: 
-  LeftChoice:
-    text: "\u0421\u043F\u0430\u0441\u0430\u0442\u044C\u0441\u044F"
-    effects: []
-    addFlags: []
-    removeFlags: []
-    reactionText: 
-    rewardItem: {fileID: 0}
-    rewardAmount: 1
-  RightChoice:
-    text: "\u0421\u043F\u0430\u0441\u0430\u0442\u044C\u0441\u044F"
-    effects: []
-    addFlags: []
-    removeFlags: []
-    reactionText: 
-    rewardItem: {fileID: 0}
-    rewardAmount: 1
   RequiredFlags: []
   BlockedFlags: []
   MinWeek: 0
@@ -39,3 +22,27 @@ MonoBehaviour:
   itemReactions: []
   IsMandatory: 0
   IsRandom: 0
+  nodes:
+  - id: n
+    position: {x: 0, y: 0}
+    lines: []
+    left:
+      rewardId: left
+      next:
+      text: "\u0421\u043F\u0430\u0441\u0430\u0442\u044C\u0441\u044F"
+      effects: []
+      addFlags: []
+      removeFlags: []
+      reactionText:
+      rewardItem: {fileID: 0}
+      rewardAmount: 1
+    right:
+      rewardId: right
+      next:
+      text: "\u0421\u043F\u0430\u0441\u0430\u0442\u044C\u0441\u044F"
+      effects: []
+      addFlags: []
+      removeFlags: []
+      reactionText:
+      rewardItem: {fileID: 0}
+      rewardAmount: 1

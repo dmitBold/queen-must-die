@@ -1,4 +1,4 @@
-﻿using Cards;
+using Cards;
 using Choices;
 using Dialogue;
 using Inventory;
@@ -110,8 +110,8 @@ namespace Core
             cardManager.wait_for_choice = true;
             state = PageState.WaitingForChoice;
 
-            var left = currentPage.cardData.LeftChoice;
-            var right = currentPage.cardData.RightChoice;
+            var left = currentPage.cardData.nodes[0].left;
+            var right = currentPage.cardData.nodes[0].right;
 
             bool left_availible = cardManager.CanChoose(left) == CardManager.ChoiceAvailability.Available;
             bool right_availible = cardManager.CanChoose(right) == CardManager.ChoiceAvailability.Available;
@@ -122,8 +122,8 @@ namespace Core
 
 
             choiceUI.Show(
-                currentPage.cardData.LeftChoice,
-                currentPage.cardData.RightChoice
+                currentPage.cardData.nodes[0].left,
+                currentPage.cardData.nodes[0].right
             );
 
             //choiceUI.OnChoiceSelected += OnChoiceSelected;

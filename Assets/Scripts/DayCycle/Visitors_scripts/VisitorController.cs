@@ -70,6 +70,7 @@ namespace Visitors
             if (model == null || currentCard == null) return;
             var clip = Pick(currentCard.visitor.Reactions(emotion));
             if (clip != null) Play(clip);
+            else PlayIdle();
         }
 
         // Cosmetic variation must not advance the random stream used by the deck.

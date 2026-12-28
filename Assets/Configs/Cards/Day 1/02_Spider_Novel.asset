@@ -12,65 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00c7e4b39926d0b42b78e88af0359330, type: 3}
   m_Name: 02_Spider_Novel
   m_EditorClassIdentifier: Assembly-CSharp::CardData
-  CardPages:
-  - "\u0410\u043B\u0435\u043A\u0441\u0430\u043D\u0434\u0440 \u0434\u0440\u043E\u0436\u0430\u043B
-    \u0437\u0430 \u0441\u043F\u0438\u043D\u043E\u0439 \u0441\u0435\u0441\u0442\u0440\u044B
-    \u043F\u0430\u0443\u0447\u044C\u0435\u0433\u043E \u0432\u043E\u0436\u0434\u044F.
-    \xAB\u041E\u0442\u0432\u043B\u0435\u043A\u0438 \u0435\u0433\u043E, \u044F \u0441
-    \u0434\u0435\u0442\u0441\u0442\u0432\u0430 \u0431\u043E\u044E\u0441\u044C \u043F\u0430\u0443\u043A\u043E\u0432\xBB."
-  - "\u0418 \u043F\u043E\u043A\u0430 \u0432\u0435\u043B\u0438\u043A\u0438\u0439 \u0410\u0440\u0430\u043A
-    \u0441\u043C\u043E\u0442\u0440\u0435\u043B \u043D\u0430 \u0441\u043B\u0451\u0437\u044B
-    \u0441\u0435\u0441\u0442\u0440\u044B, \u041E\u0431\u044A\u0435\u0434\u0438\u043D\u0438\u0442\u0435\u043B\u044C
-    \u0443\u0434\u0430\u0440\u0438\u043B \u0435\u0433\u043E \u0432 \u0441\u043F\u0438\u043D\u0443."
-  - "\u0422\u0430\u043A \u043D\u0430\u043F\u0438\u0441\u0430\u043D\u043E \u0432 \u043D\u043E\u0432\u043E\u043C
-    \u0440\u043E\u043C\u0430\u043D\u0435 \u043F\u0430\u0443\u0447\u044C\u0435\u0433\u043E
-    \u0430\u0432\u0442\u043E\u0440\u0430."
-  - "\u041C\u043E\u0439 \u043D\u0430\u0440\u043E\u0434
-    \u0437\u043D\u0430\u043C\u0435\u043D\u0438\u0442 \u0441\u0432\u043E\u0438\u043C
-    \u0438\u0441\u043A\u0443\u0441\u0441\u0442\u0432\u043E\u043C, \u043F\u043E\u044D\u0442\u043E\u043C\u0443
-    \u043A\u043E\u0440\u043E\u043B\u044C \u043D\u0430\u0437\u043D\u0430\u0447\u0438\u043B
-    \u043C\u0435\u043D\u044F \u0446\u0435\u043D\u0437\u043E\u0440\u043E\u043C."
-  - "\u041C\u043D\u0435 \u0437\u0430\u043F\u0440\u0435\u0442\u0438\u0442\u044C \u044D\u0442\u043E\u0442 \u0440\u043E\u043C\u0430\u043D?"
   Card_name: "\u041D\u0430\u043C\u0435\u0441\u0442\u043D\u0438\u0446\u0430 \u043F\u0430\u0443\u043A\u043E\u0432"
-  LeftChoice:
-    text: "\u0417\u0430\u043F\u0440\u0435\u0442\u0438\u0442\u044C"
-    effects:
-    - type: 0
-      stat: 3
-      value: -15
-    - type: 0
-      stat: 4
-      value: 10
-    addFlags:
-    - D1.02
-    removeFlags: []
-    reactionText: []
-    rewardItem: {fileID: 0}
-    quest: {fileID: 0}
-    rewardNote: {fileID: 0}
-    rewardAmount: 1
-    requiredItem: {fileID: 0}
-    consumeRequiredItem: 1
-  RightChoice:
-    text: "\u0420\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u044C"
-    effects:
-    - type: 0
-      stat: 3
-      value: 15
-    - type: 0
-      stat: 4
-      value: -15
-    addFlags:
-    - D1.02
-    - NOVEL_ALLOWED
-    removeFlags: []
-    reactionText: []
-    rewardItem: {fileID: 0}
-    quest: {fileID: 0}
-    rewardNote: {fileID: 0}
-    rewardAmount: 1
-    requiredItem: {fileID: 0}
-    consumeRequiredItem: 1
   RequiredFlags:
   - D1.01
   BlockedFlags:
@@ -81,31 +23,165 @@ MonoBehaviour:
   cooldown: 0
   visitor: {fileID: 11400000, guid: d2a8fcf3447a818469f77dd11c58aa8c, type: 2}
   itemReactions: []
-  intermediateChoices:
-  - triggerAfterPage: 1
-    leftChoice:
-      text: "\u041A\u0430\u043A \u0432\u044B \u0441\u043C\u0435\u0435\u0442\u0435?!"
-      effects: []
-      addFlags: []
-      removeFlags: []
-      reactionText: []
-      rewardItem: {fileID: 0}
-      quest: {fileID: 0}
-      rewardNote: {fileID: 0}
-      rewardAmount: 1
-      requiredItem: {fileID: 0}
-      consumeRequiredItem: 1
-    rightChoice:
-      text: "\u041E\u0431\u044A\u044F\u0441\u043D\u0438\u0442\u0435\u0441\u044C"
-      effects: []
-      addFlags: []
-      removeFlags: []
-      reactionText: []
-      rewardItem: {fileID: 0}
-      quest: {fileID: 0}
-      rewardNote: {fileID: 0}
-      rewardAmount: 1
-      requiredItem: {fileID: 0}
-      consumeRequiredItem: 1
   IsMandatory: 1
   IsRandom: 0
+  nodes:
+  - id: n
+    position: {x: 0, y: 0}
+    lines:
+    - rewardId: "0"
+      text: "Александр дрожал за спиной сестры паучьего вождя. «Отвлеки его, я с детства боюсь пауков»."
+      emotion: 0
+    - rewardId: "1"
+      text: "И пока великий Арак смотрел на слёзы сестры, Объединитель ударил его в спину."
+      emotion: 0
+    left:
+      rewardId: inter0:left
+      next: nL
+      text: "Как вы смеете?!"
+      effects:
+      - type: 0
+        stat: 3
+        value: -2
+      addFlags: []
+      removeFlags: []
+      reactionText: []
+      rewardItem: {fileID: 0}
+      quest: {fileID: 0}
+      rewardNote: {fileID: 0}
+      rewardAmount: 1
+      requiredItem: {fileID: 0}
+      consumeRequiredItem: 1
+    right:
+      rewardId: inter0:right
+      next: nR
+      text: "Объяснитесь"
+      effects: []
+      addFlags: []
+      removeFlags: []
+      reactionText: []
+      rewardItem: {fileID: 0}
+      quest: {fileID: 0}
+      rewardNote: {fileID: 0}
+      rewardAmount: 1
+      requiredItem: {fileID: 0}
+      consumeRequiredItem: 1
+  - id: nL
+    position: {x: 320, y: 0}
+    lines:
+    - rewardId: nLbranch0
+      text: "Я? Я всего лишь читаю."
+      emotion: 0
+    - rewardId: nLbranch1
+      text: "Хотя должна признать, автор весьма вольно обошёлся с обстоятельствами смерти моего..."
+      emotion: 0
+    - rewardId: nLbranch2
+      text: "...то есть, узурпатора, которого сразил великий Александр."
+      emotion: 3
+    - rewardId: "3"
+      text: "Мой народ знаменит своим искусством, поэтому король назначил меня цензором."
+      emotion: 0
+    - rewardId: "4"
+      text: "Мне запретить этот роман?"
+      emotion: 0
+    left:
+      rewardId: left
+      next:
+      text: "Запретить"
+      effects:
+      - type: 0
+        stat: 3
+        value: -15
+      - type: 0
+        stat: 4
+        value: 10
+      addFlags:
+      - D1.02
+      removeFlags: []
+      reactionText: []
+      rewardItem: {fileID: 0}
+      quest: {fileID: 0}
+      rewardNote: {fileID: 0}
+      rewardAmount: 1
+      requiredItem: {fileID: 0}
+      consumeRequiredItem: 1
+    right:
+      rewardId: right
+      next:
+      text: "Разрешить"
+      effects:
+      - type: 0
+        stat: 3
+        value: 15
+      - type: 0
+        stat: 4
+        value: -15
+      addFlags:
+      - D1.02
+      - NOVEL_ALLOWED
+      removeFlags: []
+      reactionText: []
+      rewardItem: {fileID: 0}
+      quest: {fileID: 0}
+      rewardNote: {fileID: 0}
+      rewardAmount: 1
+      requiredItem: {fileID: 0}
+      consumeRequiredItem: 1
+  - id: nR
+    position: {x: 320, y: 165}
+    lines:
+    - rewardId: nRbranch0
+      text: "Это отрывок из нового романа паучьего автора."
+      emotion: 0
+    - rewardId: nRbranch1
+      text: "Удивительно, с какой уверенностью пишут о той битве те, кто на ней не присутствовал."
+      emotion: 0
+    - rewardId: "3"
+      text: "Мой народ знаменит своим искусством, поэтому король назначил меня цензором."
+      emotion: 0
+    - rewardId: "4"
+      text: "Мне запретить этот роман?"
+      emotion: 0
+    left:
+      rewardId: left
+      next:
+      text: "Запретить"
+      effects:
+      - type: 0
+        stat: 3
+        value: -15
+      - type: 0
+        stat: 4
+        value: 10
+      addFlags:
+      - D1.02
+      removeFlags: []
+      reactionText: []
+      rewardItem: {fileID: 0}
+      quest: {fileID: 0}
+      rewardNote: {fileID: 0}
+      rewardAmount: 1
+      requiredItem: {fileID: 0}
+      consumeRequiredItem: 1
+    right:
+      rewardId: right
+      next:
+      text: "Разрешить"
+      effects:
+      - type: 0
+        stat: 3
+        value: 15
+      - type: 0
+        stat: 4
+        value: -15
+      addFlags:
+      - D1.02
+      - NOVEL_ALLOWED
+      removeFlags: []
+      reactionText: []
+      rewardItem: {fileID: 0}
+      quest: {fileID: 0}
+      rewardNote: {fileID: 0}
+      rewardAmount: 1
+      requiredItem: {fileID: 0}
+      consumeRequiredItem: 1
