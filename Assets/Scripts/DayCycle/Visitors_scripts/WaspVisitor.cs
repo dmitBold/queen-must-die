@@ -2,11 +2,6 @@ using UnityEngine;
 
 namespace Visitors
 {
-    public interface IVisitorReaction
-    {
-        void React(VisitorEmotion emotion);
-    }
-
     public sealed class WaspVisitor : MonoBehaviour, IVisitorReaction
     {
         [SerializeField] private Transform model;
@@ -71,6 +66,11 @@ namespace Visitors
             }
             if (changed) swarm.SetParticles(particles, count);
         }
+    }
+
+    public interface IVisitorReaction
+    {
+        void React(VisitorEmotion emotion);
     }
 }
 
