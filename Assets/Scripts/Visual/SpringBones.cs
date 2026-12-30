@@ -90,10 +90,30 @@ public class SpringBones : MonoBehaviour
         }
     }
 
+    [Tooltip("Fixed simulation rate for frame-dependent spring coefficients. Zero keeps the original per-frame update.")]
+    [Range(0, 120)] public int simulationHz;
+    float accumulator;
+
     void LateUpdate()
     {
         float dt = Mathf.Min(Time.deltaTime, 1f / 30f);
         if (dt <= 0f) return;
+        if (simulationHz <= 0)
+        {
+            Step(dt);
+            return;
+        }
+        float step = 1f / simulationHz;
+        accumulator += Mathf.Min(Time.deltaTime, .1f);
+        while (accumulator >= step)
+        {
+            Step(step);
+            accumulator -= step;
+        }
+    }
+
+    void Step(float dt)
+    {
         foreach (var chain in chains)
         {
             foreach (var n in chain)
@@ -113,7 +133,8 @@ public class SpringBones : MonoBehaviour
                 Vector3 dir = next - pos;
                 if (dir.sqrMagnitude < 1e-8f) dir = restDir;
                 Vector3 d2 = dir.normalized;
-                float ang = Vector3.Angle(restDir, d2);
+                if (simulationHz > 0)
+                    d2 = Vector3.RotateTowards(restDir, d2, maxAngle * Mathf.Deg2Rad, 0f);
                 next = pos + d2 * worldLen;
 
                 // body collision (tail point and bone midpoint), a few iterations
@@ -140,6 +161,8 @@ public class SpringBones : MonoBehaviour
                     }
                 }
 
+                if (simulationHz > 0)
+                    next = pos + Vector3.RotateTowards(restDir, (next - pos).normalized, maxAngle * Mathf.Deg2Rad, 0f) * worldLen;
                 n.prev = n.cur; n.cur = next;
                 // mobility: the bone shows only part of the simulated swing (simulation state stays unscaled)
                 Vector3 shown = next - pos;

@@ -25,7 +25,7 @@ namespace Visitors
         private AnimationClip currentClip;
         private int channel;
         private float elapsed;
-        private const float BlendTime = 0.16f;
+        private float blendTime;
         public CardData currentCard;
 
         public EventReference cage_arrive;
@@ -67,9 +67,14 @@ namespace Visitors
 
         public void React(VisitorEmotion emotion)
         {
+            if (currentVisitor != null && currentVisitor.TryGetComponent<IVisitorReaction>(out var reaction))
+            {
+                reaction.React(emotion);
+                return;
+            }
             if (model == null || currentCard == null) return;
             var clip = Pick(currentCard.visitor.Reactions(emotion));
-            if (clip != null) Play(clip);
+            if (clip != null) Play(clip, currentCard.visitor.reactionBlend);
             else PlayIdle();
         }
 
@@ -92,12 +97,13 @@ namespace Visitors
         {
             if (model == null) return;
             var idle = Pick(currentCard.visitor.idle);
-            if (idle != null) Play(idle);
+            if (idle != null) Play(idle, currentCard.visitor.idleBlend);
             else StopPlayback();
         }
 
-        private void Play(AnimationClip clip)
+        private void Play(AnimationClip clip, float transition)
         {
+            blendTime = Mathf.Max(0.01f, transition);
             if (!graph.IsValid())
             {
                 graph = PlayableGraph.Create("Visitor animations");
@@ -127,7 +133,7 @@ namespace Visitors
             elapsed += Time.deltaTime;
             if (mixer.GetInput(1 - channel).IsValid())
             {
-                float weight = Mathf.Clamp01(elapsed / BlendTime);
+                float weight = Mathf.Clamp01(elapsed / blendTime);
                 mixer.SetInputWeight(channel, weight);
                 mixer.SetInputWeight(1 - channel, 1 - weight);
             }
