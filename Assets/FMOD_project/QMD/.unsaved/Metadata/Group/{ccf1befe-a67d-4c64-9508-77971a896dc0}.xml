@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerGroup" id="{ccf1befe-a67d-4c64-9508-77971a896dc0}">
+		<property name="name">
+			<value>Ambience group</value>
+		</property>
+		<relationship name="modulators">
+			<destination>{6cb566b3-06e4-469a-9ea9-d645d23fefe7}</destination>
+		</relationship>
+		<relationship name="effectChain">
+			<destination>{8b8b9a23-2761-4423-a50b-944909aa1e60}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{9d977381-6ef2-4c77-917a-48bb19d3bc15}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{dd0f59a9-5804-4982-aa89-b2ad5b777fbe}</destination>
+		</relationship>
+	</object>
+	<object class="SpectralSidechainModulator" id="{6cb566b3-06e4-469a-9ea9-d645d23fefe7}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>volume</value>
+		</property>
+		<property name="amount">
+			<value>21</value>
+		</property>
+		<property name="attackTime">
+			<value>59</value>
+		</property>
+		<property name="releaseTime">
+			<value>3700</value>
+		</property>
+		<property name="minimumThresholdLevel">
+			<value>-80</value>
+		</property>
+		<relationship name="sidechains">
+			<destination>{53ecbe84-f0d4-4136-a700-575b01b6595d}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{8b8b9a23-2761-4423-a50b-944909aa1e60}">
+		<relationship name="effects">
+			<destination>{c8417b21-557d-4a2d-9770-1764aa2b1e2d}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{9d977381-6ef2-4c77-917a-48bb19d3bc15}" />
+	<object class="MixerBusFader" id="{c8417b21-557d-4a2d-9770-1764aa2b1e2d}" />
+</objects>

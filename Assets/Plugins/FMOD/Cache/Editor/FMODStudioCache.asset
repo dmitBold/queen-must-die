@@ -213,6 +213,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 4205
+--- !u!114 &-8792272861925884090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Scenes/NightSycle/Library/Heart/Base Heart Beat sidechain
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Scenes/NightSycle/Library/Heart/Base Heart Beat sidechain
+  Guid:
+    Data1: 1702676104
+    Data2: 1168550816
+    Data3: -2144789620
+    Data4: -1430083842
+  Banks:
+  - {fileID: -4548252348506558157}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 5290
 --- !u!114 &-8662671712347216558
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1140,10 +1167,10 @@ MonoBehaviour:
   Path: Assets/FMOD_project/QMD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639340889500451521
+  lastModified: 639342785543372467
   FileSizes:
   - Name: Desktop
-    Value: 20405184
+    Value: 21618496
   Exists: 1
 --- !u!114 &-4528472134983763805
 MonoBehaviour:
@@ -1570,6 +1597,30 @@ MonoBehaviour:
   IsGlobal: 1
   Labels: []
   Exists: 1
+--- !u!114 &-2427982251863300853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Heartbeat
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Heartbeat
+  StudioPath: parameter:/Heartbeat
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 1392943772
+    data2: 2279761861
+  Type: 0
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
 --- !u!114 &-2415121274917147001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1861,6 +1912,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 9.400001
   Length: 1207
+--- !u!114 &-155652951396522665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Scenes/NightSycle/Library/Library ambience
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Scenes/NightSycle/Library/Library ambience
+  Guid:
+    Data1: 137688158
+    Data2: 1287091867
+    Data3: 2113571713
+    Data4: 1334557355
+  Banks:
+  - {fileID: -4548252348506558157}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 110500
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1996,17 +2074,20 @@ MonoBehaviour:
   - {fileID: -2630027456128463961}
   - {fileID: -2164504766690814166}
   - {fileID: 2163221969904778477}
+  - {fileID: -155652951396522665}
+  - {fileID: -8792272861925884090}
   EditorParameters:
   - {fileID: 4742735435840111238}
   - {fileID: -401231331353995621}
   - {fileID: 6277741222414721491}
   - {fileID: 8714692015904563029}
+  - {fileID: -2427982251863300853}
   MasterBanks:
   - {fileID: -4548252348506558157}
   StringsBanks:
   - {fileID: 6213692079555805138}
   cacheVersion: 131859
-  cacheTime: 639340889500510994
+  cacheTime: 639342785543431499
   SerializableEventsDict:
   - key: event:/Scenes/NightSycle/Torch
     index: 0
@@ -2246,6 +2327,10 @@ MonoBehaviour:
     index: 117
   - key: event:/Environment/Lock/Open
     index: 118
+  - key: event:/Scenes/NightSycle/Library/Library ambience
+    index: 119
+  - key: event:/Scenes/NightSycle/Library/Heart/Base Heart Beat sidechain
+    index: 120
 --- !u!114 &31738051923773394
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3696,10 +3781,10 @@ MonoBehaviour:
   Path: Assets/FMOD_project/QMD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639340889500510994
+  lastModified: 639342785543431499
   FileSizes:
   - Name: Desktop
-    Value: 6912
+    Value: 7144
   Exists: 1
 --- !u!114 &6277741222414721491
 MonoBehaviour:
@@ -4067,13 +4152,13 @@ MonoBehaviour:
     Data4: 1122757945
   Banks:
   - {fileID: -4548252348506558157}
-  IsStream: 1
+  IsStream: 0
   Is3D: 0
   IsOneShot: 1
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 499
+  Length: 1460
 --- !u!114 &8215036247157048659
 MonoBehaviour:
   m_ObjectHideFlags: 0
