@@ -131,7 +131,11 @@ namespace Visitors
                 mixer.SetInputWeight(channel, weight);
                 mixer.SetInputWeight(1 - channel, 1 - weight);
             }
-            if (elapsed >= currentClip.length) PlayIdle();
+            if (elapsed < currentClip.length) return;
+            var idle = currentCard.visitor.idle;
+            // A single looping idle can keep its time without mixing into a copy of itself.
+            if (currentClip.isLooping && idle is { Length: 1 } && idle[0] == currentClip) return;
+            PlayIdle();
         }
 
         private void StopPlayback()

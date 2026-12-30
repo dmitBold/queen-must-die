@@ -13,18 +13,11 @@ namespace Dialogue
         [SerializeField] GameObject skipButton;
         [SerializeField] GameObject backButton;
 
-        public bool test = false;
-
         public void Show() => root.SetActive(true);
         public void Hide() => root.SetActive(false);
 
         public void PlayText(string[] contentPages)
         {
-            if (!test)
-            {
-                skipButton.SetActive(false);
-                backButton.SetActive(false);
-            }
             typewriter.Play(text, contentPages);
         }
 
@@ -45,7 +38,15 @@ namespace Dialogue
 
         public bool canSkip()
         {
-            return skipButton.activeSelf;
+            return skipButton.activeInHierarchy;
+        }
+
+        public bool PointerOverSkip()
+        {
+            var canvas = skipButton.GetComponentInParent<Canvas>();
+            var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            return RectTransformUtility.RectangleContainsScreenPoint(
+                (RectTransform)skipButton.transform, Input.mousePosition, camera);
         }
 
         public void set_name(string name)

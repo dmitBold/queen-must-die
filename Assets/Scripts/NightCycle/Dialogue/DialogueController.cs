@@ -136,22 +136,13 @@ namespace Dialogue
             view.SetSkipVisible(true);
         }
 
-        //TEST!!!!
         void Update()
         {
-            HandleClick();
-        }
-
-        private void HandleClick()
-        {
-            if (Input.GetMouseButtonDown(0) && view.canSkip())
-            {
-                if (cg != null && cg.alpha < 0.1f)
-                {
-                    return;
-                }
+            if (isNavigationLocked || !view.canSkip() || (cg != null && cg.alpha < 0.1f)) return;
+            // The button already handles its own click on release.
+            if ((Input.GetMouseButtonDown(0) && !view.PointerOverSkip()) ||
+                (ForwardOnly && Input.GetKeyDown(KeyCode.Space)))
                 OnSkipPressed();
-            }
         }
     }
 }

@@ -119,6 +119,7 @@ namespace Dialogue
 
             isTyping = false;
             RuntimeManager.StudioSystem.setParameterByName(TextingParameterName, 0);
+            field.ForceMeshUpdate();
 
             if (IsFinished)
             {
@@ -136,12 +137,12 @@ namespace Dialogue
 
             if (isTyping)
             {
-                //isTyping = false;
                 if (routine != null) StopCoroutine(routine);
                 currentVisibleCharacters = field.textInfo.characterCount;
                 isTyping = false;
                 RuntimeManager.StudioSystem.setParameterByName(TextingParameterName, 0);
-                UpdateVertexVisibility();
+                // Rebuild the original vertex colours, including rich-text alpha.
+                field.ForceMeshUpdate();
 
                 if (IsFinished)
                 {

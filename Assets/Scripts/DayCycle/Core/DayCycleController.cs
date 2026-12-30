@@ -289,7 +289,6 @@ namespace Core
         {
             page = offset + index;
             if (index > 0) rewardGranted = false;
-            if (reaction == null) visitor.React(node.lines[page].emotion);
             saves.SaveGame();
         }
 
