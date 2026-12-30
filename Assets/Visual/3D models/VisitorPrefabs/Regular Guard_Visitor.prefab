@@ -50,10 +50,38 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3143802838528977240, guid: c1a971d27df35a7409741fb732607aae, type: 3}
       propertyPath: m_Name
-      value: Regular Guard_Visitor
+      value: Royal Guardsman_Visitor
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3143802838528977240, guid: c1a971d27df35a7409741fb732607aae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7155211389017330012}
   m_SourcePrefab: {fileID: 100100000, guid: c1a971d27df35a7409741fb732607aae, type: 3}
+--- !u!1 &4805699448464750935 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3143802838528977240, guid: c1a971d27df35a7409741fb732607aae, type: 3}
+  m_PrefabInstance: {fileID: 7570636914318528527}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7155211389017330012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4805699448464750935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8f50a2d067e4a9ea24ff56f772b299e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::RoyalGuardAppearance
+  knight: {fileID: 9160186580960594844, guid: 1943fe93ac8eaff49a68ec7144a5939e, type: 3}
+  helmet: {fileID: 3409579616374279981, guid: 8b98e0fb78708d648b892e0e7c19a101, type: 3}
+  visor: {fileID: 4001128819817084596, guid: bd829a8fc9e8eb84b805c0de49a8c21b, type: 3}
+  clothShader: {fileID: 4800000, guid: ec6be24b136f6014f879efda7496bbf6, type: 3}
+  shieldShader: {fileID: 4800000, guid: d09212c585e875144ad57f48aa2be14b, type: 3}
+  insignia: {fileID: 2800000, guid: b9c7ede09933d0a44a3314318233492b, type: 3}
+  burned: 0
+  helmetLightIntensity: 6
