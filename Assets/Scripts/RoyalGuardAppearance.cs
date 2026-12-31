@@ -20,6 +20,7 @@ public sealed class RoyalGuardAppearance : MonoBehaviour
     HumanPoseHandler sourcePose, targetPose;
     HumanPose pose;
     GameObject model;
+    Visitors.RoyalGuardVisitor visitor;
     Light fill;
     Transform helmetShell;
     Vector3 shellCenter;
@@ -59,7 +60,9 @@ public sealed class RoyalGuardAppearance : MonoBehaviour
             fill.shadows = LightShadows.None;
         }
 
-        if (humanoid)
+        if (TryGetComponent(out visitor))
+            visitor.Bind(target);
+        else if (humanoid)
         {
             source.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             target.Rebind();
@@ -111,6 +114,7 @@ public sealed class RoyalGuardAppearance : MonoBehaviour
 
     void LateUpdate()
     {
+        if (visitor) visitor.EvaluatePose(Time.deltaTime);
         if (sourcePose != null)
         {
             sourcePose.GetHumanPose(ref pose);

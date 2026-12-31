@@ -157,6 +157,9 @@ namespace Cards
         {
             if (lines == null || !lines.Any(line => !string.IsNullOrWhiteSpace(line)))
             {
+                if (emotion != Visitors.VisitorEmotion.None && currData.visitor != null &&
+                    currData.visitor.prefab != null && currData.visitor.prefab.TryGetComponent<Visitors.RoyalGuardVisitor>(out _))
+                    ReactionStarted?.Invoke(emotion);
                 EndCard();
                 return;
             }
