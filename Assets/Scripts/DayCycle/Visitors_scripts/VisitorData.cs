@@ -25,6 +25,7 @@ namespace Visitors
         [InspectorName("Агрессия")] public AnimationClip[] aggression;
         [InspectorName("Смирение / грусть")] public AnimationClip[] sadness;
         [InspectorName("Радость")] public AnimationClip[] joy;
+        [Min(0.01f), InspectorName("Скорость анимаций")] public float animationSpeed = 1f;
         [Min(0.01f), InspectorName("Переход к эмоции (с)")] public float reactionBlend = 0.16f;
         [Min(0.01f), InspectorName("Возврат в ожидание (с)")] public float idleBlend = 0.16f;
 

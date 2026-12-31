@@ -120,6 +120,7 @@ namespace Visitors
                 graph.DestroyPlayable(previous);
             }
             var input = AnimationClipPlayable.Create(graph, clip);
+            input.SetSpeed(Mathf.Max(0.01f, currentCard.visitor.animationSpeed));
             bool first = currentClip == null;
             mixer.ConnectInput(channel, input, 0, first ? 1f : 0f);
             mixer.SetInputWeight(1 - channel, first ? 0f : 1f);
@@ -137,7 +138,7 @@ namespace Visitors
                 mixer.SetInputWeight(channel, weight);
                 mixer.SetInputWeight(1 - channel, 1 - weight);
             }
-            if (elapsed < currentClip.length) return;
+            if (mixer.GetInput(channel).GetTime() < currentClip.length) return;
             var idle = currentCard.visitor.idle;
             // A single looping idle can keep its time without mixing into a copy of itself.
             if (currentClip.isLooping && idle is { Length: 1 } && idle[0] == currentClip) return;
