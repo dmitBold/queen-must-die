@@ -10,6 +10,7 @@ public sealed class RoyalGuardAppearance : MonoBehaviour
     [SerializeField] Shader clothShader, shieldShader;
     [SerializeField] Texture2D insignia;
     [SerializeField] bool burned;
+    [SerializeField] Transform companion;
     [SerializeField, Min(0)] float helmetLightIntensity;
 
     static readonly List<Object> resources = new();
@@ -27,9 +28,11 @@ public sealed class RoyalGuardAppearance : MonoBehaviour
 
     void Start()
     {
-        var original = GetComponentsInChildren<SkinnedMeshRenderer>(true);
+        var original = GetComponentsInChildren<SkinnedMeshRenderer>(true)
+            .Where(r => !companion || !r.transform.IsChildOf(companion)).ToArray();
         var source = GetComponent<Animator>();
-        var bones = GetComponentsInChildren<Transform>(true).ToLookup(t => t.name);
+        var bones = GetComponentsInChildren<Transform>(true)
+            .Where(t => !companion || !t.IsChildOf(companion)).ToLookup(t => t.name);
         bool humanoid = !bones.Contains("pelvis");
         if (humanoid && (!source || !source.isHuman))
         {
@@ -109,7 +112,24 @@ public sealed class RoyalGuardAppearance : MonoBehaviour
             r.SetPropertyBlock(block);
         }
         LateUpdate();
+        if (visitor || companion) StabilizeCageCloth();
         foreach (var r in original) r.forceRenderingOff = true;
+    }
+
+    void StabilizeCageCloth()
+    {
+        // Keep the hem close to the legs during the cage's acceleration and stop.
+        foreach (var fabric in model.GetComponentsInChildren<Cloth>(true))
+        {
+            fabric.worldVelocityScale = .05f;
+            fabric.worldAccelerationScale = .05f;
+            fabric.damping = .55f;
+            var limits = fabric.coefficients;
+            for (int i = 0; i < limits.Length; i++)
+                limits[i].maxDistance *= .25f;
+            fabric.coefficients = limits;
+            fabric.ClearTransformMotion();
+        }
     }
 
     void LateUpdate()
